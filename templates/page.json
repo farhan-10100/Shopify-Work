@@ -1,0 +1,181 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "cosmic_hero_UJcFmE": {
+      "type": "cosmic-hero",
+      "name": "Cosmic Fashion Hero",
+      "settings": {
+        "image_left": "shopify://shop_images/cosmic-hero-center.png",
+        "heading": "A STYLE THAT FITS EVERYONE",
+        "description": "Be inspired by sleek shapes, fresh colors and expressive prints",
+        "button_label": "Shop collection",
+        "button_link": ""
+      }
+    },
+    "featured_new_arrivals_cbx7re": {
+      "type": "featured-new-arrivals",
+      "blocks": {
+        "product_card_XGajXr": {
+          "type": "product_card",
+          "settings": {
+            "product": "saint-laurent",
+            "custom_title": ""
+          }
+        },
+        "product_card_DFW7We": {
+          "type": "product_card",
+          "settings": {
+            "product": "loewe",
+            "custom_title": ""
+          }
+        },
+        "product_card_AJmb77": {
+          "type": "product_card",
+          "settings": {
+            "product": "balenciaga",
+            "custom_title": ""
+          }
+        },
+        "product_card_XR84KL": {
+          "type": "product_card",
+          "settings": {
+            "product": "gucci",
+            "custom_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_card_XGajXr",
+        "product_card_DFW7We",
+        "product_card_AJmb77",
+        "product_card_XR84KL"
+      ],
+      "name": "New Arrivals Showcase",
+      "settings": {
+        "heading": "New in",
+        "description": "Shop the latest fashion trends from the top luxury designers.",
+        "button_label": "Shop New In",
+        "button_link": ""
+      }
+    },
+    "featured_categories_8Fbnhw": {
+      "type": "featured-categories",
+      "blocks": {
+        "category_F7Prem": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/featured-catagory-1.png",
+            "heading": "Designer bags",
+            "description": "Elevate your style with these designer bags",
+            "button_label": "Shop bags",
+            "link": ""
+          }
+        },
+        "category_wHVpaH": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/featured-catagory-2.png",
+            "heading": "A shoe for every occasion",
+            "description": "Elevate your style with these fashion sneakers",
+            "button_label": "Shop shoes",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_F7Prem",
+        "category_wHVpaH"
+      ],
+      "name": "Featured Categories",
+      "settings": {}
+    },
+    "iconic_designers_fDzKmK": {
+      "type": "iconic-designers",
+      "blocks": {
+        "designer_dNGwkB": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-1.png",
+            "brand_name": "Bottega Veneta",
+            "link": ""
+          }
+        },
+        "designer_MbLQiH": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-2.png",
+            "brand_name": "Balenciaga",
+            "link": ""
+          }
+        },
+        "designer_XjHbrf": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-3.png",
+            "brand_name": "Jimmy Choo",
+            "link": ""
+          }
+        },
+        "designer_64EUNT": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-4.png",
+            "brand_name": "Balmain",
+            "link": ""
+          }
+        },
+        "designer_NJijpy": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-5.png",
+            "brand_name": "Gucci",
+            "link": ""
+          }
+        },
+        "designer_awBpQf": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-6.png",
+            "brand_name": "Loewe",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "designer_dNGwkB",
+        "designer_MbLQiH",
+        "designer_XjHbrf",
+        "designer_64EUNT",
+        "designer_NJijpy",
+        "designer_awBpQf"
+      ],
+      "name": "Iconic Designers",
+      "settings": {
+        "heading": "ICONIC DESIGNERS"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cosmic_hero_UJcFmE",
+    "featured_new_arrivals_cbx7re",
+    "featured_categories_8Fbnhw",
+    "iconic_designers_fDzKmK"
+  ]
+}

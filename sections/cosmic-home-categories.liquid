@@ -1,0 +1,345 @@
+{% comment %}
+  COSMIC FASHION — HOMEPAGE CATEGORIES
+
+  FIX:
+  - Single border for every button
+  - No overlapping button text
+  - Whole image card clickable
+  - Same Figma layout
+  - Editable Shopify blocks
+{% endcomment %}
+
+<section
+  id="cosmic-home-{{ section.id }}"
+  class="cosmic-home-categories"
+>
+  <div class="cosmic-home-categories__container">
+    {% if section.settings.show_divider %}
+      <div
+        class="cosmic-home-categories__divider"
+        aria-hidden="true"
+      ></div>
+    {% endif %}
+
+    <div class="cosmic-home-categories__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'category' %}
+          <div
+            class="cosmic-home-categories__card"
+            {{ block.shopify_attributes }}
+          >
+            <a
+              href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+              class="cosmic-home-categories__card-link"
+              aria-label="{{ block.settings.button_text | escape }}"
+            >
+              {% if block.settings.image != blank %}
+                {{
+                  block.settings.image
+                  | image_url: width: 1200
+                  | image_tag:
+                    class: 'cosmic-home-categories__image',
+                    loading: 'lazy',
+                    widths: '360, 540, 750, 1000, 1200',
+                    sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw'
+                }}
+
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'cosmic-home-categories__placeholder' }}
+              {% endif %}
+
+              <span class="cosmic-home-categories__overlay">
+                <span class="cosmic-home-categories__button-label">
+                  {{ block.settings.button_text | escape }}
+                </span>
+              </span>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* SECTION */
+
+  #cosmic-home-{{ section.id }} {
+    background: #ffffff;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 0 0 80px;
+  }
+
+  #cosmic-home-{{ section.id }} *,
+  #cosmic-home-{{ section.id }} *::before,
+  #cosmic-home-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* MAIN CONTAINER */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5.5%;
+  }
+
+  /* HEADER DIVIDER */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__divider {
+    width: 100%;
+    height: 1px;
+    background: #ded8d8;
+  }
+
+  /* THREE IMAGE GRID */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 100px;
+  }
+
+  /* IMAGE CARD */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 443 / 532;
+    overflow: hidden;
+    background: #f3f3f3;
+  }
+
+  /* FULL CARD CLICKABLE LINK */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+  }
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card-link::before,
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card-link::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* IMAGE */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__image,
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s ease;
+  }
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card:hover .cosmic-home-categories__image {
+    transform: scale(1.025);
+  }
+
+  /* BOTTOM CENTER OVERLAY */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px 12px;
+    pointer-events: none;
+  }
+
+  /* BUTTON LOOK — SPAN, NOT THEME BUTTON */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: relative;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    min-height: 41px;
+    height: auto !important;
+
+    padding: 5px 9px !important;
+    margin: 0 !important;
+
+    border: 2px solid #ffffff !important;
+    border-radius: 0 !important;
+    outline: none;
+    box-shadow: none !important;
+
+    background: rgba(0, 0, 0, 0.08);
+    color: #ffffff !important;
+
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    text-align: center;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+  }
+
+  /* PREVENT EXTRA PSEUDO BORDERS */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label::before,
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* HOVER */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card-link:hover .cosmic-home-categories__button-label {
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff !important;
+  }
+
+  /* KEYBOARD FOCUS */
+
+  #cosmic-home-{{ section.id }} .cosmic-home-categories__card-link:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: -3px;
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__container {
+      padding: 0 24px;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__grid {
+      gap: 12px;
+      margin-top: 65px;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label {
+      font-size: 15px !important;
+      min-height: 34px;
+      padding: 5px 8px !important;
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 599px) {
+    #cosmic-home-{{ section.id }} {
+      padding-bottom: 40px;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__container {
+      padding: 0 16px;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 35px;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__card {
+      aspect-ratio: 4 / 5;
+    }
+
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label {
+      font-size: 16px !important;
+      min-height: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__image,
+    #cosmic-home-{{ section.id }} .cosmic-home-categories__button-label {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cosmic Home Categories",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show Header Divider",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Fashion Category",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cosmic Home Categories",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP MEN"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP WOMEN"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP KIDS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

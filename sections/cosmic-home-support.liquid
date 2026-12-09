@@ -1,0 +1,367 @@
+{% comment %}
+  COSMIC FASHION — HOME SUPPORT CARDS
+  Figma-style magnifier with shaped handle.
+{% endcomment %}
+
+<section
+  id="cosmic-support-{{ section.id }}"
+  class="cosmic-home-support"
+>
+  <div class="cosmic-home-support__container">
+    <div class="cosmic-home-support__grid">
+      <!-- MAKE CUSTOM REQUEST -->
+
+      <a
+        href="{{ section.settings.request_link | default: routes.root_url }}"
+        class="cosmic-home-support__card"
+      >
+        <span class="cosmic-home-support__icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Circular magnifying glass -->
+            <circle
+              cx="16.2"
+              cy="15.4"
+              r="9.4"
+              stroke="currentColor"
+              stroke-width="2.8"
+            />
+
+            <!-- Short connector -->
+            <path
+              d="M23.2 22.5L27.2 26.5"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <!-- Rounded thick handle -->
+            <path
+              d="M27.4 25.5
+                 C28.2 24.7 29.5 24.7 30.3 25.5
+                 L35.2 30.4
+                 C36.2 31.4 36.2 32.8 35.2 33.8
+                 L33.8 35.2
+                 C32.8 36.2 31.4 36.2 30.4 35.2
+                 L25.5 30.3
+                 C24.7 29.5 24.7 28.2 25.5 27.4
+                 Z"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+
+        <span class="cosmic-home-support__content">
+          <span class="cosmic-home-support__title">
+            {{ section.settings.request_title | escape }}
+          </span>
+          <span class="cosmic-home-support__description">
+            {{ section.settings.request_description | escape }}
+          </span>
+        </span>
+      </a>
+
+      <!-- SUPPORT -->
+
+      <a
+        href="{{ section.settings.support_link | default: routes.root_url }}"
+        class="cosmic-home-support__card"
+      >
+        <span class="cosmic-home-support__icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9 21V18C9 11 14 6 20 6C26 6 31 11 31 18V21"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="6"
+              y="19"
+              width="7"
+              height="12"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <rect
+              x="27"
+              y="19"
+              width="7"
+              height="12"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <path
+              d="M31 30C31 34 28 36 23 36H20"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="17"
+              y="33"
+              width="7"
+              height="5"
+              rx="2.5"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+
+        <span class="cosmic-home-support__content">
+          <span class="cosmic-home-support__title">
+            {{ section.settings.support_title | escape }}
+          </span>
+          <span class="cosmic-home-support__description">
+            {{ section.settings.support_description | escape }}
+          </span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #cosmic-support-{{ section.id }} {
+    width: 100%;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background: #ffffff;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  #cosmic-support-{{ section.id }} *,
+  #cosmic-support-{{ section.id }} *::before,
+  #cosmic-support-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5.5%;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    min-height: 134px;
+    padding: 18px 26px;
+    margin: 0;
+    border: 1px solid #bdbdbd;
+    border-radius: 0;
+    background: #ffffff;
+    color: #222222;
+    text-decoration: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__card::before,
+  #cosmic-support-{{ section.id }} .cosmic-home-support__card::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__card:hover {
+    border-color: #222222;
+    color: #222222;
+    text-decoration: none;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 5px;
+    color: #222222;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__icon svg {
+    display: block;
+    width: 36px;
+    height: 36px;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__title {
+    display: block;
+    color: #222222;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__description {
+    display: block;
+    color: #555555;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  #cosmic-support-{{ section.id }} .cosmic-home-support__card:focus-visible {
+    outline: 2px solid #222222;
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #cosmic-support-{{ section.id }} .cosmic-home-support__container {
+      padding: 0 24px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__card {
+      padding: 18px 20px;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    #cosmic-support-{{ section.id }} {
+      padding-top: 35px;
+      padding-bottom: 55px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__container {
+      padding: 0 16px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__card {
+      min-height: 120px;
+      padding: 18px 22px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__title {
+      font-size: 14px;
+    }
+
+    #cosmic-support-{{ section.id }} .cosmic-home-support__description {
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cosmic-support-{{ section.id }} .cosmic-home-support__card {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cosmic Home Support",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Make Custom Request"
+    },
+    {
+      "type": "text",
+      "id": "request_title",
+      "label": "Request Title",
+      "default": "Make custom request"
+    },
+    {
+      "type": "text",
+      "id": "request_description",
+      "label": "Request Description",
+      "default": "Need to source for a specific item?"
+    },
+    {
+      "type": "url",
+      "id": "request_link",
+      "label": "Request Link"
+    },
+    {
+      "type": "header",
+      "content": "Support"
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "Support Title",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "support_description",
+      "label": "Support Description",
+      "default": "Speak directly to a representative"
+    },
+    {
+      "type": "url",
+      "id": "support_link",
+      "label": "Support Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Spacing",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Spacing",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cosmic Home Support"
+    }
+  ]
+}
+{% endschema %}

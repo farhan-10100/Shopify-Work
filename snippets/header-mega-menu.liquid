@@ -1,0 +1,536 @@
+{% comment %}
+  COSMIC FASHION PREMIUM MEGA MENU
+  - Reference-style white dropdown
+  - Width matches main navigation
+  - Dynamic Shopify submenu columns
+  - Separate promotional image per menu
+  - Same font as existing header
+  - Smooth desktop hover
+{% endcomment %}
+
+<style>
+  /* MAIN MENU */
+
+  .cosmic-header__nav .cosmic-mega-nav {
+    width: 100%;
+    margin: 0;
+    font-family: inherit;
+  }
+
+  .cosmic-header__nav .cosmic-mega-nav__items {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.9vw, 25px);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cosmic-header__nav .cosmic-mega-nav__item {
+    display: inline-flex !important;
+    align-items: center;
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cosmic-mega-nav__details {
+    position: static;
+  }
+
+  /* MENU LABEL AND CENTERED ARROW */
+
+  .cosmic-header__nav .cosmic-mega-nav__trigger,
+  .cosmic-header__nav .cosmic-mega-nav__plain-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 54px;
+    margin: 0;
+    padding: 10px 0 !important;
+    border: 0;
+    background: transparent;
+    color: #171717;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cosmic-mega-nav__trigger {
+    list-style: none;
+  }
+
+  .cosmic-mega-nav__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .cosmic-mega-nav__trigger::marker {
+    content: '';
+  }
+
+  .cosmic-mega-nav__arrow {
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .cosmic-mega-nav__details[open] .cosmic-mega-nav__arrow {
+    transform: rotate(225deg);
+    margin-top: 2px;
+  }
+
+  .cosmic-mega-nav__trigger:hover .cosmic-mega-nav__label,
+  .cosmic-mega-nav__details[open] .cosmic-mega-nav__label,
+  .cosmic-mega-nav__plain-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* REFERENCE-STYLE COMPACT DROPDOWN */
+
+  .cosmic-header__nav .cosmic-mega-nav__panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 100;
+    width: var(--cosmic-menu-width, 900px);
+    max-width: calc(100vw - 32px);
+    max-height: min(75vh, 720px);
+    overflow-y: auto;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #171717;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+    font-family: inherit;
+  }
+
+  /* FIVE TEXT COLUMNS + RIGHT IMAGE */
+
+  .cosmic-mega-nav__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 34%);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    margin: 0;
+    padding: 20px 24px;
+    box-sizing: border-box;
+  }
+
+  .cosmic-mega-nav__inner--no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cosmic-mega-nav__columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    align-content: start;
+  }
+
+  .cosmic-mega-nav__column {
+    min-width: 0;
+  }
+
+  /* SUBMENU HEADINGS */
+
+  .cosmic-mega-nav__heading {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 0;
+    color: #171717;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  /* SUBMENU LINKS */
+
+  .cosmic-mega-nav__subitems {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .cosmic-mega-nav__subitems li {
+    display: block;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .cosmic-mega-nav__sublink {
+    display: inline-block;
+    padding: 0;
+    color: #171717;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .cosmic-mega-nav__heading:hover,
+  .cosmic-mega-nav__sublink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* RIGHT PROMOTIONAL IMAGE */
+
+  .cosmic-mega-nav__image-link {
+    display: block;
+    color: #171717;
+    text-decoration: none;
+  }
+
+  .cosmic-mega-nav__image-frame {
+    width: 100%;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  .cosmic-mega-nav__image {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .cosmic-mega-nav__image-link:hover .cosmic-mega-nav__image {
+    transform: scale(1.025);
+  }
+
+  .cosmic-mega-nav__image-caption {
+    display: block;
+    margin-top: 10px;
+    color: #171717;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* FOCUS */
+
+  .cosmic-mega-nav__trigger:focus-visible,
+  .cosmic-mega-nav__plain-link:focus-visible,
+  .cosmic-mega-nav__panel a:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
+  }
+
+  /* SMALL DESKTOP */
+
+  @media screen and (min-width: 990px) and (max-width: 1199px) {
+    .cosmic-mega-nav__inner {
+      grid-template-columns: minmax(0, 1fr) 30%;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .cosmic-mega-nav__columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cosmic-mega-nav__image {
+      height: 290px;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .cosmic-header__nav .cosmic-mega-nav {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cosmic-mega-nav__arrow,
+    .cosmic-mega-nav__image {
+      transition: none;
+    }
+  }
+</style>
+
+<nav
+  class="header__inline-menu cosmic-mega-nav"
+  aria-label="Desktop navigation"
+>
+  <ul class="cosmic-mega-nav__items" role="list">
+    {% for link in section.settings.menu.links %}
+      <li class="cosmic-mega-nav__item">
+        {% if link.links != blank %}
+          {% assign menu_image = blank %}
+          {% assign menu_caption = blank %}
+          {% assign menu_image_link = blank %}
+          {% assign current_menu = link.title | strip | downcase %}
+
+          {% for block in section.blocks %}
+            {% if block.type == 'menu_promotion' %}
+              {% assign configured_menu = block.settings.menu_name | strip | downcase %}
+
+              {% if configured_menu == current_menu %}
+                {% assign menu_image = block.settings.image %}
+                {% assign menu_caption = block.settings.caption %}
+                {% assign menu_image_link = block.settings.image_link %}
+                {% break %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+
+          <details
+            class="cosmic-mega-nav__details"
+            data-cosmic-mega
+          >
+            <summary
+              class="cosmic-mega-nav__trigger"
+              aria-label="{{ link.title | escape }} submenu"
+            >
+              <span class="cosmic-mega-nav__label">
+                {{ link.title | escape }}
+              </span>
+
+              <span
+                class="cosmic-mega-nav__arrow"
+                aria-hidden="true"
+              ></span>
+            </summary>
+
+            <div class="cosmic-mega-nav__panel">
+              <div class="cosmic-mega-nav__inner{% if menu_image == blank %} cosmic-mega-nav__inner--no-image{% endif %}">
+                <!-- DYNAMIC SUBMENU COLUMNS -->
+
+                <div class="cosmic-mega-nav__columns">
+                  {% for childlink in link.links %}
+                    <div class="cosmic-mega-nav__column">
+                      <a
+                        href="{{ childlink.url }}"
+                        class="cosmic-mega-nav__heading"
+                        {% if childlink.current %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        {{ childlink.title | escape }}
+                      </a>
+
+                      {% if childlink.links != blank %}
+                        <ul class="cosmic-mega-nav__subitems" role="list">
+                          {% for grandchildlink in childlink.links %}
+                            <li>
+                              <a
+                                href="{{ grandchildlink.url }}"
+                                class="cosmic-mega-nav__sublink"
+                                {% if grandchildlink.current %}
+                                  aria-current="page"
+                                {% endif %}
+                              >
+                                {{ grandchildlink.title | escape }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+
+                <!-- DIFFERENT IMAGE FOR EACH MENU -->
+
+                {% if menu_image != blank %}
+                  <a
+                    class="cosmic-mega-nav__image-link"
+                    href="{{ menu_image_link | default: link.url }}"
+                  >
+                    <div class="cosmic-mega-nav__image-frame">
+                      {{
+                        menu_image
+                        | image_url: width: 900
+                        | image_tag:
+                          class: 'cosmic-mega-nav__image',
+                          loading: 'lazy',
+                          widths: '300, 450, 600, 900',
+                          sizes: '(max-width: 1199px) 250px, 340px'
+                      }}
+                    </div>
+
+                    {% if menu_caption != blank %}
+                      <span class="cosmic-mega-nav__image-caption">
+                        {{ menu_caption | escape }}
+                      </span>
+                    {% endif %}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </details>
+
+        {% else %}
+          <a
+            href="{{ link.url }}"
+            class="cosmic-mega-nav__plain-link"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<script>
+  (() => {
+    const NAV_SELECTOR = '.cosmic-mega-nav';
+    const MENU_SELECTOR = '[data-cosmic-mega]';
+    const CLOSE_DELAY = 400;
+
+    const desktopQuery = window.matchMedia('(min-width: 990px) and (hover: hover) and (pointer: fine)');
+
+    function initializeCosmicMega(root = document) {
+      const navs = [];
+
+      if (root.matches && root.matches(NAV_SELECTOR)) {
+        navs.push(root);
+      }
+
+      navs.push(...root.querySelectorAll(NAV_SELECTOR));
+
+      navs.forEach((nav) => {
+        if (nav.dataset.cosmicInitialized === 'true') return;
+
+        nav.dataset.cosmicInitialized = 'true';
+
+        const menus = [...nav.querySelectorAll(MENU_SELECTOR)];
+        const timers = new WeakMap();
+        const menuList = nav.querySelector('.cosmic-mega-nav__items');
+
+        function updateDropdownWidth() {
+          if (!menuList) return;
+
+          const items = [...menuList.children];
+
+          if (!items.length) return;
+
+          const firstRect = items[0].getBoundingClientRect();
+          const lastRect = items[items.length - 1].getBoundingClientRect();
+
+          const width = Math.max(0, lastRect.right - firstRect.left);
+
+          if (width > 0) {
+            nav.style.setProperty('--cosmic-menu-width', `${Math.round(width)}px`);
+          }
+        }
+
+        updateDropdownWidth();
+
+        window.addEventListener('resize', updateDropdownWidth);
+
+        function cancelClose(menu) {
+          clearTimeout(timers.get(menu));
+          timers.delete(menu);
+        }
+
+        function closeMenu(menu) {
+          cancelClose(menu);
+          menu.open = false;
+        }
+
+        function openMenu(menu) {
+          menus.forEach((otherMenu) => {
+            if (otherMenu !== menu) closeMenu(otherMenu);
+          });
+
+          cancelClose(menu);
+          updateDropdownWidth();
+          menu.open = true;
+        }
+
+        function scheduleClose(menu) {
+          cancelClose(menu);
+
+          const timer = setTimeout(() => {
+            if (!menu.matches(':hover') && !menu.contains(document.activeElement)) {
+              closeMenu(menu);
+            }
+          }, CLOSE_DELAY);
+
+          timers.set(menu, timer);
+        }
+
+        menus.forEach((menu) => {
+          menu.addEventListener('mouseenter', () => {
+            if (desktopQuery.matches) openMenu(menu);
+          });
+
+          menu.addEventListener('mouseleave', () => {
+            if (desktopQuery.matches) scheduleClose(menu);
+          });
+
+          menu.addEventListener('focusin', () => {
+            openMenu(menu);
+          });
+
+          menu.addEventListener('focusout', (event) => {
+            if (!menu.contains(event.relatedTarget)) {
+              scheduleClose(menu);
+            }
+          });
+
+          menu.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+
+            closeMenu(menu);
+            menu.querySelector('summary')?.focus();
+          });
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!nav.contains(event.target)) {
+            menus.forEach(closeMenu);
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        initializeCosmicMega();
+      });
+    } else {
+      initializeCosmicMega();
+    }
+
+    document.addEventListener('shopify:section:load', (event) => {
+      initializeCosmicMega(event.target);
+    });
+  })();
+</script>

@@ -1,0 +1,455 @@
+{% comment %}
+  COSMIC FASHION — CUSTOM REQUEST SECTION
+  Figma-inspired layout:
+  - Three fashion image cards
+  - Two bordered action cards
+  - Editable images, labels and links
+{% endcomment %}
+
+<section
+  id="cosmic-request-{{ section.id }}"
+  class="cosmic-request"
+>
+  <div class="cosmic-request__container">
+    <!-- THREE FASHION CARDS -->
+
+    <div class="cosmic-request__categories">
+      {% for block in section.blocks %}
+        {% if block.type == 'category' %}
+          <div
+            class="cosmic-request__category"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | image_url: width: 1000
+                | image_tag:
+                  class: 'cosmic-request__image',
+                  loading: 'lazy',
+                  widths: '300, 500, 750, 1000',
+                  sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw'
+              }}
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag: 'cosmic-request__placeholder' }}
+            {% endif %}
+
+            <div class="cosmic-request__category-overlay">
+              <a
+                class="cosmic-request__shop-button"
+                href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+              >
+                {{ block.settings.button_text | escape }}
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- TWO ACTION CARDS -->
+
+    <div class="cosmic-request__actions">
+      <!-- MAKE CUSTOM REQUEST -->
+
+      <a
+        href="{{ section.settings.request_link | default: routes.root_url }}"
+        class="cosmic-request__action"
+      >
+        <div class="cosmic-request__action-icon">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="17"
+              cy="17"
+              r="10"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <path
+              d="M24.5 24.5L34 34"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="cosmic-request__action-content">
+          <h3>
+            {{ section.settings.request_title | escape }}
+          </h3>
+
+          <p>
+            {{ section.settings.request_description | escape }}
+          </p>
+        </div>
+      </a>
+
+      <!-- SUPPORT -->
+
+      <a
+        href="{{ section.settings.support_link | default: routes.root_url }}"
+        class="cosmic-request__action"
+      >
+        <div class="cosmic-request__action-icon">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 22V19C9 10 15 6 20 6C25 6 31 10 31 19V22"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="6"
+              y="19"
+              width="7"
+              height="12"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <rect
+              x="27"
+              y="19"
+              width="7"
+              height="12"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <path
+              d="M31 31C31 35 27 36 23 36H20"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="cosmic-request__action-content">
+          <h3>
+            {{ section.settings.support_title | escape }}
+          </h3>
+
+          <p>
+            {{ section.settings.support_description | escape }}
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #cosmic-request-{{ section.id }} {
+    background: #ffffff;
+    color: #222222;
+    padding: 60px 0 65px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  #cosmic-request-{{ section.id }} *,
+  #cosmic-request-{{ section.id }} *::before,
+  #cosmic-request-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* MAIN CONTAINER */
+
+  #cosmic-request-{{ section.id }} .cosmic-request__container {
+    width: 100%;
+    max-width: 1240px;
+    padding: 0 52px;
+    margin: 0 auto;
+  }
+
+  /* THREE IMAGE GRID */
+
+  #cosmic-request-{{ section.id }} .cosmic-request__categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+    width: 100%;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__category {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 264 / 317;
+    overflow: hidden;
+    background: #f3f3f3;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__image,
+  #cosmic-request-{{ section.id }} .cosmic-request__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__category:hover .cosmic-request__image {
+    transform: scale(1.035);
+  }
+
+  /* BOTTOM IMAGE BUTTONS */
+
+  #cosmic-request-{{ section.id }} .cosmic-request__category-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 12px 13px;
+    pointer-events: none;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__shop-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 25px;
+    padding: 3px 7px;
+    border: 1px solid #ffffff;
+    background: rgba(0, 0, 0, 0.08);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: auto;
+    transition: background 0.2s ease;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__shop-button:hover {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  /* BOTTOM TWO CARDS */
+
+  #cosmic-request-{{ section.id }} .cosmic-request__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 108px;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 134px;
+    padding: 18px 31px;
+    border: 1px solid #bdbdbd;
+    background: #ffffff;
+    color: #222222;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action:hover {
+    border-color: #222222;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 7px;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action-icon svg {
+    display: block;
+    width: 36px;
+    height: 36px;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action-content h3 {
+    margin: 0 0 5px;
+    color: #222222;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  #cosmic-request-{{ section.id }} .cosmic-request__action-content p {
+    margin: 0;
+    color: #555555;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+    #cosmic-request-{{ section.id }} .cosmic-request__container {
+      padding: 0 24px;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__actions {
+      margin-top: 65px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 599px) {
+    #cosmic-request-{{ section.id }} {
+      padding: 30px 0 40px;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__container {
+      padding: 0 16px;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__categories {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__category {
+      aspect-ratio: 4 / 5;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__actions {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 45px;
+    }
+
+    #cosmic-request-{{ section.id }} .cosmic-request__action {
+      min-height: 120px;
+      padding: 18px 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cosmic-request-{{ section.id }} .cosmic-request__image,
+    #cosmic-request-{{ section.id }} .cosmic-request__shop-button,
+    #cosmic-request-{{ section.id }} .cosmic-request__action {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cosmic Custom Request",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Make Custom Request Card"
+    },
+    {
+      "type": "text",
+      "id": "request_title",
+      "label": "Title",
+      "default": "Make custom request"
+    },
+    {
+      "type": "text",
+      "id": "request_description",
+      "label": "Description",
+      "default": "Need to source for a specific item?"
+    },
+    {
+      "type": "url",
+      "id": "request_link",
+      "label": "Custom Request Link"
+    },
+    {
+      "type": "header",
+      "content": "Support Card"
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "Title",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "support_description",
+      "label": "Description",
+      "default": "Speak directly to a representative"
+    },
+    {
+      "type": "url",
+      "id": "support_link",
+      "label": "Support Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Fashion Category",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cosmic Custom Request",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP MEN"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP WOMEN"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "button_text": "SHOP KIDS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

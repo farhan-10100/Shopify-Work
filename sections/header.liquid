@@ -1,0 +1,788 @@
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
+
+{% if settings.predictive_search_enabled %}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+{% if section.settings.menu_type_desktop == 'mega' %}
+  {{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}
+{% endif %}
+
+<style>
+  /* COSMIC FASHION ORIGINAL HEADER */
+
+  .cosmic-header-wrapper {
+    position: relative;
+    background: #ffffff;
+    color: #171717;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .cosmic-header {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 5.5%;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .cosmic-header__top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 84px;
+  }
+
+  .cosmic-header__left {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+  }
+
+  /* COUNTRY SELECTOR */
+
+  .cosmic-header__country {
+    display: flex;
+    align-items: center;
+  }
+
+  .cosmic-header__country localization-form {
+    display: block;
+  }
+
+  .cosmic-header__country .localization-form {
+    margin: 0;
+    padding: 0;
+  }
+
+  .cosmic-header__country .localization-form__select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    width: auto;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 18px 0 0;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #171717;
+    cursor: pointer;
+  }
+
+  .cosmic-header__country .localization-form__select::before,
+  .cosmic-header__country .localization-form__select::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .cosmic-header__country .localization-form__select > span {
+    font-size: 0 !important;
+    line-height: 0;
+  }
+
+  .cosmic-header__country .localization-form__select > span::before {
+    content: '';
+    display: inline-block;
+    width: 23px;
+    height: 16px;
+    border-radius: 2px;
+    background-image: var(--cosmic-country-flag);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+  }
+
+  .cosmic-header__country .localization-form__select .icon-caret {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 6px;
+    color: #171717;
+  }
+
+  .cosmic-header__country .disclosure__list-wrapper {
+    z-index: 20;
+    background: #ffffff;
+  }
+
+  .cosmic-header__country .disclosure__button {
+    border: none;
+    background: transparent;
+  }
+
+  .cosmic-header__country .localization-form__select:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 4px;
+  }
+
+  .cosmic-header__static-country {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .cosmic-header__static-country img {
+    display: block;
+    width: 23px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .cosmic-header__static-country svg {
+    width: 9px;
+    height: 6px;
+  }
+
+  /* CENTER LOGO */
+
+  .cosmic-header__brand {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-left: 10px;
+    border-left: 1px solid #222222;
+  }
+
+  .cosmic-header__brand .header__heading {
+    margin: 0;
+  }
+
+  .cosmic-header__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #171717;
+    text-decoration: none;
+  }
+
+  .cosmic-header__wordmark {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .cosmic-header__logo-image {
+    display: block;
+    width: auto;
+    max-height: 45px;
+    object-fit: contain;
+  }
+
+  /* RIGHT ICONS */
+
+  .cosmic-header__actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 7px;
+  }
+
+  .cosmic-header__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 40px;
+    padding: 7px;
+    border: 0;
+    background: transparent;
+    color: #171717;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .cosmic-header__icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cosmic-header__icon:hover {
+    opacity: 0.65;
+  }
+
+  .cosmic-header__cart-count {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 50%;
+    background: #171717;
+    color: #ffffff;
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  .cosmic-header__search {
+    display: flex;
+    align-items: center;
+  }
+
+  .cosmic-header__search .header__icon {
+    width: 34px;
+    height: 40px;
+  }
+
+  .cosmic-header__search .svg-wrapper,
+  .cosmic-header__search .header__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* MAIN NAVIGATION */
+
+  .cosmic-header__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    position: relative;
+  }
+
+  .cosmic-header__nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.9vw, 25px);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cosmic-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 0;
+    color: #171717;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cosmic-header__nav-link:hover {
+    opacity: 0.6;
+  }
+
+  .cosmic-header__nav-link[aria-current='page'] {
+    font-weight: 700;
+  }
+
+  .cosmic-header__nav .header__inline-menu {
+    margin: 0;
+  }
+
+  .cosmic-header__nav .header__menu-item {
+    padding: 12px 0;
+    font-size: 11px;
+    color: #171717;
+  }
+
+  .cosmic-header__nav .header__active-menu-item {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .cosmic-header__nav .list-menu--inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.9vw, 25px);
+    flex-wrap: wrap;
+  }
+
+  .cosmic-header__nav .header__submenu {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+  }
+
+  /* REMOVE NAVIGATION LIST DOTS */
+
+  .cosmic-header__nav ul,
+  .cosmic-header__nav li,
+  .cosmic-header__nav .list-menu,
+  .cosmic-header__nav .list-menu__item {
+    list-style: none !important;
+    list-style-type: none !important;
+  }
+
+  .cosmic-header__nav li {
+    padding-left: 0;
+  }
+
+  .cosmic-header__nav li::marker {
+    content: none !important;
+  }
+
+  .cosmic-header__nav li::before,
+  .cosmic-header__nav li::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .cosmic-header__nav-list {
+    padding-left: 0 !important;
+  }
+
+  /* KEEP DESKTOP NAVIGATION HORIZONTAL */
+
+  @media screen and (min-width: 990px) {
+    .cosmic-header__nav {
+      width: 100%;
+      min-height: 54px;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cosmic-header__nav > .header__inline-menu {
+      display: block !important;
+      width: 100%;
+      margin: 0;
+    }
+
+    .cosmic-header__nav > .header__inline-menu > .list-menu--inline {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: clamp(12px, 1.9vw, 25px);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      width: auto !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li > a,
+    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li > header-menu {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cosmic-header__nav .header__menu-item {
+      white-space: nowrap;
+    }
+  }
+
+  /* MOBILE DRAWER */
+
+  .cosmic-header__drawer {
+    display: none;
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+    .cosmic-header {
+      padding: 0 20px;
+    }
+
+    .cosmic-header__top {
+      grid-template-columns: 1fr auto 1fr;
+      min-height: 68px;
+    }
+
+    .cosmic-header__drawer {
+      display: flex;
+      align-items: center;
+    }
+
+    .cosmic-header__drawer header-drawer {
+      display: block;
+    }
+
+    .cosmic-header__drawer .header__icon {
+      width: 38px;
+      height: 40px;
+    }
+
+    .cosmic-header__country {
+      display: none;
+    }
+
+    .cosmic-header__brand {
+      border: 0;
+      padding: 0;
+    }
+
+    .cosmic-header__wordmark {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+    }
+
+    .cosmic-header__actions {
+      gap: 2px;
+    }
+
+    .cosmic-header__nav {
+      display: none;
+    }
+
+    .cosmic-header__account,
+    .cosmic-header__wishlist {
+      display: none;
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 480px) {
+    .cosmic-header {
+      padding: 0 12px;
+    }
+
+    .cosmic-header__top {
+      min-height: 60px;
+    }
+
+    .cosmic-header__wordmark {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+    }
+
+    .cosmic-header__actions {
+      gap: 0;
+    }
+
+    .cosmic-header__icon,
+    .cosmic-header__search .header__icon {
+      width: 32px;
+      height: 36px;
+      padding: 6px;
+    }
+
+    .cosmic-header__logo-image {
+      max-height: 32px;
+      max-width: 145px;
+    }
+  }
+</style>
+
+{%- liquid
+  assign has_country_selector = false
+
+  if section.settings.enable_country_selector and localization.available_countries.size > 1
+    assign has_country_selector = true
+  endif
+
+  assign country_code = localization.country.iso_code | downcase
+  assign country_flag_url = 'https://flagcdn.com/w40/' | append: country_code | append: '.png'
+-%}
+
+<div class="cosmic-header-wrapper">
+  <header class="cosmic-header">
+    <!-- TOP HEADER -->
+
+    <div class="cosmic-header__top">
+      <!-- LEFT: COUNTRY SELECTOR / MOBILE DRAWER -->
+
+      <div class="cosmic-header__left">
+        <div class="cosmic-header__drawer">
+          {% render 'header-drawer',
+            show_country_selector: has_country_selector,
+            show_language_selector: false,
+            show_social_links: false
+          %}
+        </div>
+
+        <div
+          class="cosmic-header__country"
+          style="--cosmic-country-flag: url('{{ country_flag_url }}');"
+        >
+          {% if has_country_selector %}
+            <localization-form data-prevent-hide>
+              {% form 'localization', id: 'CosmicCountryForm', class: 'localization-form' %}
+                <h2
+                  class="visually-hidden"
+                  id="CosmicCountryLabel"
+                >
+                  {{ 'localization.country_label' | t }}
+                </h2>
+
+                {% render 'country-localization', localPosition: 'CosmicCountry' %}
+              {% endform %}
+            </localization-form>
+
+          {% else %}
+            <div class="cosmic-header__static-country">
+              <img
+                src="{{ country_flag_url }}"
+                alt="{{ localization.country.name | escape }}"
+                width="23"
+                height="16"
+                loading="eager"
+              >
+
+              <svg
+                viewBox="0 0 10 6"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 1L5 5L9 1"
+                  stroke="currentColor"
+                  stroke-width="1"
+                />
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- CENTER: LOGO -->
+
+      <div class="cosmic-header__brand">
+        {% if request.page_type == 'index' %}
+          <h1 class="header__heading">
+        {% endif %}
+
+        <a
+          href="{{ routes.root_url }}"
+          class="cosmic-header__logo"
+          aria-label="Cosmic Fashion home"
+        >
+          {% if settings.logo != blank %}
+            {{
+              settings.logo
+              | image_url: width: 500
+              | image_tag: class: 'cosmic-header__logo-image', loading: 'eager', alt: 'Cosmic Fashion'
+            }}
+
+          {% else %}
+            <span class="cosmic-header__wordmark"> COSMIC FASHION </span>
+          {% endif %}
+        </a>
+
+        {% if request.page_type == 'index' %}
+          </h1>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT: ICONS -->
+
+      <div class="cosmic-header__actions">
+        <!-- LIVE SEARCH -->
+
+        <div class="cosmic-header__search">
+          {% render 'cosmic-live-search' %}
+        </div>
+
+        <!-- ACCOUNT -->
+
+        {% if shop.customer_accounts_enabled %}
+          <a
+            href="{{ routes.account_url }}"
+            class="cosmic-header__icon cosmic-header__account"
+            aria-label="My account"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="3.5"></circle>
+              <path d="M5 20v-2.2c0-3.4 3.1-5.3 7-5.3s7 1.9 7 5.3V20H5Z"></path>
+            </svg>
+          </a>
+        {% endif %}
+
+        <!-- WISHLIST -->
+
+        {% if section.settings.wishlist_url != blank %}
+          <a
+            href="{{ section.settings.wishlist_url }}"
+            class="cosmic-header__icon cosmic-header__wishlist"
+            aria-label="Wishlist"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.4 5.8a5 5 0 0 0-7.1 0L12 7.1l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.1a5 5 0 0 0 0-7.1Z"></path>
+            </svg>
+          </a>
+
+        {% else %}
+          <span
+            class="cosmic-header__icon cosmic-header__wishlist"
+            aria-label="Wishlist not configured"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.4 5.8a5 5 0 0 0-7.1 0L12 7.1l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.1a5 5 0 0 0 0-7.1Z"></path>
+            </svg>
+          </span>
+        {% endif %}
+
+        <!-- CART -->
+
+        <a
+          href="{{ routes.cart_url }}"
+          class="cosmic-header__icon"
+          id="cart-icon-bubble"
+          aria-label="Shopping bag"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h16l-1.2 12H5.2L4 8Z"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+          </svg>
+
+          {% if cart.item_count > 0 %}
+            <span class="cosmic-header__cart-count">
+              {{ cart.item_count }}
+            </span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+
+    <!-- SECOND ROW: MAIN NAVIGATION -->
+
+    <div
+      class="cosmic-header__nav"
+      aria-label="Main navigation"
+    >
+      {% if section.settings.menu != blank %}
+        {% if section.settings.menu_type_desktop == 'mega' %}
+          {% render 'header-mega-menu' %}
+
+        {% else %}
+          {% render 'header-dropdown-menu' %}
+        {% endif %}
+
+      {% else %}
+        <ul class="cosmic-header__nav-list">
+          {% assign cosmic_menu_names = 'Men|Women|New In|Clothing|Shoes|Bags|Watches|Designers|Custom Request|Personal Shopper'
+            | split: '|'
+          %}
+
+          {% for item_name in cosmic_menu_names %}
+            <li>
+              <span class="cosmic-header__nav-link">
+                {{ item_name }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </header>
+</div>
+
+{% if settings.cart_type == 'notification' %}
+  {% render 'cart-notification',
+    color_scheme: section.settings.color_scheme,
+    desktop_menu_type: section.settings.menu_type_desktop
+  %}
+{% endif %}
+
+<script
+  src="{{ 'cart-notification.js' | asset_url }}"
+  defer
+></script>
+
+{% schema %}
+{
+  "name": "Cosmic Fashion Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu"
+    },
+    {
+      "type": "select",
+      "id": "menu_type_desktop",
+      "label": "Desktop Menu Type",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        },
+        {
+          "value": "mega",
+          "label": "Mega Menu"
+        }
+      ],
+      "default": "dropdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "label": "Show Country Selector",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "wishlist_url",
+      "label": "Wishlist Page URL"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_promotion",
+      "name": "Menu Promotional Image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_name",
+          "label": "Main Menu Name",
+          "info": "Enter the exact menu name, e.g. Men, Women, Shoes"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Promotional Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Image Caption"
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "Image Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20
+}
+{% endschema %}

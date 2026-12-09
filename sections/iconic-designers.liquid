@@ -1,0 +1,295 @@
+<section class="cosmic-designers">
+  <div class="cosmic-designers__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="cosmic-designers__heading">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {% endif %}
+
+    <div class="cosmic-designers__grid">
+      {% for block in section.blocks %}
+        <div
+          class="cosmic-designers__card"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.link != blank %}
+            <a
+              href="{{ block.settings.link }}"
+              class="cosmic-designers__link"
+              aria-label="{{ block.settings.brand_name | escape }}"
+            >
+          {% else %}
+            <div class="cosmic-designers__link">
+          {% endif %}
+
+          <div class="cosmic-designers__image-wrapper">
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | image_url: width: 600
+                | image_tag:
+                  class: 'cosmic-designers__image',
+                  loading: 'lazy',
+                  widths: '180, 260, 360, 480, 600',
+                  sizes: '(min-width: 990px) 200px, (min-width: 750px) 30vw, 45vw'
+              }}
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag: 'cosmic-designers__image cosmic-designers__placeholder' }}
+            {% endif %}
+          </div>
+
+          {% if block.settings.brand_name != blank %}
+            <h3 class="cosmic-designers__name">
+              {{ block.settings.brand_name | escape }}
+            </h3>
+          {% endif %}
+
+          {% if block.settings.link != blank %}
+            </a>
+          {% else %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* MAIN SECTION */
+
+  .cosmic-designers {
+    width: 100%;
+    background-color: #ffffff;
+  }
+
+  /* MAIN CONTAINER */
+
+  .cosmic-designers__container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+
+    /* Figma: Image bottom to footer = 363px */
+    padding: 40px 60px 333px;
+
+    box-sizing: border-box;
+  }
+
+  /* HEADING */
+
+  .cosmic-designers__heading {
+    margin: 0 0 28px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #222222;
+  }
+
+  /* DESIGNERS GRID */
+
+  .cosmic-designers__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+  }
+
+  /* DESIGNER CARD */
+
+  .cosmic-designers__card {
+    min-width: 0;
+  }
+
+  /* CARD LINK */
+
+  .cosmic-designers__link {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* IMAGE WRAPPER */
+
+  .cosmic-designers__image-wrapper {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background-color: #f5f5f5;
+  }
+
+  /* DESIGNER IMAGE */
+
+  .cosmic-designers__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* PLACEHOLDER */
+
+  .cosmic-designers__placeholder {
+    background-color: #f5f5f5;
+  }
+
+  /* DESIGNER NAME */
+
+  .cosmic-designers__name {
+    margin: 12px 0 0;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #222222;
+    overflow-wrap: anywhere;
+  }
+
+  /* MEDIUM DESKTOP */
+
+  @media screen and (max-width: 1199px) {
+    .cosmic-designers__container {
+      padding: 36px 32px 333px;
+    }
+
+    .cosmic-designers__grid {
+      gap: 14px;
+    }
+
+    .cosmic-designers__name {
+      font-size: 12px;
+    }
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+    .cosmic-designers__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+    .cosmic-designers__container {
+      padding: 32px 16px 90px;
+    }
+
+    .cosmic-designers__heading {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .cosmic-designers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cosmic-designers__name {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+  }
+
+  /* SMALL MOBILE */
+
+  @media screen and (max-width: 374px) {
+    .cosmic-designers__grid {
+      gap: 10px;
+    }
+
+    .cosmic-designers__name {
+      font-size: 11px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Iconic Designers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "ICONIC DESIGNERS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "designer",
+      "name": "Designer",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Designer image"
+        },
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Designer name",
+          "default": "Designer"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Designer link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Iconic Designers",
+      "blocks": [
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Bottega Veneta"
+          }
+        },
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Balenciaga"
+          }
+        },
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Jimmy Choo"
+          }
+        },
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Balmain"
+          }
+        },
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Gucci"
+          }
+        },
+        {
+          "type": "designer",
+          "settings": {
+            "brand_name": "Loewe"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

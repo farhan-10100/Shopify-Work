@@ -1,0 +1,640 @@
+<div class="cosmic-live-search">
+  <button
+    type="button"
+    class="cosmic-header__icon cosmic-live-search__trigger"
+    aria-label="Open search"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8"></circle>
+      <path d="m16 16 5 5"></path>
+    </svg>
+  </button>
+
+  <div class="cosmic-live-search__overlay" hidden>
+    <div class="cosmic-live-search__backdrop"></div>
+
+    <div
+      class="cosmic-live-search__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search Cosmic Fashion products"
+    >
+      <button
+        type="button"
+        class="cosmic-live-search__close"
+        aria-label="Close search"
+      >
+        &times;
+      </button>
+
+      <form
+        class="cosmic-live-search__form"
+        action="{{ routes.search_url }}"
+        method="get"
+        role="search"
+      >
+        <div class="cosmic-live-search__field">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+
+          <input
+            class="cosmic-live-search__input"
+            type="search"
+            name="q"
+            placeholder="Search products..."
+            autocomplete="off"
+            aria-label="Search products"
+          >
+
+          <input type="hidden" name="type" value="product">
+
+          <button type="submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 14 0m-6-6 6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="cosmic-live-search__results" aria-live="polite">
+        <p class="cosmic-live-search__hint">Start typing to discover products</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* SEARCH TRIGGER */
+
+  .cosmic-live-search__trigger {
+    appearance: none;
+  }
+
+  /* OVERLAY */
+
+  .cosmic-live-search__overlay[hidden] {
+    display: none !important;
+  }
+
+  .cosmic-live-search__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 165px 20px 20px;
+    box-sizing: border-box;
+  }
+
+  /* BACKGROUND */
+
+  .cosmic-live-search__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.28);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  /* TOP CENTER SEARCH POPUP */
+
+  .cosmic-live-search__dialog {
+    position: relative;
+
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100dvh - 185px);
+
+    margin: 0 auto;
+    padding: 34px;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+
+    animation: cosmicSearchSlideDown 0.22s ease-out;
+  }
+
+  @keyframes cosmicSearchSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* CLOSE BUTTON */
+
+  .cosmic-live-search__close {
+    position: absolute;
+    top: 9px;
+    right: 15px;
+
+    border: 0;
+    background: transparent;
+
+    color: #222222;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.2;
+
+    cursor: pointer;
+  }
+
+  .cosmic-live-search__close:hover {
+    opacity: 0.6;
+  }
+
+  /* SEARCH FORM */
+
+  .cosmic-live-search__form {
+    margin-top: 20px;
+  }
+
+  .cosmic-live-search__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 54px;
+    padding: 0 15px;
+
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    background: #ffffff;
+  }
+
+  .cosmic-live-search__field:focus-within {
+    border-color: #222222;
+  }
+
+  .cosmic-live-search__field svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: #222222;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+  }
+
+  /* INPUT */
+
+  .cosmic-live-search__input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+
+    background: transparent;
+    color: #171717;
+
+    font-family: inherit;
+    font-size: 15px;
+  }
+
+  .cosmic-live-search__input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .cosmic-live-search__input::placeholder {
+    color: #999999;
+  }
+
+  /* SUBMIT BUTTON */
+
+  .cosmic-live-search__field button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px;
+
+    border: 0;
+    background: transparent;
+
+    cursor: pointer;
+  }
+
+  /* RESULTS */
+
+  .cosmic-live-search__results {
+    padding-top: 16px;
+  }
+
+  .cosmic-live-search__hint,
+  .cosmic-live-search__message {
+    margin: 12px 0;
+
+    color: #888888;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* PRODUCT CARD */
+
+  .cosmic-live-search__product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 4px;
+
+    border-bottom: 1px solid #f0f0f0;
+
+    color: #222222;
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+  }
+
+  .cosmic-live-search__product:hover {
+    background: #fafafa;
+  }
+
+  .cosmic-live-search__product-image {
+    width: 58px;
+    height: 68px;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+
+    background: #f5f5f5;
+    border-radius: 4px;
+  }
+
+  .cosmic-live-search__product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+  }
+
+  .cosmic-live-search__product-title {
+    color: #222222;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .cosmic-live-search__product-price {
+    color: #777777;
+    font-size: 12px;
+  }
+
+  /* VIEW ALL RESULTS */
+
+  .cosmic-live-search__view-all {
+    display: block;
+
+    padding: 17px 4px 4px;
+
+    color: #171717;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: underline;
+  }
+
+  .cosmic-live-search__view-all:hover {
+    opacity: 0.65;
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 989px) {
+    .cosmic-live-search__overlay {
+      padding: 90px 20px 20px;
+    }
+
+    .cosmic-live-search__dialog {
+      max-width: 600px;
+      max-height: calc(100dvh - 110px);
+      padding: 30px;
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+    .cosmic-live-search__overlay {
+      padding: 75px 12px 12px;
+    }
+
+    .cosmic-live-search__dialog {
+      width: 100%;
+      max-width: 100%;
+      max-height: calc(100dvh - 90px);
+
+      margin: 0 auto;
+      padding: 28px 18px 20px;
+
+      border-radius: 8px;
+    }
+
+    .cosmic-live-search__form {
+      margin-top: 18px;
+    }
+
+    .cosmic-live-search__field {
+      height: 48px;
+      padding: 0 12px;
+    }
+
+    .cosmic-live-search__input {
+      font-size: 14px;
+    }
+
+    .cosmic-live-search__product-image {
+      width: 48px;
+      height: 58px;
+    }
+
+    .cosmic-live-search__product-title {
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cosmic-live-search__dialog {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const initializeSearch = (root) => {
+      if (root.dataset.searchInitialized === 'true') return;
+      root.dataset.searchInitialized = 'true';
+
+      const trigger = root.querySelector('.cosmic-live-search__trigger');
+      const overlay = root.querySelector('.cosmic-live-search__overlay');
+      const backdrop = root.querySelector('.cosmic-live-search__backdrop');
+      const closeButton = root.querySelector('.cosmic-live-search__close');
+      const input = root.querySelector('.cosmic-live-search__input');
+      const results = root.querySelector('.cosmic-live-search__results');
+
+      const searchUrl = {{ routes.search_url | json }};
+      const currency = {{ cart.currency.iso_code | json }};
+      const locale = {{ request.locale.iso_code | json }};
+      const rootUrl = {{ routes.root_url | json }};
+
+      let timer;
+      let controller;
+      let lastFocusedElement;
+      let requestNumber = 0;
+      let previousOverflow = '';
+
+      const message = (text) => {
+        results.replaceChildren();
+
+        const paragraph = document.createElement('p');
+        paragraph.className = 'cosmic-live-search__message';
+        paragraph.textContent = text;
+
+        results.appendChild(paragraph);
+      };
+
+      const openSearch = () => {
+        lastFocusedElement = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+
+        overlay.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+
+        document.body.style.overflow = 'hidden';
+        input.focus();
+      };
+
+      const closeSearch = () => {
+        overlay.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+
+        document.body.style.overflow = previousOverflow;
+
+        clearTimeout(timer);
+        controller?.abort();
+        requestNumber += 1;
+
+        lastFocusedElement?.focus();
+      };
+
+      trigger.addEventListener('click', openSearch);
+      closeButton.addEventListener('click', closeSearch);
+      backdrop.addEventListener('click', closeSearch);
+
+      overlay.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeSearch();
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusable = Array.from(
+            overlay.querySelectorAll('button, input, a[href]')
+          ).filter((element) => element.getClientRects().length);
+
+          if (!focusable.length) return;
+
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      const formatPrice = (amount) => {
+        if (amount === undefined || amount === null) return '';
+
+        const number = Number(amount);
+        if (!Number.isFinite(number)) return '';
+
+        try {
+          return new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: currency
+          }).format(number / 100);
+        } catch {
+          return '';
+        }
+      };
+
+      const renderProducts = (products, query) => {
+        results.replaceChildren();
+
+        if (!products.length) {
+          message('No products found for "' + query + '"');
+          return;
+        }
+
+        products.forEach((product) => {
+          const link = document.createElement('a');
+          link.className = 'cosmic-live-search__product';
+          link.href = product.url;
+
+          const image = document.createElement('img');
+          image.className = 'cosmic-live-search__product-image';
+          image.alt = product.title;
+          image.loading = 'lazy';
+
+          if (product.featured_image?.url) {
+            image.src = product.featured_image.url;
+          } else {
+            image.style.visibility = 'hidden';
+          }
+
+          const info = document.createElement('span');
+          info.className = 'cosmic-live-search__product-info';
+
+          const title = document.createElement('span');
+          title.className = 'cosmic-live-search__product-title';
+          title.textContent = product.title;
+
+          const price = document.createElement('span');
+          price.className = 'cosmic-live-search__product-price';
+          price.textContent = formatPrice(product.price);
+
+          info.append(title, price);
+          link.append(image, info);
+
+          results.appendChild(link);
+        });
+
+        const viewAll = document.createElement('a');
+        viewAll.className = 'cosmic-live-search__view-all';
+
+        const fullSearch = new URL(
+          searchUrl,
+          window.location.origin
+        );
+
+        fullSearch.searchParams.set('q', query);
+        fullSearch.searchParams.set('type', 'product');
+
+        viewAll.href = fullSearch.toString();
+        viewAll.textContent = 'View all results';
+
+        results.appendChild(viewAll);
+      };
+
+      const searchProducts = async (query) => {
+        controller?.abort();
+        controller = new AbortController();
+
+        const currentRequest = ++requestNumber;
+
+        const endpoint = new URL(
+          rootUrl + 'search/suggest.json',
+          window.location.origin
+        );
+
+        endpoint.searchParams.set('q', query);
+        endpoint.searchParams.set('resources[type]', 'product');
+        endpoint.searchParams.set('resources[limit]', '10');
+
+        try {
+          const response = await fetch(endpoint.toString(), {
+            signal: controller.signal
+          });
+
+          if (!response.ok) {
+            throw new Error('Search failed');
+          }
+
+          const data = await response.json();
+
+          if (
+            currentRequest !== requestNumber ||
+            overlay.hidden
+          ) {
+            return;
+          }
+
+          renderProducts(
+            data.resources?.results?.products || [],
+            query
+          );
+        } catch (error) {
+          if (
+            error.name !== 'AbortError' &&
+            currentRequest === requestNumber
+          ) {
+            message('Unable to load products. Please try again.');
+          }
+        }
+      };
+
+      input.addEventListener('input', () => {
+        clearTimeout(timer);
+        controller?.abort();
+        requestNumber += 1;
+
+        const query = input.value.trim();
+
+        if (!query) {
+          message('Start typing to discover products');
+          return;
+        }
+
+        if (query.length < 2) {
+          message('Type at least 2 characters');
+          return;
+        }
+
+        message('Searching...');
+
+        timer = setTimeout(() => {
+          searchProducts(query);
+        }, 250);
+      });
+    };
+
+    const initializeAll = () => {
+      document
+        .querySelectorAll('.cosmic-live-search')
+        .forEach(initializeSearch);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeAll);
+    } else {
+      initializeAll();
+    }
+
+    document.addEventListener('shopify:section:load', initializeAll);
+  })();
+</script>

@@ -1,0 +1,136 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "iconic_designers_GepNGd": {
+      "type": "iconic-designers",
+      "blocks": {
+        "designer_NC9hpB": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-1.png",
+            "brand_name": "Bottega Veneta",
+            "link": ""
+          }
+        },
+        "designer_KeJyDE": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-2.png",
+            "brand_name": "Balenciaga",
+            "link": ""
+          }
+        },
+        "designer_mJEWzf": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-3.png",
+            "brand_name": "Jimmy Choo",
+            "link": ""
+          }
+        },
+        "designer_dRYABY": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-4.png",
+            "brand_name": "Balmain",
+            "link": ""
+          }
+        },
+        "designer_eKGgae": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-5.png",
+            "brand_name": "Gucci",
+            "link": ""
+          }
+        },
+        "designer_dHUbGN": {
+          "type": "designer",
+          "settings": {
+            "image": "shopify://shop_images/iconic-designers-6.png",
+            "brand_name": "Loewe",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "designer_NC9hpB",
+        "designer_KeJyDE",
+        "designer_mJEWzf",
+        "designer_dRYABY",
+        "designer_eKGgae",
+        "designer_dHUbGN"
+      ],
+      "disabled": true,
+      "name": "Iconic Designers",
+      "settings": {
+        "heading": "ICONIC DESIGNERS"
+      }
+    },
+    "cosmic_home_categories_d6aFDg": {
+      "type": "cosmic-home-categories",
+      "blocks": {
+        "category_nT3LG4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/home-men.png",
+            "button_text": "SHOP MEN",
+            "link": ""
+          }
+        },
+        "category_Vpp6Ft": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/home-women_4ad3061b-567c-4c12-b245-15c91e8bcfef.png",
+            "button_text": "SHOP WOMEN",
+            "link": "shopify://collections/women"
+          }
+        },
+        "category_MCHEUt": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/home-kids_2647d389-d3a8-416b-b30c-b50285f5c490.png",
+            "button_text": "SHOP KIDS",
+            "link": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "category_nT3LG4",
+        "category_Vpp6Ft",
+        "category_MCHEUt"
+      ],
+      "name": "Cosmic Home Categories",
+      "settings": {
+        "show_divider": true
+      }
+    },
+    "cosmic_home_support_TXHcny": {
+      "type": "cosmic-home-support",
+      "name": "Cosmic Home Support",
+      "settings": {
+        "request_title": "Make custom request",
+        "request_description": "Need to source for a specific item?",
+        "request_link": "",
+        "support_title": "Support",
+        "support_description": "Speak directly to a representative",
+        "support_link": "",
+        "padding_top": 70,
+        "padding_bottom": 130
+      }
+    }
+  },
+  "order": [
+    "iconic_designers_GepNGd",
+    "cosmic_home_categories_d6aFDg",
+    "cosmic_home_support_TXHcny"
+  ]
+}

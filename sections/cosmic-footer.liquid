@@ -1,0 +1,259 @@
+<footer class="cosmic-footer">
+  <div class="cosmic-footer__container">
+    <div class="cosmic-footer__grid">
+      {% for block in section.blocks %}
+        <div class="cosmic-footer__column" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <h2 class="cosmic-footer__heading">
+              {{ block.settings.heading | escape }}
+            </h2>
+          {% endif %}
+
+          {% if block.settings.menu != blank %}
+            <ul class="cosmic-footer__links" role="list">
+              {% for link in block.settings.menu.links %}
+                <li>
+                  <a href="{{ link.url }}">
+                    {{ link.title | escape }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if block.type == 'social' %}
+            {% if block.settings.heading != blank %}
+              <div class="cosmic-footer__social-note">
+                {{ block.settings.payment_heading | escape }}
+              </div>
+            {% endif %}
+
+            {% if section.settings.show_payment_icons %}
+              <div class="cosmic-footer__payments">
+                {% for type in shop.enabled_payment_types %}
+                  {{ type | payment_type_svg_tag: class: 'cosmic-footer__payment-icon' }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .cosmic-footer {
+    width: 100%;
+    background-color: #efebec;
+  }
+
+  .cosmic-footer__container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 50px 88px 75px;
+    box-sizing: border-box;
+  }
+
+  .cosmic-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 36px;
+  }
+
+  .cosmic-footer__column {
+    min-width: 0;
+  }
+
+  .cosmic-footer__heading {
+    margin: 0 0 34px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: #222222;
+  }
+
+  .cosmic-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cosmic-footer__links li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .cosmic-footer__links a {
+    color: #666666;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .cosmic-footer__links a:hover {
+    text-decoration: underline;
+  }
+
+  .cosmic-footer__social-note {
+    margin-top: 38px;
+    margin-bottom: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #555555;
+  }
+
+  .cosmic-footer__payments {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cosmic-footer__payment-icon {
+    width: 38px;
+    height: 26px;
+  }
+
+  @media screen and (max-width: 1199px) {
+    .cosmic-footer__container {
+      padding: 48px 40px 65px;
+    }
+
+    .cosmic-footer__grid {
+      column-gap: 24px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .cosmic-footer__container {
+      padding: 40px 20px 50px;
+    }
+
+    .cosmic-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 20px;
+    }
+
+    .cosmic-footer__heading {
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .cosmic-footer__links {
+      gap: 12px;
+    }
+
+    .cosmic-footer__links a {
+      font-size: 12px;
+    }
+
+    .cosmic-footer__social-note {
+      margin-top: 28px;
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 374px) {
+    .cosmic-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cosmic Footer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading",
+          "default": "CUSTOMER CARE"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Footer menu"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Social column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column heading",
+          "default": "SOCIALS"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Social links menu"
+        },
+        {
+          "type": "text",
+          "id": "payment_heading",
+          "label": "Payment heading",
+          "default": "COSMIC FASHION ACCEPTS"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Cosmic Footer",
+      "blocks": [
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "CUSTOMER CARE"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "ABOUT US"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "heading": "AFFILIATE BRANDS"
+          }
+        },
+        {
+          "type": "social",
+          "settings": {
+            "heading": "SOCIALS",
+            "payment_heading": "COSMIC FASHION ACCEPTS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
