@@ -21,52 +21,56 @@
       "type": "cosmic-hero",
       "name": "Cosmic Fashion Hero",
       "settings": {
-        "image_left": "shopify://shop_images/ben-scott-bCnM5P0gcpY-unsplash.png",
-        "image_center": "shopify://shop_images/Rectangle_33.png",
-        "image_right": "shopify://shop_images/Rectangle_34.png",
+        "image_left": "shopify://shop_images/Men-Hero-1.png",
+        "image_center": "shopify://shop_images/Men-Hero-2.png",
+        "image_right": "shopify://shop_images/Men-Hero-3.png",
         "heading": "A STYLE THAT FITS EVERYONE",
         "description": "Be inspired by sleek shapes, fresh colors and expressive prints",
         "button_label": "Shop collection",
         "button_link": ""
       }
     },
-    "featured_new_arrivals_cbx7re": {
+    "featured_new_arrivals_jwcALX": {
       "type": "featured-new-arrivals",
       "blocks": {
-        "product_card_XGajXr": {
+        "product_card_T7mqLL": {
           "type": "product_card",
           "settings": {
-            "product": "saint-laurent",
-            "custom_title": ""
+            "image": "shopify://shop_images/new-arrival1.png",
+            "custom_title": "SAINT LAURENT",
+            "link": ""
           }
         },
-        "product_card_DFW7We": {
+        "product_card_9Ja4bg": {
           "type": "product_card",
           "settings": {
-            "product": "loewe",
-            "custom_title": ""
+            "image": "shopify://shop_images/new-arrival2.png",
+            "custom_title": "LOEWE",
+            "link": ""
           }
         },
-        "product_card_AJmb77": {
+        "product_card_rmkf8a": {
           "type": "product_card",
           "settings": {
-            "product": "balenciaga",
-            "custom_title": ""
+            "image": "shopify://shop_images/new-arrival3.png",
+            "custom_title": "BALENCIAGA",
+            "link": ""
           }
         },
-        "product_card_XR84KL": {
+        "product_card_MwDRjJ": {
           "type": "product_card",
           "settings": {
-            "product": "gucci",
-            "custom_title": ""
+            "image": "shopify://shop_images/new-arrival4.png",
+            "custom_title": "GUCCI",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "product_card_XGajXr",
-        "product_card_DFW7We",
-        "product_card_AJmb77",
-        "product_card_XR84KL"
+        "product_card_T7mqLL",
+        "product_card_9Ja4bg",
+        "product_card_rmkf8a",
+        "product_card_MwDRjJ"
       ],
       "name": "New Arrivals Showcase",
       "settings": {
@@ -76,23 +80,23 @@
         "button_link": ""
       }
     },
-    "featured_categories_8Fbnhw": {
+    "featured_categories_8EFEpf": {
       "type": "featured-categories",
       "blocks": {
-        "category_F7Prem": {
+        "category_3rKKNA": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/featured-catagory-1.png",
+            "image": "shopify://shop_images/featured-catagory-1_2b970dc3-f680-4423-a5a5-ad9e16c8570c.png",
             "heading": "Designer bags",
             "description": "Elevate your style with these designer bags",
             "button_label": "Shop bags",
             "link": ""
           }
         },
-        "category_wHVpaH": {
+        "category_DgxBJh": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/featured-catagory-2.png",
+            "image": "shopify://shop_images/featured-catagory-2_249882f3-c44a-43c0-9bae-0d9d65241743.png",
             "heading": "A shoe for every occasion",
             "description": "Elevate your style with these fashion sneakers",
             "button_label": "Shop shoes",
@@ -101,71 +105,71 @@
         }
       },
       "block_order": [
-        "category_F7Prem",
-        "category_wHVpaH"
+        "category_3rKKNA",
+        "category_DgxBJh"
       ],
       "name": "Featured Categories",
       "settings": {}
     },
-    "iconic_designers_fDzKmK": {
+    "iconic_designers_tdkEKV": {
       "type": "iconic-designers",
       "blocks": {
-        "designer_dNGwkB": {
+        "designer_WEAmxr": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-1.png",
-            "brand_name": "Bottega Veneta",
+            "image": "shopify://shop_images/Iconic-1.png",
+            "brand_name": "BOTEEGA VANETA",
             "link": ""
           }
         },
-        "designer_MbLQiH": {
+        "designer_7mCUMm": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-2.png",
-            "brand_name": "Balenciaga",
+            "image": "shopify://shop_images/Iconic-2.png",
+            "brand_name": "VERSAGE",
             "link": ""
           }
         },
-        "designer_XjHbrf": {
+        "designer_XG4V3D": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-3.png",
-            "brand_name": "Jimmy Choo",
+            "image": "shopify://shop_images/Iconic-3.png",
+            "brand_name": "MSGM",
             "link": ""
           }
         },
-        "designer_64EUNT": {
+        "designer_RCtV9U": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-4.png",
-            "brand_name": "Balmain",
+            "image": "shopify://shop_images/Iconic-4.png",
+            "brand_name": "PALM ANGELS",
             "link": ""
           }
         },
-        "designer_NJijpy": {
+        "designer_8xyXnT": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-5.png",
-            "brand_name": "Gucci",
+            "image": "shopify://shop_images/Iconic-5.png",
+            "brand_name": "OFF WHITE",
             "link": ""
           }
         },
-        "designer_awBpQf": {
+        "designer_zTeNWq": {
           "type": "designer",
           "settings": {
-            "image": "shopify://shop_images/iconic-designers-6.png",
-            "brand_name": "Loewe",
+            "image": "shopify://shop_images/Iconic-6.png",
+            "brand_name": "DOLCE & GABBANA",
             "link": ""
           }
         }
       },
       "block_order": [
-        "designer_dNGwkB",
-        "designer_MbLQiH",
-        "designer_XjHbrf",
-        "designer_64EUNT",
-        "designer_NJijpy",
-        "designer_awBpQf"
+        "designer_WEAmxr",
+        "designer_7mCUMm",
+        "designer_XG4V3D",
+        "designer_RCtV9U",
+        "designer_8xyXnT",
+        "designer_zTeNWq"
       ],
       "name": "Iconic Designers",
       "settings": {
@@ -176,8 +180,8 @@
   "order": [
     "main",
     "cosmic_hero_UJcFmE",
-    "featured_new_arrivals_cbx7re",
-    "featured_categories_8Fbnhw",
-    "iconic_designers_fDzKmK"
+    "featured_new_arrivals_jwcALX",
+    "featured_categories_8EFEpf",
+    "iconic_designers_tdkEKV"
   ]
 }

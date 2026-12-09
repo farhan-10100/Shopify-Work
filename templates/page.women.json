@@ -36,29 +36,33 @@
         "product_card_XGajXr": {
           "type": "product_card",
           "settings": {
-            "product": "saint-laurent",
-            "custom_title": ""
+            "image": "shopify://shop_images/featured-new-arrival-1.png",
+            "custom_title": "SAINT LAURENT",
+            "link": ""
           }
         },
         "product_card_DFW7We": {
           "type": "product_card",
           "settings": {
-            "product": "loewe",
-            "custom_title": ""
+            "image": "shopify://shop_images/featured-new-arrival-2.png",
+            "custom_title": "LOEWE",
+            "link": ""
           }
         },
         "product_card_AJmb77": {
           "type": "product_card",
           "settings": {
-            "product": "balenciaga",
-            "custom_title": ""
+            "image": "shopify://shop_images/featured-new-arrival-3.png",
+            "custom_title": "BALENCIAGA",
+            "link": ""
           }
         },
         "product_card_XR84KL": {
           "type": "product_card",
           "settings": {
-            "product": "gucci",
-            "custom_title": ""
+            "image": "shopify://shop_images/featured-new-arrival-4.png",
+            "custom_title": "GUCCI",
+            "link": ""
           }
         }
       },

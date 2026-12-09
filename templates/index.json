@@ -89,7 +89,7 @@
         "category_Vpp6Ft": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/home-women_4ad3061b-567c-4c12-b245-15c91e8bcfef.png",
+            "image": "shopify://shop_images/home-women.png",
             "button_text": "SHOP WOMEN",
             "link": "shopify://collections/women"
           }
@@ -97,7 +97,7 @@
         "category_MCHEUt": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/home-kids_2647d389-d3a8-416b-b30c-b50285f5c490.png",
+            "image": "shopify://shop_images/home-kids.png",
             "button_text": "SHOP KIDS",
             "link": "shopify://collections"
           }
