@@ -141,25 +141,27 @@
 
   .cosmic-hero__heading {
     margin: 0;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(26px, 3vw, 42px);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
+    font-family: var(--cosmic-font-heading, 'Kaisei Tokumin', serif);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: 0;
     color: #111111;
   }
 
   .cosmic-hero__description {
+    font-family: var(--cosmic-font-body, 'Abel', sans-serif);
     margin: 18px 0 25px;
-    font-size: 14px;
+    font-size: 22px;
     line-height: 1.6;
-    color: #333333;
+    color: #222222;
   }
 
   .cosmic-hero__link {
     display: inline-block;
-    font-size: 14px;
-    color: #111111;
+    font-size: 22px;
+    font-family: var(--cosmic-font-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+    color: #222222;
     text-decoration: underline;
     text-underline-offset: 4px;
   }

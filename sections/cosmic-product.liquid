@@ -1,22 +1,48 @@
+{% comment %}
+  COSMIC FASHION — DYNAMIC PRODUCT SECTION
+  File: sections/cosmic-product.liquid
+
+  Features:
+  - Dynamic product gallery
+  - Editable product information blocks
+  - Size guide beside Size label
+  - Dynamic variants and prices
+  - AJAX Add to Bag
+  - Wishlist using localStorage
+  - Product details tabs
+{% endcomment %}
+
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
 {% assign current_variant = product.selected_or_first_available_variant %}
+{% assign product_form_id = 'CosmicProductForm-' | append: section.id %}
 
-<section id="CosmicProduct-{{ section.id }}" class="cosmic-product">
+<section
+  id="CosmicProduct-{{ section.id }}"
+  class="cosmic-product"
+  data-product-id="{{ product.id }}"
+  data-product-handle="{{ product.handle | escape }}"
+>
   <div class="cosmic-product__container">
-    <nav class="cosmic-product__breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a>
-      <span>›</span>
-      {% if product.collections.first %}
-        <a href="{{ product.collections.first.url }}">
-          {{ product.collections.first.title | escape }}
-        </a>
-        <span>›</span>
-      {% endif %}
-      <span>{{ product.title | escape }}</span>
-    </nav>
+    {% if section.settings.show_breadcrumb %}
+      <nav class="cosmic-product__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">›</span>
+
+        {% if product.collections.first %}
+          <a href="{{ product.collections.first.url }}">
+            {{ product.collections.first.title | escape }}
+          </a>
+          <span aria-hidden="true">›</span>
+        {% endif %}
+
+        <span>{{ product.title | escape }}</span>
+      </nav>
+    {% endif %}
 
     <div class="cosmic-product__layout">
+      {% comment %} PRODUCT GALLERY {% endcomment %}
+
       <div class="cosmic-product__gallery">
         {% if product.images.size > 0 %}
           <div class="cosmic-product__thumbnails">
@@ -38,6 +64,7 @@
               <div
                 class="cosmic-product__slide{% if forloop.first %} is-active{% endif %}"
                 data-cosmic-slide="{{ forloop.index0 }}"
+                data-image-id="{{ image.id }}"
               >
                 {{
                   image
@@ -71,6 +98,7 @@
               </button>
             {% endif %}
           </div>
+
         {% else %}
           <div class="cosmic-product__placeholder">
             {{ 'product-1' | placeholder_svg_tag }}
@@ -78,31 +106,10 @@
         {% endif %}
       </div>
 
+      {% comment %} DYNAMIC PRODUCT INFORMATION {% endcomment %}
+
       <div class="cosmic-product__information">
-        {% if product.vendor != blank %}
-          <p class="cosmic-product__vendor">
-            {{ product.vendor | escape }}
-          </p>
-        {% endif %}
-
-        <h1 class="cosmic-product__title">
-          {{ product.title | escape }}
-        </h1>
-
-        {% if product.description != blank %}
-          <p class="cosmic-product__summary">
-            {{ product.description | strip_html | truncate: 130 }}
-          </p>
-        {% endif %}
-
-        <div class="cosmic-product__price" data-cosmic-price>
-          {{ current_variant.price | money }}
-          {% if current_variant.compare_at_price > current_variant.price %}
-            <s>{{ current_variant.compare_at_price | money }}</s>
-          {% endif %}
-        </div>
-
-        {% form 'product', product, id: 'CosmicProductForm', class: 'cosmic-product__form' %}
+        {% form 'product', product, id: product_form_id, class: 'cosmic-product__form' %}
           <input
             type="hidden"
             name="id"
@@ -110,114 +117,290 @@
             data-cosmic-variant-id
           >
 
-          {% unless product.has_only_default_variant %}
-            {% for option in product.options_with_values %}
-              <fieldset class="cosmic-product__option">
-                <legend class="cosmic-product__option-label">
-                  {{ option.name | escape }}:
-                  <span data-cosmic-selected-option="{{ option.position }}">
-                    {{ option.selected_value | escape }}
-                  </span>
-                </legend>
+          <input type="hidden" name="quantity" value="1">
 
-                <div class="cosmic-product__choices">
-                  {% for value in option.values %}
-                    <label class="cosmic-product__choice">
-                      <input
-                        type="radio"
-                        name="cosmic-option-{{ option.position }}"
-                        value="{{ value | escape }}"
-                        data-cosmic-option="{{ option.position }}"
-                        {% if option.selected_value == value %}
-                          checked
-                        {% endif %}
-                      >
-                      <span>{{ value | escape }}</span>
-                    </label>
-                  {% endfor %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'vendor' %}
+                {% if product.vendor != blank %}
+                  <div
+                    class="cosmic-product__block"
+                    {{ block.shopify_attributes }}
+                  >
+                    <p class="cosmic-product__vendor">
+                      {{ product.vendor | escape }}
+                    </p>
+                  </div>
+                {% endif %}
+
+              {% when 'title' %}
+                <div
+                  class="cosmic-product__block"
+                  {{ block.shopify_attributes }}
+                >
+                  <h1 class="cosmic-product__title">
+                    {{ product.title | escape }}
+                  </h1>
                 </div>
-              </fieldset>
-            {% endfor %}
-          {% endunless %}
 
-          {% if section.settings.size_guide != blank %}
-            <a class="cosmic-product__size-guide" href="{{ section.settings.size_guide.url }}"> View size guide </a>
-          {% endif %}
+              {% when 'description' %}
+                {% if product.description != blank %}
+                  <div
+                    class="cosmic-product__block cosmic-product__description rte"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ product.description }}
+                  </div>
+                {% endif %}
 
-          <button
-            type="submit"
-            name="add"
-            class="cosmic-product__add-button"
-            data-cosmic-add
-            {% unless current_variant.available %}
-              disabled
-            {% endunless %}
-          >
-            {% if current_variant.available %}
-              Add to bag
-            {% else %}
-              Sold out
-            {% endif %}
-          </button>
+              {% when 'price' %}
+                <div
+                  class="cosmic-product__block"
+                  {{ block.shopify_attributes }}
+                >
+                  <div
+                    class="cosmic-product__price"
+                    data-cosmic-price
+                    aria-live="polite"
+                  >
+                    <span>{{ current_variant.price | money }}</span>
 
-          <p class="cosmic-product__feedback" data-cosmic-feedback role="status"></p>
+                    {% if current_variant.compare_at_price > current_variant.price %}
+                      <s>
+                        {{ current_variant.compare_at_price | money }}
+                      </s>
+                    {% endif %}
+                  </div>
+                </div>
+
+              {% when 'variant_picker' %}
+                <div
+                  class="cosmic-product__block"
+                  {{ block.shopify_attributes }}
+                >
+                  {% unless product.has_only_default_variant %}
+                    {% for option in product.options_with_values %}
+                      {% assign option_name = option.name | downcase %}
+                      {% assign is_size_option = false %}
+
+                      {% if option_name == 'size' or option_name == 'sizes' %}
+                        {% assign is_size_option = true %}
+                      {% endif %}
+
+                      <fieldset class="cosmic-product__option">
+                        <legend class="visually-hidden">
+                          {{ option.name | escape }}
+                        </legend>
+
+                        <div class="cosmic-product__option-header">
+                          <div class="cosmic-product__option-label">
+                            {{ option.name | escape }}:
+                            <span data-cosmic-selected-option="{{ option.position }}">
+                              {{ option.selected_value | escape }}
+                            </span>
+                          </div>
+
+                          {% if is_size_option and section.settings.size_guide != blank %}
+                            <a
+                              class="cosmic-product__size-guide cosmic-product__size-guide--inline"
+                              href="{{ section.settings.size_guide.url }}"
+                            >
+                              {{ block.settings.size_guide_label | escape }}
+                            </a>
+                          {% endif %}
+                        </div>
+
+                        <div class="cosmic-product__choices">
+                          {% for value in option.values %}
+                            <label class="cosmic-product__choice">
+                              <input
+                                type="radio"
+                                name="cosmic-option-{{ section.id }}-{{ option.position }}"
+                                value="{{ value | escape }}"
+                                data-cosmic-option="{{ option.position }}"
+                                {% if option.selected_value == value %}
+                                  checked
+                                {% endif %}
+                              >
+                              <span>{{ value | escape }}</span>
+                            </label>
+                          {% endfor %}
+                        </div>
+                      </fieldset>
+                    {% endfor %}
+                  {% endunless %}
+                </div>
+
+              {% when 'size_guide' %}
+                {% comment %}
+                  Legacy block retained for existing templates.
+                  Size guide is now displayed inline in
+                  the Variant Picker beside Size.
+                {% endcomment %}
+
+              {% when 'buy_buttons' %}
+                <div
+                  class="cosmic-product__block"
+                  {{ block.shopify_attributes }}
+                >
+                  <button
+                    type="submit"
+                    name="add"
+                    class="cosmic-product__add-button"
+                    data-cosmic-add
+                    data-add-label="{{ block.settings.button_label | escape }}"
+                    data-sold-out-label="{{ block.settings.sold_out_label | escape }}"
+                    {% unless current_variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {% if current_variant.available %}
+                      {{ block.settings.button_label | escape }}
+                    {% else %}
+                      {{ block.settings.sold_out_label | escape }}
+                    {% endif %}
+                  </button>
+
+                  <p
+                    class="cosmic-product__feedback"
+                    data-cosmic-feedback
+                    role="status"
+                  ></p>
+                </div>
+
+              {% when 'wishlist' %}
+                <div
+                  class="cosmic-product__block"
+                  {{ block.shopify_attributes }}
+                >
+                  <button
+                    type="button"
+                    class="cosmic-product__wishlist"
+                    data-cosmic-wishlist
+                    aria-pressed="false"
+                    aria-label="Add to wishlist"
+                  >
+                    <span
+                      class="cosmic-product__wishlist-icon"
+                      aria-hidden="true"
+                    >
+                      ♡
+                    </span>
+                    <span>{{ block.settings.label | escape }}</span>
+                  </button>
+                </div>
+
+              {% when 'chat' %}
+                {% if block.settings.link != blank %}
+                  <div
+                    class="cosmic-product__block"
+                    {{ block.shopify_attributes }}
+                  >
+                    <a
+                      href="{{ block.settings.link }}"
+                      class="cosmic-product__chat"
+                    >
+                      {{ block.settings.label | escape }}
+                    </a>
+                  </div>
+                {% endif %}
+
+              {% when 'custom_text' %}
+                {% if block.settings.text != blank %}
+                  <div
+                    class="cosmic-product__block cosmic-product__custom-text rte"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.text }}
+                  </div>
+                {% endif %}
+            {% endcase %}
+          {% endfor %}
         {% endform %}
+      </div>
+    </div>
 
-        {% if section.settings.show_wishlist %}
+    {% comment %} PRODUCT DETAILS TABS {% endcomment %}
+
+    {% if section.settings.show_details_tabs %}
+      <div class="cosmic-product__details">
+        <div
+          class="cosmic-product__tabs"
+          role="tablist"
+          aria-label="Product information"
+        >
           <button
             type="button"
-            class="cosmic-product__wishlist"
-            data-cosmic-wishlist
-            aria-pressed="false"
+            class="is-active"
+            role="tab"
+            aria-selected="true"
+            data-cosmic-tab="details"
           >
-            <span aria-hidden="true">♡</span>
-            <span>Wishlist</span>
+            DETAILS
           </button>
-        {% endif %}
 
-        {% if section.settings.chat_link != blank %}
-          <a href="{{ section.settings.chat_link }}" class="cosmic-product__chat"> Chat to an expert </a>
-        {% endif %}
-      </div>
-    </div>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-cosmic-tab="size"
+          >
+            SIZE &amp; FIT
+          </button>
 
-    <div class="cosmic-product__details">
-      <div class="cosmic-product__tabs" role="tablist" aria-label="Product information">
-        <button type="button" class="is-active" role="tab" aria-selected="true" data-cosmic-tab="details">
-          DETAILS
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-cosmic-tab="size">SIZE &amp; FIT</button>
-        <button type="button" role="tab" aria-selected="false" data-cosmic-tab="delivery">
-          DELIVERY &amp; RETURNS
-        </button>
-      </div>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-cosmic-tab="delivery"
+          >
+            DELIVERY &amp; RETURNS
+          </button>
+        </div>
 
-      <div class="cosmic-product__tab-content is-active" data-cosmic-panel="details" role="tabpanel">
-        {% if product.description != blank %}
-          <div class="rte">{{ product.description }}</div>
-        {% else %}
-          <p>Product details are not available yet.</p>
-        {% endif %}
-      </div>
+        <div
+          class="cosmic-product__tab-content is-active"
+          data-cosmic-panel="details"
+          role="tabpanel"
+        >
+          {% if product.description != blank %}
+            <div class="rte">{{ product.description }}</div>
+          {% else %}
+            <p>Product details are not available yet.</p>
+          {% endif %}
+        </div>
 
-      <div class="cosmic-product__tab-content" data-cosmic-panel="size" role="tabpanel" hidden>
-        {% if product.metafields.custom.size_and_fit != blank %}
-          {{ product.metafields.custom.size_and_fit | metafield_tag }}
-        {% elsif section.settings.size_guide != blank %}
-          <a href="{{ section.settings.size_guide.url }}">View size guide</a>
-        {% else %}
-          <p>Size and fit information is not available yet.</p>
-        {% endif %}
-      </div>
+        <div
+          class="cosmic-product__tab-content"
+          data-cosmic-panel="size"
+          role="tabpanel"
+          hidden
+        >
+          {% if product.metafields.custom.size_and_fit != blank %}
+            {{ product.metafields.custom.size_and_fit | metafield_tag }}
+          {% elsif section.settings.size_guide != blank %}
+            <a href="{{ section.settings.size_guide.url }}"> View size guide </a>
+          {% else %}
+            <p>Size and fit information is not available yet.</p>
+          {% endif %}
+        </div>
 
-      <div class="cosmic-product__tab-content" data-cosmic-panel="delivery" role="tabpanel" hidden>
-        {% if section.settings.delivery_text != blank %}
-          <div class="rte">{{ section.settings.delivery_text }}</div>
-        {% else %}
-          <p>Delivery and returns information is not available yet.</p>
-        {% endif %}
+        <div
+          class="cosmic-product__tab-content"
+          data-cosmic-panel="delivery"
+          role="tabpanel"
+          hidden
+        >
+          {% if section.settings.delivery_text != blank %}
+            <div class="rte">
+              {{ section.settings.delivery_text }}
+            </div>
+          {% else %}
+            <p>Delivery and returns information is not available yet.</p>
+          {% endif %}
+        </div>
       </div>
-    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -227,189 +410,511 @@
 
 <script>
   (function () {
-    const root = document.getElementById('CosmicProduct-{{ section.id }}');
-    if (!root || root.dataset.initialized === 'true') return;
-    root.dataset.initialized = 'true';
-
-    const variants = JSON.parse(
-      document.getElementById('CosmicVariants-{{ section.id }}').textContent
+    const sectionId = {{ section.id | json }};
+    const productId = {{ product.id | json }};
+    const variantData = document.getElementById(
+      'CosmicVariants-' + sectionId
     );
 
-    const slides = [...root.querySelectorAll('[data-cosmic-slide]')];
-    const thumbs = [...root.querySelectorAll('[data-cosmic-thumb]')];
-    let currentImage = 0;
+    if (!variantData) return;
 
-    function showImage(index) {
-      if (!slides.length) return;
-
-      currentImage = (index + slides.length) % slides.length;
-
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === currentImage);
-      });
-
-      thumbs.forEach((thumb, i) => {
-        thumb.classList.toggle('is-active', i === currentImage);
-        thumb.setAttribute('aria-pressed', String(i === currentImage));
-      });
-    }
-
-    thumbs.forEach((thumb, i) => {
-      thumb.addEventListener('click', () => showImage(i));
-    });
-
-    root.querySelector('[data-cosmic-prev]')?.addEventListener(
-      'click', () => showImage(currentImage - 1)
-    );
-
-    root.querySelector('[data-cosmic-next]')?.addEventListener(
-      'click', () => showImage(currentImage + 1)
-    );
-
-    const variantInput = root.querySelector('[data-cosmic-variant-id]');
-    const addButton = root.querySelector('[data-cosmic-add]');
-    const priceElement = root.querySelector('[data-cosmic-price]');
-    const feedback = root.querySelector('[data-cosmic-feedback]');
-
-    const moneyFormat = {{ shop.money_format | json }};
+    const variants = JSON.parse(variantData.textContent);
     const currencyCode = {{ cart.currency.iso_code | json }};
+    const localeCode = {{ request.locale.iso_code | json }};
 
-    function formatMoney(cents) {
-      try {
-        return new Intl.NumberFormat(
-          {{ request.locale.iso_code | json }},
-          { style: 'currency', currency: currencyCode }
-        ).format(cents / 100);
-      } catch (error) {
-        return (cents / 100).toFixed(2) + ' ' + currencyCode;
-      }
-    }
-
-    function updateVariant() {
-      const selected = [1, 2, 3].map(position => {
-        return root.querySelector(
-          '[data-cosmic-option="' + position + '"]:checked'
-        )?.value;
-      }).filter(value => value !== undefined);
-
-      const variant = variants.find(item =>
-        item.options.every((value, index) => value === selected[index])
+    function initializeCosmicProduct() {
+      const root = document.getElementById(
+        'CosmicProduct-' + sectionId
       );
 
-      root.querySelectorAll('[data-cosmic-selected-option]').forEach(label => {
-        const position = Number(label.dataset.cosmicSelectedOption);
-        label.textContent = selected[position - 1] || '';
+      if (!root || root.dataset.initialized === 'true') return;
+
+      root.dataset.initialized = 'true';
+
+      /* =====================================
+         PRODUCT IMAGE GALLERY
+      ===================================== */
+
+      const slides = [
+        ...root.querySelectorAll('[data-cosmic-slide]')
+      ];
+
+      const thumbs = [
+        ...root.querySelectorAll('[data-cosmic-thumb]')
+      ];
+
+      let currentImage = 0;
+
+      function showImage(index) {
+        if (!slides.length) return;
+
+        currentImage =
+          (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle(
+            'is-active',
+            i === currentImage
+          );
+        });
+
+        thumbs.forEach((thumb, i) => {
+          const active = i === currentImage;
+
+          thumb.classList.toggle(
+            'is-active',
+            active
+          );
+
+          thumb.setAttribute(
+            'aria-pressed',
+            String(active)
+          );
+        });
+      }
+
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener(
+          'click',
+          () => showImage(index)
+        );
       });
 
-      if (!variant) {
-        variantInput.value = '';
-        addButton.disabled = true;
-        addButton.textContent = 'Unavailable';
-        return;
-      }
-
-      variantInput.value = variant.id;
-      addButton.disabled = !variant.available;
-      addButton.textContent = variant.available ? 'Add to bag' : 'Sold out';
-
-      priceElement.innerHTML = '';
-      priceElement.append(document.createTextNode(formatMoney(variant.price)));
-
-      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
-        const oldPrice = document.createElement('s');
-        oldPrice.textContent = formatMoney(variant.compare_at_price);
-        priceElement.append(oldPrice);
-      }
-
-      const url = new URL(window.location.href);
-      url.searchParams.set('variant', variant.id);
-      window.history.replaceState({}, '', url.toString());
-
-      if (variant.featured_image) {
-        const imageIndex = slides.findIndex(slide => {
-          const image = slide.querySelector('img');
-          return image && image.src.includes(variant.featured_image.id);
+      root.querySelector('[data-cosmic-prev]')
+        ?.addEventListener('click', () => {
+          showImage(currentImage - 1);
         });
-        if (imageIndex !== -1) showImage(imageIndex);
+
+      root.querySelector('[data-cosmic-next]')
+        ?.addEventListener('click', () => {
+          showImage(currentImage + 1);
+        });
+
+      /* =====================================
+         DYNAMIC PRODUCT VARIANTS
+      ===================================== */
+
+      const variantInput = root.querySelector(
+        '[data-cosmic-variant-id]'
+      );
+
+      const addButton = root.querySelector(
+        '[data-cosmic-add]'
+      );
+
+      const priceElement = root.querySelector(
+        '[data-cosmic-price]'
+      );
+
+      const feedback = root.querySelector(
+        '[data-cosmic-feedback]'
+      );
+
+      function formatMoney(cents) {
+        try {
+          return new Intl.NumberFormat(localeCode, {
+            style: 'currency',
+            currency: currencyCode
+          }).format(cents / 100);
+        } catch (error) {
+          return (
+            (cents / 100).toFixed(2) +
+            ' ' +
+            currencyCode
+          );
+        }
       }
-    }
 
-    root.querySelectorAll('[data-cosmic-option]').forEach(input => {
-      input.addEventListener('change', updateVariant);
-    });
+      function updateVariant() {
+        const selected = [1, 2, 3]
+          .map((position) => {
+            return root.querySelector(
+              '[data-cosmic-option="' +
+              position +
+              '"]:checked'
+            )?.value;
+          })
+          .filter((value) => value !== undefined);
 
-    const form = root.querySelector('.cosmic-product__form');
-
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-
-      if (!variantInput.value || addButton.disabled) return;
-
-      addButton.disabled = true;
-      addButton.textContent = 'Adding...';
-      feedback.textContent = '';
-
-      try {
-        const response = await fetch(
-          window.Shopify.routes.root + 'cart/add.js',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              id: Number(variantInput.value),
-              quantity: 1
-            })
-          }
+        const variant = variants.find((item) =>
+          item.options.every(
+            (value, index) => value === selected[index]
+          )
         );
 
-        const result = await response.json();
+        root.querySelectorAll(
+          '[data-cosmic-selected-option]'
+        ).forEach((label) => {
+          const position = Number(
+            label.dataset.cosmicSelectedOption
+          );
 
-        if (!response.ok) {
-          throw new Error(result.description || 'Unable to add product.');
+          label.textContent =
+            selected[position - 1] || '';
+        });
+
+        if (!variant) {
+          if (variantInput) {
+            variantInput.value = '';
+          }
+
+          if (addButton) {
+            addButton.disabled = true;
+            addButton.textContent = 'Unavailable';
+          }
+
+          return;
         }
 
-        feedback.textContent = 'Product added to your bag.';
-        window.location.href = window.Shopify.routes.root + 'cart';
-      } catch (error) {
-        feedback.textContent = error.message || 'Something went wrong.';
-        addButton.disabled = false;
-        addButton.textContent = 'Add to bag';
+        if (variantInput) {
+          variantInput.value = variant.id;
+        }
+
+        if (addButton) {
+          addButton.disabled = !variant.available;
+
+          addButton.textContent = variant.available
+            ? addButton.dataset.addLabel || 'Add to bag'
+            : addButton.dataset.soldOutLabel || 'Sold out';
+        }
+
+        if (priceElement) {
+          priceElement.innerHTML = '';
+
+          const price = document.createElement('span');
+          price.textContent = formatMoney(variant.price);
+          priceElement.append(price);
+
+          if (
+            variant.compare_at_price &&
+            variant.compare_at_price > variant.price
+          ) {
+            const oldPrice = document.createElement('s');
+
+            oldPrice.textContent = formatMoney(
+              variant.compare_at_price
+            );
+
+            priceElement.append(oldPrice);
+          }
+        }
+
+        const url = new URL(window.location.href);
+
+        url.searchParams.set(
+          'variant',
+          variant.id
+        );
+
+        window.history.replaceState(
+          {},
+          '',
+          url.toString()
+        );
+
+        if (variant.featured_image) {
+          const imageIndex = slides.findIndex(
+            (slide) => {
+              return String(slide.dataset.imageId) ===
+                String(variant.featured_image.id);
+            }
+          );
+
+          if (imageIndex !== -1) {
+            showImage(imageIndex);
+          }
+        }
       }
-    });
 
-    const tabs = root.querySelectorAll('[data-cosmic-tab]');
-    const panels = root.querySelectorAll('[data-cosmic-panel]');
+      root.querySelectorAll(
+        '[data-cosmic-option]'
+      ).forEach((input) => {
+        input.addEventListener(
+          'change',
+          updateVariant
+        );
+      });
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.cosmicTab;
+      /* =====================================
+         AJAX ADD TO BAG
+      ===================================== */
 
-        tabs.forEach(item => {
-          const active = item === tab;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-selected', String(active));
-        });
+      const form = root.querySelector(
+        '.cosmic-product__form'
+      );
 
-        panels.forEach(panel => {
-          const active = panel.dataset.cosmicPanel === target;
-          panel.classList.toggle('is-active', active);
-          panel.hidden = !active;
+      form?.addEventListener(
+        'submit',
+        async (event) => {
+          event.preventDefault();
+
+          if (
+            !variantInput?.value ||
+            !addButton ||
+            addButton.disabled
+          ) {
+            return;
+          }
+
+          addButton.disabled = true;
+          addButton.textContent = 'Adding...';
+
+          if (feedback) {
+            feedback.textContent = '';
+          }
+
+          try {
+            const cartRoot =
+              window.Shopify?.routes?.root || '/';
+
+            const response = await fetch(
+              cartRoot + 'cart/add.js',
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                  id: Number(variantInput.value),
+                  quantity: 1
+                })
+              }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(
+                result.description ||
+                'Unable to add product.'
+              );
+            }
+
+            if (feedback) {
+              feedback.textContent =
+                'Product added to your bag.';
+            }
+
+            window.location.href =
+              cartRoot + 'cart';
+
+          } catch (error) {
+            if (feedback) {
+              feedback.textContent =
+                error.message ||
+                'Something went wrong.';
+            }
+
+            addButton.disabled = false;
+
+            addButton.textContent =
+              addButton.dataset.addLabel ||
+              'Add to bag';
+          }
+        }
+      );
+
+      /* =====================================
+         PRODUCT DETAILS TABS
+      ===================================== */
+
+      const tabs = root.querySelectorAll(
+        '[data-cosmic-tab]'
+      );
+
+      const panels = root.querySelectorAll(
+        '[data-cosmic-panel]'
+      );
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.cosmicTab;
+
+          tabs.forEach((item) => {
+            const active = item === tab;
+
+            item.classList.toggle(
+              'is-active',
+              active
+            );
+
+            item.setAttribute(
+              'aria-selected',
+              String(active)
+            );
+          });
+
+          panels.forEach((panel) => {
+            const active =
+              panel.dataset.cosmicPanel === target;
+
+            panel.classList.toggle(
+              'is-active',
+              active
+            );
+
+            panel.hidden = !active;
+          });
         });
       });
-    });
 
-    root.querySelector('[data-cosmic-wishlist]')?.addEventListener(
-      'click', event => {
-        const button = event.currentTarget;
-        const active = button.getAttribute('aria-pressed') !== 'true';
-        button.setAttribute('aria-pressed', String(active));
-        button.querySelector('span').textContent = active ? '♥' : '♡';
+      /* =====================================
+         WISHLIST
+      ===================================== */
+
+      const wishlistButton = root.querySelector(
+        '[data-cosmic-wishlist]'
+      );
+
+      const wishlistStorageKey =
+        'cosmic-wishlist';
+
+      function getWishlist() {
+        try {
+          const data = JSON.parse(
+            localStorage.getItem(
+              wishlistStorageKey
+            ) || '[]'
+          );
+
+          return Array.isArray(data)
+            ? [...new Set(data.map(String))]
+            : [];
+
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function updateWishlistButton() {
+        if (!wishlistButton) return;
+
+        const active = getWishlist().includes(
+          String(productId)
+        );
+
+        wishlistButton.setAttribute(
+          'aria-pressed',
+          String(active)
+        );
+
+        wishlistButton.classList.toggle(
+          'is-active',
+          active
+        );
+
+        wishlistButton.setAttribute(
+          'aria-label',
+          active
+            ? 'Remove from wishlist'
+            : 'Add to wishlist'
+        );
+
+        const icon = wishlistButton.querySelector(
+          '.cosmic-product__wishlist-icon'
+        );
+
+        if (icon) {
+          icon.textContent = active
+            ? '♥'
+            : '♡';
+        }
+      }
+
+      wishlistButton?.addEventListener(
+        'click',
+        () => {
+          const wishlist = getWishlist();
+          const id = String(productId);
+
+          const active = wishlist.includes(id);
+
+          const updatedWishlist = active
+            ? wishlist.filter(
+                (item) => item !== id
+              )
+            : [...wishlist, id];
+
+          try {
+            localStorage.setItem(
+              wishlistStorageKey,
+              JSON.stringify(updatedWishlist)
+            );
+
+            updateWishlistButton();
+
+            document.dispatchEvent(
+              new CustomEvent(
+                'cosmic:wishlist-updated',
+                {
+                  detail: {
+                    productId: id,
+                    added: !active,
+                    wishlist: updatedWishlist,
+                    count: updatedWishlist.length
+                  }
+                }
+              )
+            );
+
+          } catch (error) {
+            console.warn(
+              'Wishlist could not be saved.',
+              error
+            );
+          }
+        }
+      );
+
+      window.addEventListener(
+        'storage',
+        (event) => {
+          if (
+            event.key === wishlistStorageKey
+          ) {
+            updateWishlistButton();
+          }
+        }
+      );
+
+      document.addEventListener(
+        'cosmic:wishlist-updated',
+        updateWishlistButton
+      );
+
+      updateWishlistButton();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        initializeCosmicProduct
+      );
+    } else {
+      initializeCosmicProduct();
+    }
+
+    document.addEventListener(
+      'shopify:section:load',
+      (event) => {
+        if (
+          event.target.querySelector(
+            '#CosmicProduct-' + sectionId
+          )
+        ) {
+          initializeCosmicProduct();
+        }
       }
     );
   })();
 </script>
 
 <style>
+  /* =====================================
+     COSMIC PRODUCT — BASE
+  ===================================== */
+
   #CosmicProduct-{{ section.id }} {
     width: 100%;
     background: #fff;
@@ -427,6 +932,8 @@
     padding: 42px 60px 90px;
   }
 
+  /* BREADCRUMB */
+
   #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb {
     display: flex;
     align-items: center;
@@ -442,12 +949,20 @@
     text-decoration: none;
   }
 
+  /* MAIN LAYOUT */
+
   #CosmicProduct-{{ section.id }} .cosmic-product__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1.45fr)
+      minmax(0, 1fr);
     gap: 85px;
     align-items: start;
   }
+
+  /* =====================================
+     PRODUCT GALLERY
+  ===================================== */
 
   #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
     display: grid;
@@ -531,8 +1046,26 @@
     right: 16px;
   }
 
+  #CosmicProduct-{{ section.id }} .cosmic-product__placeholder svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* =====================================
+     PRODUCT INFORMATION
+  ===================================== */
+
   #CosmicProduct-{{ section.id }} .cosmic-product__information {
     min-width: 0;
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__block {
+    width: 100%;
   }
 
   #CosmicProduct-{{ section.id }} .cosmic-product__vendor {
@@ -543,16 +1076,16 @@
   }
 
   #CosmicProduct-{{ section.id }} .cosmic-product__title {
-    margin: 0 0 18px;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.5;
+    margin: 0 0 22px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  #CosmicProduct-{{ section.id }} .cosmic-product__summary {
-    margin: 0 0 30px;
+  #CosmicProduct-{{ section.id }} .cosmic-product__description {
+    margin-bottom: 24px;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
     color: #666;
   }
 
@@ -560,7 +1093,7 @@
     display: flex;
     gap: 12px;
     align-items: center;
-    margin-bottom: 35px;
+    margin: 0 0 35px;
     font-size: 17px;
     font-weight: 600;
   }
@@ -571,15 +1104,34 @@
     font-weight: 400;
   }
 
+  /* =====================================
+     VARIANT PICKER
+  ===================================== */
+
   #CosmicProduct-{{ section.id }} .cosmic-product__option {
+    display: block;
     padding: 0;
     margin: 0 0 22px;
     border: 0;
+    min-width: 0;
+  }
+
+  /* Size and View size guide on same row */
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__option-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+    margin-bottom: 12px;
   }
 
   #CosmicProduct-{{ section.id }} .cosmic-product__option-label {
-    margin-bottom: 12px;
+    margin: 0;
+    padding: 0;
     font-size: 13px;
+    line-height: 1.5;
     color: #777;
   }
 
@@ -587,6 +1139,22 @@
     margin-left: 6px;
     color: #222;
   }
+
+  /* Inline Size Guide */
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
+    display: inline-block;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    color: #555;
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Variant buttons */
 
   #CosmicProduct-{{ section.id }} .cosmic-product__choices {
     display: flex;
@@ -628,13 +1196,9 @@
     outline-offset: 3px;
   }
 
-  #CosmicProduct-{{ section.id }} .cosmic-product__size-guide {
-    display: inline-block;
-    margin: 0 0 28px;
-    font-size: 13px;
-    color: #333;
-    text-decoration: underline;
-  }
+  /* =====================================
+     ADD TO BAG + WISHLIST
+  ===================================== */
 
   #CosmicProduct-{{ section.id }} .cosmic-product__add-button,
   #CosmicProduct-{{ section.id }} .cosmic-product__wishlist {
@@ -651,7 +1215,7 @@
   }
 
   #CosmicProduct-{{ section.id }} .cosmic-product__add-button:disabled {
-    opacity: .55;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
@@ -666,8 +1230,13 @@
     color: #222;
   }
 
-  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist span:first-child {
+  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist-icon {
     font-size: 24px;
+    line-height: 1;
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist.is-active {
+    border-color: #222;
   }
 
   #CosmicProduct-{{ section.id }} .cosmic-product__feedback {
@@ -684,6 +1253,16 @@
     font-size: 12px;
     text-decoration: none;
   }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__custom-text {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* =====================================
+     PRODUCT DETAILS TABS
+  ===================================== */
 
   #CosmicProduct-{{ section.id }} .cosmic-product__details {
     margin-top: 95px;
@@ -721,6 +1300,10 @@
     display: none !important;
   }
 
+  /* =====================================
+     TABLET
+  ===================================== */
+
   @media screen and (max-width: 1199px) {
     #CosmicProduct-{{ section.id }} .cosmic-product__container {
       padding: 35px 40px 70px;
@@ -735,6 +1318,10 @@
       gap: 18px;
     }
   }
+
+  /* =====================================
+     MOBILE
+  ===================================== */
 
   @media screen and (max-width: 749px) {
     #CosmicProduct-{{ section.id }} .cosmic-product__container {
@@ -773,6 +1360,18 @@
       font-size: 19px;
     }
 
+    #CosmicProduct-{{ section.id }} .cosmic-product__title {
+      font-size: 19px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__option-header {
+      gap: 10px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
+      font-size: 11px;
+    }
+
     #CosmicProduct-{{ section.id }} .cosmic-product__details {
       margin-top: 65px;
     }
@@ -792,32 +1391,173 @@
 {% schema %}
 {
   "name": "Cosmic Product",
+  "tag": "section",
+  "class": "cosmic-product-section",
   "settings": [
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_details_tabs",
+      "label": "Show product details tabs",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Size guide"
+    },
     {
       "type": "page",
       "id": "size_guide",
       "label": "Size guide page"
     },
     {
+      "type": "header",
+      "content": "Delivery and returns"
+    },
+    {
       "type": "richtext",
       "id": "delivery_text",
       "label": "Delivery and returns"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vendor",
+      "name": "Vendor",
+      "limit": 1
     },
     {
-      "type": "checkbox",
-      "id": "show_wishlist",
-      "label": "Show wishlist button",
-      "default": true
+      "type": "title",
+      "name": "Product title",
+      "limit": 1
     },
     {
-      "type": "url",
-      "id": "chat_link",
-      "label": "Chat to an expert link"
+      "type": "price",
+      "name": "Product price",
+      "limit": 1
+    },
+    {
+      "type": "description",
+      "name": "Product description",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "size_guide_label",
+          "label": "Size guide link label",
+          "default": "View size guide"
+        }
+      ]
+    },
+    {
+      "type": "size_guide",
+      "name": "Size guide (legacy)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label",
+          "default": "View size guide"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Add to bag button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Add to bag"
+        },
+        {
+          "type": "text",
+          "id": "sold_out_label",
+          "label": "Sold out label",
+          "default": "Sold out"
+        }
+      ]
+    },
+    {
+      "type": "wishlist",
+      "name": "Wishlist button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button label",
+          "default": "Wishlist"
+        }
+      ]
+    },
+    {
+      "type": "chat",
+      "name": "Chat to expert",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label",
+          "default": "Chat to an expert"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Chat link"
+        }
+      ]
+    },
+    {
+      "type": "custom_text",
+      "name": "Custom text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Cosmic Product"
+      "name": "Cosmic Product",
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "variant_picker"
+        },
+        {
+          "type": "buy_buttons"
+        },
+        {
+          "type": "wishlist"
+        }
+      ]
     }
   ]
 }

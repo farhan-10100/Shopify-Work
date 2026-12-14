@@ -21,9 +21,6 @@
       "type": "cosmic-hero",
       "name": "Cosmic Fashion Hero",
       "settings": {
-        "image_left": "shopify://shop_images/cosmic-hero-center.png",
-        "image_center": "shopify://shop_images/cosmic-hero-left.png",
-        "image_right": "shopify://shop_images/cosmic-hero-right.png",
         "heading": "A STYLE THAT FITS EVERYONE",
         "description": "Be inspired by sleek shapes, fresh colors and expressive prints",
         "button_label": "Shop collection",
@@ -38,7 +35,7 @@
           "settings": {
             "image": "shopify://shop_images/featured-new-arrival-1.png",
             "custom_title": "SAINT LAURENT",
-            "link": ""
+            "link": "shopify://products/saint-laurent"
           }
         },
         "product_card_DFW7We": {
@@ -77,7 +74,7 @@
         "heading": "New in",
         "description": "Shop the latest fashion trends from the top luxury designers.",
         "button_label": "Shop New In",
-        "button_link": ""
+        "button_link": "shopify://collections/new-in-for-women"
       }
     },
     "featured_categories_8Fbnhw": {

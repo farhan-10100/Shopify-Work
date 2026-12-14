@@ -1,0 +1,141 @@
+{% comment %}
+  Cosmic Fashion — classic customer accounts login section.
+  Add to templates/customers/login.json (OS 2.0).
+  Shopify's NEW customer accounts use Shopify-hosted sign-in and cannot use this theme login form.
+{% endcomment %}
+<style>
+  #shopify-section-{{ section.id }} .cosmic-login {max-width: 488px; margin: 0 auto; padding: 68px 0 112px; color: #242424;}
+  #shopify-section-{{ section.id }} .cosmic-login__title {font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 26px; line-height: 1.2; margin: 0 0 31px; text-transform: uppercase;}
+  #shopify-section-{{ section.id }} .cosmic-login__field {margin-bottom: 24px;}
+  #shopify-section-{{ section.id }} .cosmic-login__label {display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .13em;}
+  #shopify-section-{{ section.id }} .cosmic-login__input {display: block; width: 100%; height: 35px; border: 1px solid #777; border-radius: 0; box-sizing: border-box; background: #fff; color: #222; padding: 6px 10px; font: inherit; font-size: 14px; box-shadow: none;}
+  #shopify-section-{{ section.id }} .cosmic-login__password-wrap {position: relative;}
+  #shopify-section-{{ section.id }} .cosmic-login__password-wrap .cosmic-login__input {padding-right: 48px;}
+  #shopify-section-{{ section.id }} .cosmic-login__eye {position: absolute; right: 10px; top: 0; height: 35px; width: 32px; border: 0; background: transparent; color: #222; display: grid; place-items: center; cursor: pointer;}
+  #shopify-section-{{ section.id }} .cosmic-login__eye svg {width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8;}
+  #shopify-section-{{ section.id }} .cosmic-login__forgot {display: inline-block; margin: 10px 0 0 11px; font-size: 12px; color: #444; text-decoration: none;}
+  #shopify-section-{{ section.id }} .cosmic-login__forgot:hover {text-decoration: underline;}
+  #shopify-section-{{ section.id }} .cosmic-login__submit {display: block; width: 100%; min-height: 39px; margin-top: 38px; padding: 11px; background: #242424; color: #fff; border: 1px solid #242424; border-radius: 0; font-size: 11px; cursor: pointer; text-align: center;}
+  #shopify-section-{{ section.id }} .cosmic-login__submit:hover {background: #444;}
+  #shopify-section-{{ section.id }} .cosmic-login__divider {height: 1px; background: #ddd; margin: 35px 0 40px;}
+  #shopify-section-{{ section.id }} .cosmic-login__register-title {text-align: center; font-size: 12px; letter-spacing: .04em; margin: 0 0 13px;}
+  #shopify-section-{{ section.id }} .cosmic-login__register {display: block; padding: 11px; border: 1px solid #888; text-align: center; color: #222; text-decoration: none; font-size: 11px;}
+  #shopify-section-{{ section.id }} .cosmic-login__register:hover {background: #f5f5f5;}
+  #shopify-section-{{ section.id }} .cosmic-login__error {color: #b42318; margin-bottom: 18px; font-size: 13px;}
+  #shopify-section-{{ section.id }} .cosmic-login__recover {display: none;}
+  #shopify-section-{{ section.id }} .cosmic-login__recover:target {display: block;}
+  #shopify-section-{{ section.id }} .cosmic-login:has(.cosmic-login__recover:target) .cosmic-login__main {display: none;}
+  #shopify-section-{{ section.id }} .cosmic-login__note {font-size: 13px; margin-bottom: 22px;}
+  @media(max-width: 749px) {#shopify-section-{{ section.id }} .cosmic-login {max-width: none; margin: 0 22px; padding: 45px 0 80px;}}
+</style>
+
+<div class="cosmic-login">
+  <div class="cosmic-login__main">
+    <h1 class="cosmic-login__title">Sign In</h1>
+    {% form 'customer_login', novalidate: 'novalidate' %}
+      {% if form.errors %}
+        <div class="cosmic-login__error" role="alert">{{ form.errors | default_errors }}</div>
+      {% endif %}
+      <div class="cosmic-login__field">
+        <label class="cosmic-login__label" for="CosmicLoginEmail-{{ section.id }}">Email</label>
+        <input
+          class="cosmic-login__input"
+          type="email"
+          id="CosmicLoginEmail-{{ section.id }}"
+          name="customer[email]"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+        >
+      </div>
+      {% if form.password_needed %}
+        <div class="cosmic-login__field">
+          <label class="cosmic-login__label" for="CosmicLoginPassword-{{ section.id }}">Password</label>
+          <div class="cosmic-login__password-wrap">
+            <input
+              class="cosmic-login__input"
+              type="password"
+              id="CosmicLoginPassword-{{ section.id }}"
+              name="customer[password]"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              class="cosmic-login__eye"
+              type="button"
+              data-cosmic-toggle-password
+              aria-label="Show password"
+              aria-pressed="false"
+              aria-controls="CosmicLoginPassword-{{ section.id }}"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/>
+              </svg>
+            </button>
+          </div>
+          <a class="cosmic-login__forgot" href="#recover">Forgot your password?</a>
+        </div>
+      {% endif %}
+      <button type="submit" class="cosmic-login__submit">SIGN IN</button>
+    {% endform %}
+    <div class="cosmic-login__divider"></div>
+    <p class="cosmic-login__register-title">Don't have an account?</p>
+    <a class="cosmic-login__register" href="{{ routes.account_register_url }}">CREATE ACCOUNT</a>
+  </div>
+
+  <div class="cosmic-login__recover" id="recover">
+    <h2 class="cosmic-login__title">Reset Password</h2>
+    <p class="cosmic-login__note">Enter your email and we'll send you a password reset link.</p>
+    {% form 'recover_customer_password' %}
+      {% if form.posted_successfully? %}
+        <p role="status">Check your email for a password reset link.</p>
+      {% endif %}
+      {% if form.errors %}
+        <div class="cosmic-login__error" role="alert">{{ form.errors | default_errors }}</div>
+      {% endif %}
+      <div class="cosmic-login__field">
+        <label class="cosmic-login__label" for="CosmicRecoverEmail-{{ section.id }}">Email</label>
+        <input
+          class="cosmic-login__input"
+          type="email"
+          name="email"
+          id="CosmicRecoverEmail-{{ section.id }}"
+          autocomplete="email"
+          required
+        >
+      </div>
+      <button class="cosmic-login__submit" type="submit">SEND RESET LINK</button>
+    {% endform %}
+    <p><a class="cosmic-login__forgot" href="#">Back to sign in</a></p>
+  </div>
+</div>
+
+<script>
+  (() => {
+    function initCosmicLogin() {
+      document.querySelectorAll('[data-cosmic-toggle-password]').forEach((button) => {
+        if (button.dataset.initialized) return;
+        button.dataset.initialized = 'true';
+        button.addEventListener('click', () => {
+          const input = document.getElementById(button.getAttribute('aria-controls'));
+          if (!input) return;
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+          button.setAttribute('aria-pressed', String(show));
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCosmicLogin);
+    else initCosmicLogin();
+    document.addEventListener('shopify:section:load', initCosmicLogin);
+  })();
+</script>
+{% schema %}
+{
+  "name": "Cosmic Sign In",
+  "settings": [],
+  "presets": [{ "name": "Cosmic Sign In" }]
+}
+{% endschema %}

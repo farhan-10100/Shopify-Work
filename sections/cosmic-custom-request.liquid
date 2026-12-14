@@ -1,455 +1,260 @@
-{% comment %}
-  COSMIC FASHION — CUSTOM REQUEST SECTION
-  Figma-inspired layout:
-  - Three fashion image cards
-  - Two bordered action cards
-  - Editable images, labels and links
-{% endcomment %}
-
-<section
-  id="cosmic-request-{{ section.id }}"
-  class="cosmic-request"
->
+<section class="cosmic-request cosmic-request--{{ section.id }}">
   <div class="cosmic-request__container">
-    <!-- THREE FASHION CARDS -->
+    <h1 class="cosmic-request__title">{{ section.settings.heading | escape }}</h1>
+    <p class="cosmic-request__intro">{{ section.settings.description | escape }}</p>
 
-    <div class="cosmic-request__categories">
-      {% for block in section.blocks %}
-        {% if block.type == 'category' %}
-          <div
-            class="cosmic-request__category"
-            {{ block.shopify_attributes }}
+    {% form 'contact', id: 'CosmicCustomRequestForm', class: 'cosmic-request__form' %}
+      {% if form.posted_successfully? %}
+        <p class="cosmic-request__notice" role="status">{{ section.settings.success_message | escape }}</p>
+      {% endif %}
+      {% if form.errors %}
+        <div class="cosmic-request__error" role="alert">{{ form.errors | default_errors }}</div>
+      {% endif %}
+
+      <input type="hidden" name="contact[Request type]" value="Custom Request">
+      <div class="cosmic-request__grid">
+        <div class="cosmic-request__field">
+          <label for="CosmicBrand-{{ section.id }}">Brand</label>
+          <select id="CosmicBrand-{{ section.id }}" name="contact[Brand]" required>
+            <option value="" disabled selected>Select brand</option>
+            {% assign brand_options = section.settings.brands | newline_to_br | split: '<br />' %}
+            {% for brand in brand_options %}
+              {% assign brand_name = brand | strip %}
+              {% if brand_name != blank %}
+                <option value="{{ brand_name | escape }}">{{ brand_name | escape }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="cosmic-request__field">
+          <label for="CosmicItem-{{ section.id }}">Item</label>
+          <select id="CosmicItem-{{ section.id }}" name="contact[Item]" required>
+            <option value="" disabled selected>Select item</option>
+            {% assign item_options = section.settings.items | newline_to_br | split: '<br />' %}
+            {% for item in item_options %}
+              {% assign item_name = item | strip %}
+              {% if item_name != blank %}
+                <option value="{{ item_name | escape }}">{{ item_name | escape }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="cosmic-request__field">
+          <label for="CosmicSize-{{ section.id }}">Size</label>
+          <select id="CosmicSize-{{ section.id }}" name="contact[Size]">
+            <option value="">-Select-</option>
+            {% assign size_options = section.settings.sizes | newline_to_br | split: '<br />' %}
+            {% for size in size_options %}
+              {% assign size_name = size | strip %}
+              {% if size_name != blank %}
+                <option value="{{ size_name | escape }}">{{ size_name | escape }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="cosmic-request__field">
+          <label for="CosmicColor-{{ section.id }}">Color</label>
+          <select id="CosmicColor-{{ section.id }}" name="contact[Color]">
+            <option value="">Select color</option>
+            {% assign color_options = section.settings.colors | newline_to_br | split: '<br />' %}
+            {% for color in color_options %}
+              {% assign color_name = color | strip %}
+              {% if color_name != blank %}
+                <option value="{{ color_name | escape }}">{{ color_name | escape }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="cosmic-request__field cosmic-request__full">
+        <label for="CosmicDescription-{{ section.id }}">Description</label>
+        <textarea
+          id="CosmicDescription-{{ section.id }}"
+          name="contact[body]"
+          rows="6"
+          placeholder="Describe the item you're looking for"
+          required
+        ></textarea>
+      </div>
+
+      <div class="cosmic-request__field cosmic-request__full">
+        <label for="CosmicImage-{{ section.id }}">Image</label>
+        <label class="cosmic-request__upload" for="CosmicImage-{{ section.id }}">
+          <span class="cosmic-request__upload-icon" aria-hidden="true">☁</span>
+          <span class="cosmic-request__upload-label">Upload image of item</span>
+        </label>
+        <input
+          id="CosmicImage-{{ section.id }}"
+          class="cosmic-request__file"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+        >
+        <p class="cosmic-request__hint">
+          Image preview only — this file is not sent with the request. Describe the image in the description, or share
+          it with our team after submitting.
+        </p>
+      </div>
+
+      <div class="cosmic-request__grid cosmic-request__contact-grid">
+        <div class="cosmic-request__field">
+          <label for="CosmicName-{{ section.id }}">Your name</label>
+          <input
+            id="CosmicName-{{ section.id }}"
+            name="contact[name]"
+            type="text"
+            autocomplete="name"
+            required
+            value="{{ form.name | escape }}"
           >
-            {% if block.settings.image != blank %}
-              {{
-                block.settings.image
-                | image_url: width: 1000
-                | image_tag:
-                  class: 'cosmic-request__image',
-                  loading: 'lazy',
-                  widths: '300, 500, 750, 1000',
-                  sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw'
-              }}
-            {% else %}
-              {{ 'collection-1' | placeholder_svg_tag: 'cosmic-request__placeholder' }}
-            {% endif %}
-
-            <div class="cosmic-request__category-overlay">
-              <a
-                class="cosmic-request__shop-button"
-                href="{{ block.settings.link | default: routes.all_products_collection_url }}"
-              >
-                {{ block.settings.button_text | escape }}
-              </a>
-            </div>
-          </div>
-        {% endif %}
-      {% endfor %}
-    </div>
-
-    <!-- TWO ACTION CARDS -->
-
-    <div class="cosmic-request__actions">
-      <!-- MAKE CUSTOM REQUEST -->
-
-      <a
-        href="{{ section.settings.request_link | default: routes.root_url }}"
-        class="cosmic-request__action"
-      >
-        <div class="cosmic-request__action-icon">
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 40 40"
-            fill="none"
-            aria-hidden="true"
+        </div>
+        <div class="cosmic-request__field">
+          <label for="CosmicEmail-{{ section.id }}">Email address</label>
+          <input
+            id="CosmicEmail-{{ section.id }}"
+            name="contact[email]"
+            type="email"
+            autocomplete="email"
+            required
+            value="{{ form.email | escape }}"
           >
-            <circle
-              cx="17"
-              cy="17"
-              r="10"
-              stroke="currentColor"
-              stroke-width="3"
-            />
-            <path
-              d="M24.5 24.5L34 34"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linecap="round"
-            />
-          </svg>
         </div>
+      </div>
 
-        <div class="cosmic-request__action-content">
-          <h3>
-            {{ section.settings.request_title | escape }}
-          </h3>
+      <button class="cosmic-request__submit" type="submit">{{ section.settings.button_label | escape }}</button>
+    {% endform %}
 
-          <p>
-            {{ section.settings.request_description | escape }}
-          </p>
-        </div>
-      </a>
-
-      <!-- SUPPORT -->
-
-      <a
-        href="{{ section.settings.support_link | default: routes.root_url }}"
-        class="cosmic-request__action"
-      >
-        <div class="cosmic-request__action-icon">
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 40 40"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M9 22V19C9 10 15 6 20 6C25 6 31 10 31 19V22"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
-            <rect
-              x="6"
-              y="19"
-              width="7"
-              height="12"
-              rx="3"
-              stroke="currentColor"
-              stroke-width="2.5"
-            />
-            <rect
-              x="27"
-              y="19"
-              width="7"
-              height="12"
-              rx="3"
-              stroke="currentColor"
-              stroke-width="2.5"
-            />
-            <path
-              d="M31 31C31 35 27 36 23 36H20"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
-          </svg>
-        </div>
-
-        <div class="cosmic-request__action-content">
-          <h3>
-            {{ section.settings.support_title | escape }}
-          </h3>
-
-          <p>
-            {{ section.settings.support_description | escape }}
-          </p>
-        </div>
-      </a>
+    <div class="cosmic-request__help">
+      <p>{{ section.settings.help_heading | escape }}</p>
+      {% if section.settings.chat_url != blank %}
+        <a href="{{ section.settings.chat_url }}" class="cosmic-request__chat">
+          {{- section.settings.chat_label | escape -}}
+        </a>
+      {% else %}
+        <span class="cosmic-request__chat cosmic-request__chat--inactive">
+          {{- section.settings.chat_label | escape -}}
+        </span>
+      {% endif %}
     </div>
   </div>
 </section>
 
 <style>
-  #cosmic-request-{{ section.id }} {
-    background: #ffffff;
-    color: #222222;
-    padding: 60px 0 65px;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  #cosmic-request-{{ section.id }} *,
-  #cosmic-request-{{ section.id }} *::before,
-  #cosmic-request-{{ section.id }} *::after {
-    box-sizing: border-box;
-  }
-
-  /* MAIN CONTAINER */
-
-  #cosmic-request-{{ section.id }} .cosmic-request__container {
-    width: 100%;
-    max-width: 1240px;
-    padding: 0 52px;
-    margin: 0 auto;
-  }
-
-  /* THREE IMAGE GRID */
-
-  #cosmic-request-{{ section.id }} .cosmic-request__categories {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 11px;
-    width: 100%;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__category {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 264 / 317;
-    overflow: hidden;
-    background: #f3f3f3;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__image,
-  #cosmic-request-{{ section.id }} .cosmic-request__placeholder {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__category:hover .cosmic-request__image {
-    transform: scale(1.035);
-  }
-
-  /* BOTTOM IMAGE BUTTONS */
-
-  #cosmic-request-{{ section.id }} .cosmic-request__category-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 0 12px 13px;
-    pointer-events: none;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__shop-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 25px;
-    padding: 3px 7px;
-    border: 1px solid #ffffff;
-    background: rgba(0, 0, 0, 0.08);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.2;
-    text-decoration: none;
-    text-align: center;
-    text-transform: uppercase;
-    pointer-events: auto;
-    transition: background 0.2s ease;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__shop-button:hover {
-    background: rgba(0, 0, 0, 0.55);
-  }
-
-  /* BOTTOM TWO CARDS */
-
-  #cosmic-request-{{ section.id }} .cosmic-request__actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 108px;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 134px;
-    padding: 18px 31px;
-    border: 1px solid #bdbdbd;
-    background: #ffffff;
-    color: #222222;
-    text-decoration: none;
-    transition: border-color 0.2s ease;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action:hover {
-    border-color: #222222;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 7px;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action-icon svg {
-    display: block;
-    width: 36px;
-    height: 36px;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action-content h3 {
-    margin: 0 0 5px;
-    color: #222222;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  #cosmic-request-{{ section.id }} .cosmic-request__action-content p {
-    margin: 0;
-    color: #555555;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.4;
-  }
-
-  /* TABLET */
-
-  @media screen and (max-width: 989px) {
-    #cosmic-request-{{ section.id }} .cosmic-request__container {
-      padding: 0 24px;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__actions {
-      margin-top: 65px;
-    }
-  }
-
-  /* MOBILE */
-
-  @media screen and (max-width: 599px) {
-    #cosmic-request-{{ section.id }} {
-      padding: 30px 0 40px;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__container {
-      padding: 0 16px;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__categories {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__category {
-      aspect-ratio: 4 / 5;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__actions {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 45px;
-    }
-
-    #cosmic-request-{{ section.id }} .cosmic-request__action {
-      min-height: 120px;
-      padding: 18px 24px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #cosmic-request-{{ section.id }} .cosmic-request__image,
-    #cosmic-request-{{ section.id }} .cosmic-request__shop-button,
-    #cosmic-request-{{ section.id }} .cosmic-request__action {
-      transition: none;
-    }
-  }
+  .cosmic-request--{{ section.id }} {background:#fff;color:#222;padding:44px 20px 110px;font-family:var(--cosmic-font-body,'Helvetica Neue',Arial,sans-serif)}
+  .cosmic-request--{{ section.id }} * {box-sizing:border-box}
+  .cosmic-request--{{ section.id }} .cosmic-request__container {max-width:665px;margin:0 auto}
+  .cosmic-request--{{ section.id }} .cosmic-request__title {margin:0 0 14px;text-align:center;font-size:24px;font-weight:400;letter-spacing:.03em;text-transform:uppercase}
+  .cosmic-request--{{ section.id }} .cosmic-request__intro {max-width:520px;margin:0 auto 55px;text-align:center;font-size:13px;line-height:1.7}
+  .cosmic-request--{{ section.id }} .cosmic-request__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  .cosmic-request--{{ section.id }} .cosmic-request__field {display:flex;flex-direction:column;min-width:0}
+  .cosmic-request--{{ section.id }} .cosmic-request__field>label:not(.cosmic-request__upload) {margin-bottom:9px;font-size:12px;letter-spacing:.03em}
+  .cosmic-request--{{ section.id }} select,.cosmic-request--{{ section.id }} input:not([type=file]),.cosmic-request--{{ section.id }} textarea {display:block;width:100%;border:1px solid #777;border-radius:0;background:#fff;color:#222;padding:11px 14px;font:inherit;font-size:13px;box-shadow:none}
+  .cosmic-request--{{ section.id }} select,.cosmic-request--{{ section.id }} input:not([type=file]) {min-height:44px}
+  .cosmic-request--{{ section.id }} textarea {resize:vertical;min-height:175px}
+  .cosmic-request--{{ section.id }} .cosmic-request__full {margin-top:27px}
+  .cosmic-request--{{ section.id }} .cosmic-request__upload {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:175px;border:1px solid #777;cursor:pointer;gap:4px;overflow:hidden}
+  .cosmic-request--{{ section.id }} .cosmic-request__upload-icon {font-size:38px;line-height:1}
+  .cosmic-request--{{ section.id }} .cosmic-request__upload-label {font-size:12px;color:#777}
+  .cosmic-request--{{ section.id }} .cosmic-request__preview {max-width:100%;max-height:160px;object-fit:contain}
+  .cosmic-request--{{ section.id }} .cosmic-request__file {position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .cosmic-request--{{ section.id }} .cosmic-request__hint {font-size:11px;color:#666;line-height:1.5;margin:8px 0 0}
+  .cosmic-request--{{ section.id }} .cosmic-request__contact-grid {margin-top:26px}
+  .cosmic-request--{{ section.id }} .cosmic-request__submit {display:block;width:100%;min-height:48px;margin-top:35px;border:1px solid #222;background:#222;color:#fff;text-transform:uppercase;font:inherit;font-size:12px;cursor:pointer}
+  .cosmic-request--{{ section.id }} .cosmic-request__submit:hover {background:#444}
+  .cosmic-request--{{ section.id }} .cosmic-request__help {margin:90px auto 0;padding-top:55px;border-top:1px solid #ddd;text-align:center}
+  .cosmic-request--{{ section.id }} .cosmic-request__help p {margin:0 0 20px;font-size:13px}
+  .cosmic-request--{{ section.id }} .cosmic-request__chat {display:block;width:100%;padding:13px 16px;border:1px solid #777;text-decoration:none;color:#222;font-size:12px}
+  .cosmic-request--{{ section.id }} .cosmic-request__chat--inactive {color:#777}
+  .cosmic-request--{{ section.id }} .cosmic-request__notice {padding:14px;border:1px solid #4b7c56;color:#285d34;margin:0 0 24px}
+  .cosmic-request--{{ section.id }} .cosmic-request__error {margin:0 0 24px}
+  @media(max-width:600px){.cosmic-request--{{ section.id }}{padding:35px 16px 75px}.cosmic-request--{{ section.id }} .cosmic-request__grid{grid-template-columns:1fr;gap:18px}.cosmic-request--{{ section.id }} .cosmic-request__intro{margin-bottom:35px}.cosmic-request--{{ section.id }} .cosmic-request__help{margin-top:65px}}
 </style>
+
+<script>
+  (() => {
+    function initCosmicRequest() {
+      document.querySelectorAll('.cosmic-request').forEach((section) => {
+        if (section.dataset.requestInitialized === 'true') return;
+        section.dataset.requestInitialized = 'true';
+        const input = section.querySelector('.cosmic-request__file');
+        const preview = section.querySelector('.cosmic-request__preview');
+        const icon = section.querySelector('.cosmic-request__upload-icon');
+        const label = section.querySelector('.cosmic-request__upload-label');
+        if (!input || !preview) return;
+        input.addEventListener('change', () => {
+          const file = input.files && input.files[0];
+          if (preview.dataset.objectUrl) {
+            URL.revokeObjectURL(preview.dataset.objectUrl);
+            delete preview.dataset.objectUrl;
+          }
+          if (!file || !file.type.startsWith('image/')) {
+            preview.hidden = true;
+            preview.removeAttribute('src');
+            icon.hidden = false;
+            label.textContent = 'Upload image of item';
+            return;
+          }
+          const objectUrl = URL.createObjectURL(file);
+          preview.dataset.objectUrl = objectUrl;
+          preview.src = objectUrl;
+          preview.hidden = false;
+          icon.hidden = true;
+          label.textContent = file.name;
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCosmicRequest);
+    else initCosmicRequest();
+    document.addEventListener('shopify:section:load', initCosmicRequest);
+  })();
+</script>
 
 {% schema %}
 {
   "name": "Cosmic Custom Request",
   "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "CUSTOM REQUEST" },
     {
-      "type": "header",
-      "content": "Make Custom Request Card"
-    },
-    {
-      "type": "text",
-      "id": "request_title",
-      "label": "Title",
-      "default": "Make custom request"
-    },
-    {
-      "type": "text",
-      "id": "request_description",
+      "type": "textarea",
+      "id": "description",
       "label": "Description",
-      "default": "Need to source for a specific item?"
+      "default": "Need to find a specific item not on the website? Send a request and our team of experts will source it for you."
     },
     {
-      "type": "url",
-      "id": "request_link",
-      "label": "Custom Request Link"
+      "type": "textarea",
+      "id": "brands",
+      "label": "Brands (one per line)",
+      "default": "Gucci\nBalenciaga\nOff-White\nLoewe\nSaint Laurent\nDolce & Gabbana\nPrada\nVersace\nBalmain"
     },
     {
-      "type": "header",
-      "content": "Support Card"
+      "type": "textarea",
+      "id": "items",
+      "label": "Items (one per line)",
+      "default": "Shoes\nBags\nClothing\nWatches\nAccessories"
     },
+    {
+      "type": "textarea",
+      "id": "sizes",
+      "label": "Sizes (one per line)",
+      "default": "XS\nS\nM\nL\nXL\nXXL\n36\n37\n38\n39\n40\n41\n42\n43\n44"
+    },
+    {
+      "type": "textarea",
+      "id": "colors",
+      "label": "Colors (one per line)",
+      "default": "Yellow\nBlack\nWhite\nBlue\nRed\nGreen\nBrown\nPink\nGrey"
+    },
+    { "type": "text", "id": "button_label", "label": "Submit button", "default": "SEND" },
     {
       "type": "text",
-      "id": "support_title",
-      "label": "Title",
-      "default": "Support"
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you! Your request has been sent. Our team will contact you soon."
     },
-    {
-      "type": "text",
-      "id": "support_description",
-      "label": "Description",
-      "default": "Speak directly to a representative"
-    },
-    {
-      "type": "url",
-      "id": "support_link",
-      "label": "Support Link"
-    }
+    { "type": "text", "id": "help_heading", "label": "Help heading", "default": "Need Help?" },
+    { "type": "text", "id": "chat_label", "label": "Chat button label", "default": "Chat with a rep" },
+    { "type": "url", "id": "chat_url", "label": "Chat URL" }
   ],
-  "blocks": [
-    {
-      "type": "category",
-      "name": "Fashion Category",
-      "limit": 3,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Category Image"
-        },
-        {
-          "type": "text",
-          "id": "button_text",
-          "label": "Button Text",
-          "default": "SHOP NOW"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Button Link"
-        }
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "name": "Cosmic Custom Request",
-      "blocks": [
-        {
-          "type": "category",
-          "settings": {
-            "button_text": "SHOP MEN"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "button_text": "SHOP WOMEN"
-          }
-        },
-        {
-          "type": "category",
-          "settings": {
-            "button_text": "SHOP KIDS"
-          }
-        }
-      ]
-    }
-  ]
+  "presets": [{ "name": "Cosmic Custom Request" }]
 }
 {% endschema %}

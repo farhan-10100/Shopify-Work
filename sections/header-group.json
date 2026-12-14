@@ -26,6 +26,59 @@
     "header": {
       "type": "header",
       "blocks": {
+        "menu_promotion_CxnwQK": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Watches",
+            "image": "shopify://shop_images/Rectangle_77_4.png",
+            "caption": "JEAGER-LECOULTRE",
+            "image_link": "shopify://collections"
+          }
+        },
+        "menu_promotion_gJNtVM": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Designers",
+            "image": "shopify://shop_images/Rectangle_77_3.png",
+            "caption": "DOLCE & GHABBANA",
+            "image_link": "shopify://collections"
+          }
+        },
+        "menu_promotion_jmjdia": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Watches",
+            "caption": "",
+            "image_link": ""
+          }
+        },
+        "menu_promotion_3M3gnC": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Bags",
+            "image": "shopify://shop_images/Rectangle_77_2.png",
+            "caption": "SAUNT LAURENT",
+            "image_link": "shopify://collections"
+          }
+        },
+        "menu_promotion_nnyfWf": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Shoes",
+            "image": "shopify://shop_images/Rectangle_77_1.png",
+            "caption": "SAINT LAURENT",
+            "image_link": "shopify://collections"
+          }
+        },
+        "menu_promotion_fTGteF": {
+          "type": "menu_promotion",
+          "settings": {
+            "menu_name": "Clothing",
+            "image": "shopify://shop_images/Rectangle_77.png",
+            "caption": "SAINT LAURENT",
+            "image_link": "shopify://collections"
+          }
+        },
         "menu_promotion_88yT37": {
           "type": "menu_promotion",
           "settings": {
@@ -36,11 +89,17 @@
         }
       },
       "block_order": [
+        "menu_promotion_CxnwQK",
+        "menu_promotion_gJNtVM",
+        "menu_promotion_jmjdia",
+        "menu_promotion_3M3gnC",
+        "menu_promotion_nnyfWf",
+        "menu_promotion_fTGteF",
         "menu_promotion_88yT37"
       ],
       "settings": {
         "menu": "header-menu",
-        "menu_type_desktop": "mega",
+        "menu_type_desktop": "dropdown",
         "enable_country_selector": true,
         "wishlist_url": "",
         "color_scheme": "scheme-1"

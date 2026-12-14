@@ -1,0 +1,48 @@
+/* COSMIC FASHION — GLOBAL TYPOGRAPHY */
+
+:root {
+  --cosmic-font-body: "Abel", sans-serif;
+  --cosmic-font-heading: "Kaisei Tokumin", serif;
+  --cosmic-font-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Website body text */
+body {
+  font-family: var(--cosmic-font-body);
+}
+
+/* Main editorial headings */
+h1,
+h2,
+h3,
+.cosmic-editorial-heading {
+  font-family: var(--cosmic-font-heading);
+}
+
+/* Navigation and interface headings */
+.cosmic-figma-navigation,
+.cosmic-figma-mega__heading {
+  font-family: var(--cosmic-font-ui);
+}
+
+/* Dropdown menu links */
+.cosmic-figma-mega a {
+  font-family: var(--cosmic-font-body);
+}
+
+/* Product descriptions, cards and labels */
+.product-card,
+.product-title,
+.collection-description,
+.cosmic-product-card {
+  font-family: var(--cosmic-font-body);
+}
+
+/* Buttons */
+button,
+.button,
+input,
+select,
+textarea {
+  font-family: var(--cosmic-font-body);
+}

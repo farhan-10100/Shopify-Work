@@ -77,7 +77,7 @@
         "heading": "New in",
         "description": "Shop the latest fashion trends from the top luxury designers.",
         "button_label": "Shop New In",
-        "button_link": ""
+        "button_link": "shopify://collections/new-in"
       }
     },
     "featured_categories_8EFEpf": {

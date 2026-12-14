@@ -1,0 +1,512 @@
+/* ==========================================
+   COSMIC FASHION — NEW IN COLLECTION
+   ========================================== */
+
+.cosmic-new-in {
+  --cosmic-text: #171717;
+  --cosmic-muted: #888888;
+  --cosmic-border: #e5e5e5;
+  --cosmic-sidebar-width: 220px;
+  --cosmic-layout-gap: 199px;
+  --cosmic-product-gap: 20px;
+}
+
+/* ==========================================
+   CENTERED COLLECTION HEADING
+   ========================================== */
+
+body:has(.cosmic-new-in) .collection-hero__title {
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+}
+
+body:has(.cosmic-new-in) .collection-hero__inner {
+  justify-content: center !important;
+}
+
+body:has(.cosmic-new-in) .collection-hero__text-wrapper {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* ==========================================
+   DESKTOP — SIDEBAR AND PRODUCTS
+   ========================================== */
+
+@media screen and (min-width: 990px) {
+  .cosmic-new-in .facets-vertical.page-width {
+    display: grid !important;
+    grid-template-columns:
+      var(--cosmic-sidebar-width)
+      minmax(0, 1fr) !important;
+    column-gap: var(--cosmic-layout-gap) !important;
+    align-items: start !important;
+  }
+
+  .cosmic-new-in .facets-vertical > aside.facets-wrapper {
+    grid-column: 1;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: var(--cosmic-sidebar-width) !important;
+    min-width: 0 !important;
+    max-width: var(--cosmic-sidebar-width) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cosmic-new-in .facets-vertical > #ProductGridContainer {
+    grid-column: 2;
+    grid-row: 1;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cosmic-new-in #ProductGridContainer > .collection {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 !important;
+  }
+
+  .cosmic-new-in #product-grid.grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: var(--cosmic-product-gap) !important;
+    row-gap: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .cosmic-new-in #product-grid > .grid__item {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ==========================================
+   FILTER SIDEBAR
+   ========================================== */
+
+.cosmic-new-in .facets-container {
+  padding-top: 0;
+}
+
+.cosmic-new-in .facets__heading,
+.cosmic-new-in .facets__heading--vertical {
+  color: var(--cosmic-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.cosmic-new-in .facets__disclosure-vertical {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--cosmic-border) !important;
+}
+
+.cosmic-new-in .facets__summary {
+  display: block !important;
+  width: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 14px 0 !important;
+  color: var(--cosmic-text);
+  cursor: pointer;
+}
+
+.cosmic-new-in .facets__summary:hover {
+  color: #555;
+}
+
+/* ==========================================
+   FILTER LABEL AND STATUS
+   ========================================== */
+
+.cosmic-new-in .cosmic-filter-summary {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.cosmic-new-in .cosmic-filter-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.cosmic-new-in .facets__summary-label {
+  display: block;
+  color: var(--cosmic-text);
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cosmic-new-in .cosmic-filter-status {
+  display: block;
+  color: var(--cosmic-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FILTER CHEVRONS
+   ========================================== */
+
+.cosmic-new-in .cosmic-filter-summary > .icon-caret {
+  display: block !important;
+  position: static !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex: 0 0 12px;
+  margin: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: rotate(-90deg) !important;
+}
+
+.cosmic-new-in
+  .facets__disclosure-vertical[open]
+  > .facets__summary
+  .cosmic-filter-summary
+  > .icon-caret {
+  transform: rotate(0deg) !important;
+}
+
+/* ==========================================
+   FILTER CONTENT
+   ========================================== */
+
+.cosmic-new-in .facets__display-vertical {
+  padding: 8px 0 12px;
+}
+
+.cosmic-new-in .facets__list,
+.cosmic-new-in .facets__list--vertical {
+  padding-left: 0;
+}
+
+.cosmic-new-in .facets__item {
+  margin-bottom: 4px;
+}
+
+.cosmic-new-in .facet-checkbox {
+  padding: 7px 0;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cosmic-new-in .facet-checkbox__text {
+  font-size: 12px;
+}
+
+.cosmic-new-in .facets__price {
+  padding-top: 10px;
+}
+
+.cosmic-new-in .facets__price .field__input {
+  font-size: 12px;
+}
+
+/* ==========================================
+   SORTING AND PRODUCT COUNT
+   ========================================== */
+
+@media screen and (min-width: 750px) {
+  .cosmic-new-in .facets-vertical-sort {
+    display: block;
+    padding-bottom: 22px;
+  }
+
+  .cosmic-new-in .facets-vertical-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .cosmic-new-in .facet-filters {
+    padding: 0;
+  }
+
+  .cosmic-new-in .facet-filters__label,
+  .cosmic-new-in .facet-filters__sort {
+    font-size: 12px;
+  }
+
+  .cosmic-new-in .product-count-vertical {
+    margin: 0;
+  }
+
+  .cosmic-new-in .product-count__text {
+    color: var(--cosmic-muted);
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   PRODUCT GRID
+   ========================================== */
+
+.cosmic-new-in #product-grid {
+  --grid-desktop-horizontal-spacing: 20px;
+  --grid-desktop-vertical-spacing: 30px;
+  --grid-mobile-horizontal-spacing: 12px;
+  --grid-mobile-vertical-spacing: 24px;
+  margin-top: 0;
+}
+
+.cosmic-new-in #product-grid .grid__item {
+  min-width: 0;
+}
+
+/* ==========================================
+   PRODUCT CARDS
+   ========================================== */
+
+.cosmic-new-in .card-wrapper {
+  height: 100%;
+}
+
+.cosmic-new-in .card__media {
+  overflow: hidden;
+}
+
+.cosmic-new-in .card__media img {
+  transition: transform 0.45s ease;
+}
+
+@media (hover: hover) {
+  .cosmic-new-in .card-wrapper:hover .card__media img {
+    transform: scale(1.035);
+  }
+}
+
+.cosmic-new-in .card__information {
+  padding-top: 8px;
+}
+
+.cosmic-new-in .card__heading {
+  color: var(--cosmic-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+.cosmic-new-in .card__heading a {
+  color: var(--cosmic-text);
+  text-decoration: none;
+}
+
+.cosmic-new-in .card__heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cosmic-new-in .card__vendor {
+  color: var(--cosmic-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cosmic-new-in .card-information .price,
+.cosmic-new-in .price-item {
+  color: var(--cosmic-text);
+  font-size: 12px;
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+
+.cosmic-new-in .pagination-wrapper {
+  margin-top: 40px;
+}
+
+.cosmic-new-in .pagination__item {
+  font-size: 13px;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cosmic-new-in .facets-vertical {
+    display: block;
+  }
+
+  .cosmic-new-in .facets-wrapper,
+  .cosmic-new-in .product-grid-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  .cosmic-new-in #product-grid {
+    row-gap: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media screen and (max-width: 749px) {
+  .cosmic-new-in .facets-vertical {
+    display: block;
+  }
+
+  .cosmic-new-in .facets-wrapper,
+  .cosmic-new-in .product-grid-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  .cosmic-new-in .facets-container {
+    padding-bottom: 18px;
+  }
+
+  .cosmic-new-in .card__information {
+    padding-top: 8px;
+  }
+
+  .cosmic-new-in .card__heading,
+  .cosmic-new-in .card-information .price {
+    font-size: 12px;
+  }
+
+  .cosmic-new-in .pagination-wrapper {
+    margin-top: 30px;
+  }
+}
+
+/* ==========================================
+   COSMIC FASHION — WISHLIST HEART
+   ========================================== */
+
+.cosmic-new-in .cosmic-product-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wishlist button positioned over product image */
+
+.cosmic-new-in .cosmic-wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+
+  color: #222222;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+/* Heart SVG */
+
+.cosmic-new-in .cosmic-wishlist-btn svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+
+  transition:
+    fill 0.2s ease,
+    stroke 0.2s ease;
+}
+
+/* Hover effect */
+
+@media (hover: hover) {
+  .cosmic-new-in .cosmic-wishlist-btn:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* Selected wishlist heart */
+
+.cosmic-new-in .cosmic-wishlist-btn.is-active {
+  color: #e63946;
+}
+
+.cosmic-new-in .cosmic-wishlist-btn.is-active svg {
+  fill: #e63946;
+  stroke: #e63946;
+}
+
+/* Keyboard accessibility */
+
+.cosmic-new-in .cosmic-wishlist-btn:focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 3px;
+}
+
+/* Mobile wishlist */
+
+@media screen and (max-width: 749px) {
+  .cosmic-new-in .cosmic-wishlist-btn {
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .cosmic-new-in .cosmic-wishlist-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+}

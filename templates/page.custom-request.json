@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "cosmic_custom_request_EfCAAh": {
+      "type": "cosmic-custom-request",
+      "name": "Cosmic Custom Request",
+      "settings": {
+        "heading": "CUSTOM REQUEST",
+        "description": "Need to find a specific item not on the website? Send a request and our team of experts will source it for you.",
+        "brands": "Gucci\nBalenciaga\nOff-White\nLoewe\nSaint Laurent\nDolce & Gabbana\nPrada\nVersace\nBalmain",
+        "items": "Shoes\nBags\nClothing\nWatches\nAccessories",
+        "sizes": "XS\nS\nM\nL\nXL\nXXL\n36\n37\n38\n39\n40\n41\n42\n43\n44",
+        "colors": "Yellow\nBlack\nWhite\nBlue\nRed\nGreen\nBrown\nPink\nGrey",
+        "button_label": "SEND",
+        "success_message": "Thank you! Your request has been sent. Our team will contact you soon.",
+        "help_heading": "Need Help?",
+        "chat_label": "Chat with a rep",
+        "chat_url": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cosmic_custom_request_EfCAAh"
+  ]
+}

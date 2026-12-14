@@ -7,12 +7,14 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {% endif %}
 
-{% if section.settings.menu_type_desktop == 'mega' %}
-  {{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}
-{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@700&display=swap" rel="stylesheet">
 
 <style>
-  /* COSMIC FASHION ORIGINAL HEADER */
+  /* ========================================
+     COSMIC FASHION ORIGINAL HEADER
+  ======================================== */
 
   .cosmic-header-wrapper {
     position: relative;
@@ -26,7 +28,7 @@
     max-width: 1440px;
     margin: 0 auto;
     padding: 0 5.5%;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--cosmic-font-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif);
   }
 
   .cosmic-header__top {
@@ -169,10 +171,11 @@
 
   .cosmic-header__wordmark {
     display: block;
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.36em;
-    line-height: 1.5;
+    font-family: 'Jura', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    line-height: normal;
     white-space: nowrap;
   }
 
@@ -277,6 +280,7 @@
 
   .cosmic-header__nav-link {
     display: inline-flex;
+    font-family: var(--cosmic-font-body, 'Abel', sans-serif);
     align-items: center;
     padding: 12px 0;
     color: #171717;
@@ -295,109 +299,309 @@
     font-weight: 700;
   }
 
-  .cosmic-header__nav .header__inline-menu {
-    margin: 0;
+  /* ========================================
+     FIGMA DESKTOP MEGA MENU
+     REFERENCE: 1440 x 487
+  ======================================== */
+
+  .cosmic-figma-navigation {
+    width: 100%;
   }
 
-  .cosmic-header__nav .header__menu-item {
-    padding: 12px 0;
-    font-size: 11px;
-    color: #171717;
-  }
-
-  .cosmic-header__nav .header__active-menu-item {
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .cosmic-header__nav .list-menu--inline {
+  .cosmic-figma-navigation__list {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(12px, 1.9vw, 25px);
     flex-wrap: wrap;
+    gap: clamp(12px, 1.9vw, 25px);
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
   }
 
-  .cosmic-header__nav .header__submenu {
-    background: #ffffff;
-    border: 1px solid #eeeeee;
+  .cosmic-figma-navigation__item {
+    display: inline-flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  /* REMOVE NAVIGATION LIST DOTS */
-
-  .cosmic-header__nav ul,
-  .cosmic-header__nav li,
-  .cosmic-header__nav .list-menu,
-  .cosmic-header__nav .list-menu__item {
-    list-style: none !important;
-    list-style-type: none !important;
-  }
-
-  .cosmic-header__nav li {
-    padding-left: 0;
-  }
-
-  .cosmic-header__nav li::marker {
-    content: none !important;
-  }
-
-  .cosmic-header__nav li::before,
-  .cosmic-header__nav li::after {
-    content: none !important;
+  .cosmic-figma-navigation__item::before,
+  .cosmic-figma-navigation__item::after {
     display: none !important;
+    content: none !important;
   }
 
-  .cosmic-header__nav-list {
-    padding-left: 0 !important;
+  .cosmic-figma-navigation__details {
+    display: inline-flex;
+    align-items: center;
+    position: static;
   }
 
-  /* KEEP DESKTOP NAVIGATION HORIZONTAL */
+  .cosmic-figma-navigation__trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: #171717;
+    font-family: var(--cosmic-font-body, 'Abel', sans-serif);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+  }
 
-  @media screen and (min-width: 990px) {
-    .cosmic-header__nav {
+  .cosmic-figma-navigation__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .cosmic-figma-navigation__trigger::marker {
+    content: '';
+  }
+
+  .cosmic-figma-navigation__trigger:hover,
+  .cosmic-figma-navigation__details[open] > .cosmic-figma-navigation__trigger {
+    opacity: 0.6;
+  }
+
+  /* MEGA DROPDOWN BACKGROUND */
+
+  .cosmic-figma-mega {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 100;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .cosmic-figma-navigation__details:not([open]) .cosmic-figma-mega {
+    display: none;
+  }
+
+  .cosmic-figma-mega__inner {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 487px;
+    margin: 0 auto;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    box-sizing: border-box;
+  }
+
+  /* COLUMN POSITIONS */
+
+  .cosmic-figma-mega__column {
+    position: absolute;
+    top: 45px;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .cosmic-figma-mega__column--first {
+    left: 51px;
+    width: 201px;
+  }
+
+  .cosmic-figma-mega__column--second {
+    left: 324px;
+    width: 175px;
+  }
+
+  .cosmic-figma-mega__column--third {
+    left: 613px;
+    width: 166px;
+  }
+
+  /* HEADINGS: HELVETICA NEUE */
+
+  .cosmic-figma-mega__heading {
+    display: block;
+    height: 20px;
+    margin: 0 0 34px;
+    padding: 0;
+    font-family: var(--cosmic-font-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  /* LINKS: ABEL */
+
+  .cosmic-figma-mega__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    opacity: 0.9;
+  }
+
+  .cosmic-figma-mega__links li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cosmic-figma-mega__links li::before,
+  .cosmic-figma-mega__links li::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .cosmic-figma-mega__link {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--cosmic-font-body, 'Abel', sans-serif);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-decoration: none;
+    color: #000000;
+    transition: opacity 0.2s ease;
+  }
+
+  .cosmic-figma-mega__link:hover {
+    opacity: 0.55;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* VERTICAL DIVIDERS */
+
+  .cosmic-figma-mega__divider {
+    position: absolute;
+    top: 68px;
+    display: block;
+    width: 1px;
+    height: 349px;
+    background: rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+  }
+
+  .cosmic-figma-mega__divider--first {
+    left: 282px;
+  }
+
+  .cosmic-figma-mega__divider--second {
+    left: 571px;
+  }
+
+  /* PROMOTIONAL AREA */
+
+  .cosmic-figma-mega__promo {
+    position: absolute;
+    top: 45px;
+    left: 1053px;
+    width: 329px;
+    margin: 0;
+    padding: 0;
+    color: #000000;
+  }
+
+  .cosmic-figma-mega__promo-image {
+    display: block;
+    width: 329px;
+    height: 329px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+
+  .cosmic-figma-mega__promo-title {
+    display: block;
+    margin: 14px 0 0;
+    padding: 0;
+    font-family: var(--cosmic-font-heading, 'Kaisei Tokumin', serif);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 29px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000000;
+  }
+
+  .cosmic-figma-mega__promo-link {
+    display: inline-block;
+    margin: 9px 0 0;
+    padding: 0;
+    font-family: var(--cosmic-font-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 17px;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-underline-offset: 1px;
+    color: #000000;
+  }
+
+  .cosmic-figma-mega__promo-link:hover {
+    opacity: 0.6;
+  }
+
+  /* RESPONSIVE DESKTOP */
+
+  @media screen and (min-width: 990px) and (max-width: 1439px) {
+    .cosmic-figma-mega__inner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(180px, 240px);
+      column-gap: 24px;
       width: 100%;
-      min-height: 54px;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center;
-      justify-content: center;
+      height: auto;
+      min-height: 420px;
+      padding: 36px 28px 44px;
     }
 
-    .cosmic-header__nav > .header__inline-menu {
-      display: block !important;
+    .cosmic-figma-mega__column,
+    .cosmic-figma-mega__promo {
+      position: static;
+      width: auto;
+    }
+
+    .cosmic-figma-mega__heading {
+      height: auto;
+      margin-bottom: 25px;
+    }
+
+    /* Keep column separators visible in responsive desktop grid. */
+    .cosmic-figma-mega__column--first,
+    .cosmic-figma-mega__column--second {
+      border-right: 1px solid rgba(0, 0, 0, 0.2);
+      padding-right: 24px;
+      min-height: 349px;
+    }
+
+    /* Absolute-positioned dividers are for 1440px+ layout only. */
+    .cosmic-figma-mega__divider {
+      display: none;
+    }
+
+    .cosmic-figma-mega__promo-image {
       width: 100%;
-      margin: 0;
-    }
-
-    .cosmic-header__nav > .header__inline-menu > .list-menu--inline {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: center !important;
-      flex-wrap: wrap !important;
-      gap: clamp(12px, 1.9vw, 25px);
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-
-    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li {
-      display: inline-flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      width: auto !important;
-      margin: 0;
-      padding: 0;
-    }
-
-    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li > a,
-    .cosmic-header__nav > .header__inline-menu > .list-menu--inline > li > header-menu {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .cosmic-header__nav .header__menu-item {
-      white-space: nowrap;
+      height: auto;
+      aspect-ratio: 1 / 1;
     }
   }
 
@@ -459,6 +663,10 @@
     .cosmic-header__wishlist {
       display: none;
     }
+
+    .cosmic-figma-navigation {
+      display: none;
+    }
   }
 
   /* MOBILE */
@@ -491,6 +699,28 @@
     .cosmic-header__logo-image {
       max-height: 32px;
       max-width: 145px;
+    }
+  }
+
+  /* HOVER MEGA MENU: make the trigger/panel transition continuous */
+  @media screen and (min-width: 990px) {
+    .cosmic-figma-navigation__item {
+      position: static;
+    }
+    .cosmic-figma-navigation__details {
+      position: static;
+    }
+    .cosmic-figma-navigation__details[open] > .cosmic-figma-mega {
+      display: block;
+    }
+    .cosmic-figma-mega {
+      pointer-events: auto;
+    }
+    .cosmic-figma-navigation__trigger {
+      cursor: pointer;
+    }
+    .cosmic-header-wrapper {
+      z-index: 30;
     }
   }
 </style>
@@ -539,7 +769,6 @@
                 {% render 'country-localization', localPosition: 'CosmicCountry' %}
               {% endform %}
             </localization-form>
-
           {% else %}
             <div class="cosmic-header__static-country">
               <img
@@ -584,7 +813,6 @@
               | image_url: width: 500
               | image_tag: class: 'cosmic-header__logo-image', loading: 'eager', alt: 'Cosmic Fashion'
             }}
-
           {% else %}
             <span class="cosmic-header__wordmark"> COSMIC FASHION </span>
           {% endif %}
@@ -608,7 +836,7 @@
 
         {% if shop.customer_accounts_enabled %}
           <a
-            href="{{ routes.account_url }}"
+            href="{{ routes.account_login_url }}"
             class="cosmic-header__icon cosmic-header__account"
             aria-label="My account"
           >
@@ -631,7 +859,6 @@
               <path d="M20.4 5.8a5 5 0 0 0-7.1 0L12 7.1l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.1a5 5 0 0 0 0-7.1Z"></path>
             </svg>
           </a>
-
         {% else %}
           <span
             class="cosmic-header__icon cosmic-header__wishlist"
@@ -665,19 +892,212 @@
       </div>
     </div>
 
-    <!-- SECOND ROW: MAIN NAVIGATION -->
+    <!--
+      =====================================
+           SECOND ROW: FIGMA NAVIGATION
+      ======================================
+    -->
 
     <div
       class="cosmic-header__nav"
       aria-label="Main navigation"
     >
       {% if section.settings.menu != blank %}
-        {% if section.settings.menu_type_desktop == 'mega' %}
-          {% render 'header-mega-menu' %}
+        <nav
+          class="cosmic-figma-navigation"
+          aria-label="Main menu"
+        >
+          <ul class="cosmic-figma-navigation__list">
+            {% for link in section.settings.menu.links %}
+              <li class="cosmic-figma-navigation__item">
+                {% if link.links != blank %}
+                  <details class="cosmic-figma-navigation__details">
+                    <summary class="cosmic-figma-navigation__trigger">
+                      {{ link.title | escape }}
+                    </summary>
 
-        {% else %}
-          {% render 'header-dropdown-menu' %}
-        {% endif %}
+                    <!-- FIGMA MEGA DROPDOWN -->
+
+                    <div class="cosmic-figma-mega">
+                      <div class="cosmic-figma-mega__inner">
+                        {% assign first_column = link.links[0] %}
+                        {% assign second_column = link.links[1] %}
+                        {% assign third_column = link.links[2] %}
+
+                        <!-- FIRST COLUMN -->
+
+                        {% if first_column != blank %}
+                          <div class="cosmic-figma-mega__column cosmic-figma-mega__column--first">
+                            <h3 class="cosmic-figma-mega__heading">
+                              {{ first_column.title | escape }}
+                            </h3>
+
+                            <ul class="cosmic-figma-mega__links">
+                              {% if first_column.links != blank %}
+                                {% for child in first_column.links %}
+                                  <li>
+                                    <a
+                                      href="{{ child.url }}"
+                                      class="cosmic-figma-mega__link"
+                                    >
+                                      {{ child.title | escape }}
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              {% else %}
+                                <li>
+                                  <a
+                                    href="{{ first_column.url }}"
+                                    class="cosmic-figma-mega__link"
+                                  >
+                                    {{ first_column.title | escape }}
+                                  </a>
+                                </li>
+                              {% endif %}
+                            </ul>
+                          </div>
+                        {% endif %}
+
+                        <!-- SECOND COLUMN -->
+
+                        {% if second_column != blank %}
+                          <div class="cosmic-figma-mega__column cosmic-figma-mega__column--second">
+                            <h3 class="cosmic-figma-mega__heading">
+                              {{ second_column.title | escape }}
+                            </h3>
+
+                            <ul class="cosmic-figma-mega__links">
+                              {% if second_column.links != blank %}
+                                {% for child in second_column.links %}
+                                  <li>
+                                    <a
+                                      href="{{ child.url }}"
+                                      class="cosmic-figma-mega__link"
+                                    >
+                                      {{ child.title | escape }}
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              {% else %}
+                                <li>
+                                  <a
+                                    href="{{ second_column.url }}"
+                                    class="cosmic-figma-mega__link"
+                                  >
+                                    {{ second_column.title | escape }}
+                                  </a>
+                                </li>
+                              {% endif %}
+                            </ul>
+                          </div>
+                        {% endif %}
+
+                        <!-- THIRD COLUMN -->
+
+                        {% if third_column != blank %}
+                          <div class="cosmic-figma-mega__column cosmic-figma-mega__column--third">
+                            <h3 class="cosmic-figma-mega__heading">
+                              {{ third_column.title | escape }}
+                            </h3>
+
+                            <ul class="cosmic-figma-mega__links">
+                              {% if third_column.links != blank %}
+                                {% for child in third_column.links %}
+                                  <li>
+                                    <a
+                                      href="{{ child.url }}"
+                                      class="cosmic-figma-mega__link"
+                                    >
+                                      {{ child.title | escape }}
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              {% else %}
+                                <li>
+                                  <a
+                                    href="{{ third_column.url }}"
+                                    class="cosmic-figma-mega__link"
+                                  >
+                                    {{ third_column.title | escape }}
+                                  </a>
+                                </li>
+                              {% endif %}
+                            </ul>
+                          </div>
+                        {% endif %}
+
+                        <!-- FIGMA VERTICAL DIVIDERS -->
+
+                        <span
+                          class="cosmic-figma-mega__divider cosmic-figma-mega__divider--first"
+                          aria-hidden="true"
+                        ></span>
+
+                        <span
+                          class="cosmic-figma-mega__divider cosmic-figma-mega__divider--second"
+                          aria-hidden="true"
+                        ></span>
+
+                        <!-- SHOPIFY EDITABLE PROMOTIONAL IMAGE -->
+
+                        {% assign current_menu_title = link.title | strip | downcase %}
+
+                        {% for block in section.blocks %}
+                          {% assign block_menu_title = block.settings.menu_name | strip | downcase %}
+
+                          {% if block.type == 'menu_promotion' and block_menu_title == current_menu_title %}
+                            <div
+                              class="cosmic-figma-mega__promo"
+                              {{ block.shopify_attributes }}
+                            >
+                              {% if block.settings.image != blank %}
+                                {% assign promo_alt = block.settings.caption | default: link.title %}
+
+                                {{
+                                  block.settings.image
+                                  | image_url: width: 800
+                                  | image_tag: class: 'cosmic-figma-mega__promo-image', loading: 'lazy', alt: promo_alt
+                                }}
+                              {% endif %}
+
+                              {% if block.settings.caption != blank %}
+                                <h3 class="cosmic-figma-mega__promo-title">
+                                  {{ block.settings.caption | escape }}
+                                </h3>
+                              {% endif %}
+
+                              {% if block.settings.image_link != blank %}
+                                <a
+                                  href="{{ block.settings.image_link }}"
+                                  class="cosmic-figma-mega__promo-link"
+                                >
+                                  Shop collection
+                                </a>
+                              {% endif %}
+                            </div>
+
+                            {% break %}
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </details>
+
+                {% else %}
+                  <a
+                    href="{{ link.url }}"
+                    class="cosmic-figma-navigation__trigger"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {{ link.title | escape }}
+                  </a>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
 
       {% else %}
         <ul class="cosmic-header__nav-list">
@@ -698,6 +1118,8 @@
   </header>
 </div>
 
+<!-- CART NOTIFICATION -->
+
 {% if settings.cart_type == 'notification' %}
   {% render 'cart-notification',
     color_scheme: section.settings.color_scheme,
@@ -709,6 +1131,96 @@
   src="{{ 'cart-notification.js' | asset_url }}"
   defer
 ></script>
+
+<!-- COSMIC MEGA MENU: hover, keyboard, click and theme-editor support -->
+<script>
+  (() => {
+    function initCosmicMega(root = document) {
+      root.querySelectorAll('.cosmic-figma-navigation').forEach((navigation) => {
+        if (navigation.dataset.megaInitialized === 'true') return;
+        navigation.dataset.megaInitialized = 'true';
+
+        const menus = Array.from(navigation.querySelectorAll('.cosmic-figma-navigation__details'));
+        const desktop = window.matchMedia('(min-width: 990px) and (hover: hover)');
+        let closeTimer;
+
+        const cancelClose = () => {
+          window.clearTimeout(closeTimer);
+          closeTimer = undefined;
+        };
+
+        const closeAll = (except = null) => {
+          cancelClose();
+          menus.forEach((menu) => {
+            if (menu !== except) menu.removeAttribute('open');
+          });
+        };
+
+        const openMenu = (menu) => {
+          if (!desktop.matches) return;
+          closeAll(menu);
+          menu.setAttribute('open', '');
+        };
+
+        const scheduleClose = () => {
+          cancelClose();
+          closeTimer = window.setTimeout(() => closeAll(), 220);
+        };
+
+        // Listen on the whole menu item, not just the summary.
+        // This also keeps the dropdown open when the pointer enters its panel.
+        menus.forEach((menu) => {
+          const item = menu.closest('.cosmic-figma-navigation__item');
+          const trigger = menu.querySelector('summary');
+          const panel = menu.querySelector('.cosmic-figma-mega');
+
+          item?.addEventListener('mouseenter', () => openMenu(menu));
+          item?.addEventListener('mouseleave', scheduleClose);
+          panel?.addEventListener('mouseenter', () => {
+            cancelClose();
+            if (desktop.matches) openMenu(menu);
+          });
+          panel?.addEventListener('mouseleave', scheduleClose);
+
+          // Native details/summary remains clickable for keyboard and touch.
+          trigger?.addEventListener('click', (event) => {
+            if (!desktop.matches) return;
+            event.preventDefault();
+            const wasOpen = menu.hasAttribute('open');
+            closeAll();
+            if (!wasOpen) menu.setAttribute('open', '');
+          });
+          trigger?.addEventListener('focus', () => {
+            cancelClose();
+          });
+        });
+
+        navigation.addEventListener('mouseenter', cancelClose);
+        navigation.addEventListener('mouseleave', scheduleClose);
+        navigation.addEventListener('focusout', (event) => {
+          if (!navigation.contains(event.relatedTarget)) scheduleClose();
+        });
+        navigation.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            closeAll();
+            navigation.querySelector('.cosmic-figma-navigation__details > summary:focus')?.blur();
+          }
+        });
+        document.addEventListener('pointerdown', (event) => {
+          if (!navigation.contains(event.target)) closeAll();
+        });
+        window.addEventListener('resize', () => closeAll());
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initCosmicMega());
+    } else {
+      initCosmicMega();
+    }
+    document.addEventListener('shopify:section:load', (event) => initCosmicMega(event.target));
+  })();
+</script>
 
 {% schema %}
 {
@@ -734,7 +1246,7 @@
           "label": "Mega Menu"
         }
       ],
-      "default": "dropdown"
+      "default": "mega"
     },
     {
       "type": "checkbox",
@@ -763,7 +1275,7 @@
           "type": "text",
           "id": "menu_name",
           "label": "Main Menu Name",
-          "info": "Enter the exact menu name, e.g. Men, Women, Shoes"
+          "info": "Enter exact navigation item title, e.g. Clothing, Shoes, Bags"
         },
         {
           "type": "image_picker",

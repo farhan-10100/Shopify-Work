@@ -1,40 +1,62 @@
-{% liquid
-  assign fallback_collection = section.settings.fallback_collection
+{% comment %}
+  COSMIC FASHION — RECOMMENDED PRODUCTS
 
-  if fallback_collection == blank
-    assign fallback_collection = product.collections.first
+  Selected collection takes priority.
+  If no collection is selected, use the
+  current product's first collection.
+
+  This section does not fetch or replace
+  products using automatic recommendations.
+
+  File: sections/cosmic-recommended-products.liquid
+{% endcomment %}
+
+{% liquid
+  assign selected_collection = section.settings.fallback_collection
+
+  if selected_collection == blank and product != blank
+    assign selected_collection = product.collections.first
   endif
+
+  assign displayed_count = 0
 %}
 
 <section
   id="CosmicRecommended-{{ section.id }}"
   class="cosmic-recommended"
-  data-product-id="{{ product.id }}"
   data-section-id="{{ section.id }}"
-  data-recommendations-url="{{ routes.product_recommendations_url }}"
+  {% if selected_collection != blank %}
+    data-collection-handle="{{ selected_collection.handle | escape }}"
+  {% endif %}
 >
   <div class="cosmic-recommended__container">
-    <h2 class="cosmic-recommended__heading">
-      {{ section.settings.heading | escape }}
-    </h2>
+    {% if section.settings.heading != blank %}
+      <h2 class="cosmic-recommended__heading">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {% endif %}
 
-    <div class="cosmic-recommended__grid" data-cosmic-grid>
-      {% assign displayed_count = 0 %}
+    <div
+      class="cosmic-recommended__grid"
+      data-cosmic-grid
+    >
+      {% if selected_collection != blank %}
+        {% for recommended_product in selected_collection.products %}
+          {% if displayed_count < 4 %}
+            {% comment %}
+              Do not show the current product
+              in its own recommended section.
+            {% endcomment %}
 
-      {% if recommendations.performed and recommendations.products_count > 0 %}
-        {% for recommended_product in recommendations.products %}
-          {% if displayed_count < 4 and recommended_product.id != product.id %}
-            {% render 'cosmic-recommended-card', card_product: recommended_product %}
-            {% assign displayed_count = displayed_count | plus: 1 %}
+            {% if product == blank or recommended_product.id != product.id %}
+              {% render 'cosmic-recommended-card', card_product: recommended_product %}
+
+              {% assign displayed_count = displayed_count | plus: 1 %}
+            {% endif %}
           {% endif %}
-        {% endfor %}
-      {% endif %}
 
-      {% if displayed_count == 0 and fallback_collection != blank %}
-        {% for recommended_product in fallback_collection.products %}
-          {% if displayed_count < 4 and recommended_product.id != product.id %}
-            {% render 'cosmic-recommended-card', card_product: recommended_product %}
-            {% assign displayed_count = displayed_count | plus: 1 %}
+          {% if displayed_count >= 4 %}
+            {% break %}
           {% endif %}
         {% endfor %}
       {% endif %}
@@ -52,46 +74,11 @@
   </div>
 </section>
 
-<script>
-  (function () {
-    const root = document.getElementById('CosmicRecommended-{{ section.id }}');
-    if (!root || root.dataset.loaded === 'true') return;
-
-    root.dataset.loaded = 'true';
-
-    const grid = root.querySelector('[data-cosmic-grid]');
-    const empty = root.querySelector('[data-cosmic-empty]');
-
-    const url = new URL(root.dataset.recommendationsUrl, window.location.origin);
-    url.searchParams.set('section_id', root.dataset.sectionId);
-    url.searchParams.set('product_id', root.dataset.productId);
-    url.searchParams.set('limit', '4');
-    url.searchParams.set('intent', 'related');
-
-    fetch(url.toString())
-      .then((response) => {
-        if (!response.ok) throw new Error('Recommendations unavailable');
-        return response.text();
-      })
-      .then((html) => {
-        const documentFragment = new DOMParser().parseFromString(html, 'text/html');
-        const remoteRoot = documentFragment.querySelector('#CosmicRecommended-{{ section.id }}');
-
-        const remoteGrid = remoteRoot?.querySelector('[data-cosmic-grid]');
-        const remoteCards = remoteGrid?.querySelectorAll('.cosmic-recommended__card');
-
-        if (remoteCards && remoteCards.length > 0) {
-          grid.innerHTML = remoteGrid.innerHTML;
-          empty.hidden = true;
-        }
-      })
-      .catch((error) => {
-        console.warn('Cosmic recommendations:', error.message);
-      });
-  })();
-</script>
-
 <style>
+  /* ==========================================
+     COSMIC RECOMMENDED — BASE
+     ========================================== */
+
   #CosmicRecommended-{{ section.id }} {
     background: #fff;
     color: #222;
@@ -108,6 +95,10 @@
     padding: 30px 60px 90px;
   }
 
+  /* ==========================================
+     HEADING
+     ========================================== */
+
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__heading {
     margin: 0 0 24px;
     font-size: 17px;
@@ -115,6 +106,10 @@
     line-height: 1.4;
     text-transform: uppercase;
   }
+
+  /* ==========================================
+     PRODUCT GRID
+     ========================================== */
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__grid {
     display: grid;
@@ -125,6 +120,10 @@
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__card {
     min-width: 0;
   }
+
+  /* ==========================================
+     PRODUCT IMAGE
+     ========================================== */
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__image {
     position: relative;
@@ -139,12 +138,16 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform .25s ease;
+    transition: transform 0.25s ease;
   }
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__image:hover img {
     transform: scale(1.04);
   }
+
+  /* ==========================================
+     WISHLIST ICON
+     ========================================== */
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__wishlist {
     position: absolute;
@@ -162,12 +165,20 @@
     cursor: pointer;
   }
 
+  /* ==========================================
+     PRODUCT VENDOR
+     ========================================== */
+
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__vendor {
     margin: 14px 0 3px;
     font-size: 13px;
     font-weight: 500;
     text-transform: uppercase;
   }
+
+  /* ==========================================
+     PRODUCT TITLE
+     ========================================== */
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__title {
     display: block;
@@ -177,11 +188,19 @@
     text-decoration: none;
   }
 
+  /* ==========================================
+     PRODUCT PRICE
+     ========================================== */
+
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__price {
     margin: 20px 0 0;
     font-size: 13px;
     font-weight: 500;
   }
+
+  /* ==========================================
+     EMPTY MESSAGE
+     ========================================== */
 
   #CosmicRecommended-{{ section.id }} .cosmic-recommended__empty {
     font-size: 13px;
@@ -192,6 +211,10 @@
     display: none;
   }
 
+  /* ==========================================
+     TABLET
+     ========================================== */
+
   @media (max-width: 1199px) {
     #CosmicRecommended-{{ section.id }} .cosmic-recommended__container {
       padding: 25px 40px 70px;
@@ -201,6 +224,10 @@
       gap: 18px;
     }
   }
+
+  /* ==========================================
+     MOBILE
+     ========================================== */
 
   @media (max-width: 749px) {
     #CosmicRecommended-{{ section.id }} .cosmic-recommended__container {
@@ -231,7 +258,8 @@
     {
       "type": "collection",
       "id": "fallback_collection",
-      "label": "Fallback collection"
+      "label": "Recommended products collection",
+      "info": "Products from this collection will be displayed. If no collection is selected, the current product's first collection will be used."
     }
   ],
   "presets": [

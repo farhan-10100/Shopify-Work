@@ -83,7 +83,7 @@
           "settings": {
             "image": "shopify://shop_images/home-men.png",
             "button_text": "SHOP MEN",
-            "link": ""
+            "link": "shopify://collections/men-collection"
           }
         },
         "category_Vpp6Ft": {
@@ -91,7 +91,7 @@
           "settings": {
             "image": "shopify://shop_images/home-women.png",
             "button_text": "SHOP WOMEN",
-            "link": "shopify://collections/women"
+            "link": "shopify://collections/women-collection"
           }
         },
         "category_MCHEUt": {
