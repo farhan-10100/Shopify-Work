@@ -20,7 +20,8 @@ body:has(.cosmic-new-in) .collection-hero__title {
   margin-left: auto !important;
   margin-right: auto !important;
   text-align: center !important;
-  font-size: 20px !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26px !important;
   font-weight: 500 !important;
   letter-spacing: 2px !important;
   text-transform: uppercase !important;
@@ -107,7 +108,8 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
 .cosmic-new-in .facets__heading,
 .cosmic-new-in .facets__heading--vertical {
   color: var(--cosmic-text);
-  font-size: 12px;
+  font-family: var(--cosmic-font-body, "Abel", sans-serif);
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.6px;
@@ -153,14 +155,15 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  gap: 4px;
+  gap: 10px;
 }
 
 .cosmic-new-in .facets__summary-label {
   display: block;
   color: var(--cosmic-text);
-  font-size: 11px !important;
-  font-weight: 600 !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 18px !important;
+  font-weight: 500 !important;
   line-height: 1.4;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -169,7 +172,8 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
 .cosmic-new-in .cosmic-filter-status {
   display: block;
   color: var(--cosmic-muted);
-  font-size: 11px;
+  font-family: var(--cosmic-font-body, "Abel", sans-serif);
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0;
@@ -313,12 +317,12 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
 }
 
 .cosmic-new-in .card__information {
-  padding-top: 8px;
+  padding-top: 18px;
 }
 
 .cosmic-new-in .card__heading {
   color: var(--cosmic-text);
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.2px;
@@ -336,7 +340,7 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
 
 .cosmic-new-in .card__vendor {
   color: var(--cosmic-muted);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -345,7 +349,7 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
 .cosmic-new-in .card-information .price,
 .cosmic-new-in .price-item {
   color: var(--cosmic-text);
-  font-size: 12px;
+  font-size: 16px;
 }
 
 /* ==========================================
