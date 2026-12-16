@@ -117,7 +117,7 @@
         "variant_picker_64ArXX": {
           "type": "variant_picker",
           "settings": {
-            "size_guide_label": "View size guide"
+            "size_guide_label": "{{ section.settings.size_guide.title }}"
           }
         },
         "size_guide_DyCCfA": {

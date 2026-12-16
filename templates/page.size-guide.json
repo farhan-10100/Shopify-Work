@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_LWYWr4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_CABtN7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Size Guide",
+            "heading_size": "h1"
+          }
+        },
+        "text_GD7NCt": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Description</h2><p><strong>FIND YOUR PERFECT FIT</strong></p><p>At Cosmic Fashion, we want you to feel confident and comfortable in every piece you wear. Follow our size guide below to find the best fit for your body.</p><p><strong>MEN’S SIZE GUIDE</strong></p><p>Size Chest (CM) Waist (CM) Hips (CM) XS 84–89 70–75 85–90 S 90–95 76–81 91–96 M 96–101 82–87 97–102 L 102–107 88–93 103–108 XL 108–113 94–99 109–114</p><p><strong>WOMEN’S SIZE GUIDE</strong></p><p>Size Bust (CM) Waist (CM) Hips (CM) XS 78–83 60–65 84–89 S 84–89 66–71 90–95 M 90–95 72–77 96–101 L 96–101 78–83 102–107 XL 102–107 84–89 108–113</p><p><strong>HOW TO MEASURE</strong></p><p><strong>1. Chest / Bust</strong><br/>Measure around the fullest part of your chest or bust, keeping the measuring tape level and comfortable.</p><p><strong>2. Waist</strong><br/>Measure around your natural waistline, usually the narrowest part of your torso.</p><p><strong>3. Hips</strong><br/>Stand with your feet together and measure around the fullest part of your hips.</p><p><strong>4. Shoulder</strong><br/>Measure across your back from the edge of one shoulder to the other.</p><p><strong>5. Inseam</strong><br/>Measure from the top of your inner leg down to your ankle.</p><p><strong>TIPS FOR THE PERFECT FIT</strong></p><ul><li>Use a flexible measuring tape.</li><li>Take measurements while wearing lightweight clothing.</li><li>Keep the measuring tape snug without pulling it too tight.</li><li>If you are between two sizes, choose the larger size for a more relaxed fit.</li><li>Check the product description for specific fit recommendations.</li></ul><p><strong>PLEASE NOTE</strong></p><p>All measurements are provided in centimetres (CM). Sizing may vary depending on the designer, brand, fabric and style of the product. This size guide is intended as a general reference only.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CABtN7",
+        "text_GD7NCt"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_LWYWr4"
+  ]
+}

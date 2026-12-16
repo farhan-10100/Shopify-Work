@@ -17,6 +17,173 @@
   .drawer {
     visibility: hidden;
   }
+  #CartDrawer .cosmic-gift {
+    padding: 12px 0 18px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #CartDrawer .cosmic-gift__track {
+    margin: 12px 0 5px;
+    height: 7px;
+    background: rgba(var(--color-foreground), 0.12);
+  }
+  #CartDrawer .cosmic-gift__labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  /* Cosmic Fashion — borderless drawer controls */
+  #CartDrawer .cart-item__quantity-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #CartDrawer quantity-input.cart-quantity {
+    display: inline-flex;
+    align-items: center;
+    width: 124px;
+    min-height: 44px;
+    margin: 0;
+  }
+  #CartDrawer :is(quantity-input.cart-quantity, .quantity__button, .quantity__input, .cart-remove-button) {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #111;
+  }
+  #CartDrawer :is(quantity-input.cart-quantity, .quantity__button, .cart-remove-button)::before,
+  #CartDrawer :is(quantity-input.cart-quantity, .quantity__button, .cart-remove-button)::after {
+    content: none;
+  }
+  #CartDrawer .quantity__input {
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 16px;
+  }
+  #CartDrawer .cart-item__quantity-wrapper cart-remove-button {
+    margin: 0;
+  }
+  #CartDrawer :is(.quantity__button, button.cart-remove-button) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  #CartDrawer .quantity__button :is(.svg-wrapper, svg) {
+    width: 13px;
+    height: 13px;
+  }
+  #CartDrawer .cart-remove-button :is(.svg-wrapper, svg) {
+    width: 16px;
+    height: 16px;
+  }
+  #CartDrawer :is(.quantity__button, .quantity__input, .cart-remove-button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+  #CartDrawer .cu {
+    margin: 24px 0;
+    padding-top: 14px;
+    border-top: 1px solid #ddd;
+    min-width: 0;
+    color: #151515;
+    text-align: left;
+    letter-spacing: normal;
+  }
+  #CartDrawer .cu-top,
+  #CartDrawer .cu-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #CartDrawer .cu h3 {
+    margin: 0 auto 0 0;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  #CartDrawer .cu p {
+    margin: 0 0 12px;
+    font-size: 12px;
+  }
+  #CartDrawer .cu button {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: 22px/1 Arial;
+    padding: 0;
+    cursor: pointer;
+    flex: 0 0 36px;
+    height: 40px;
+  }
+  #CartDrawer .cu-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding-bottom: 10px;
+  }
+  #CartDrawer .cu-card {
+    flex: 0 0 max(118px, calc((100% - 24px) / 3));
+    min-width: 0;
+    scroll-snap-align: start;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #CartDrawer .cu-photo {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: #f6f6f6;
+  }
+  #CartDrawer .cu-photo :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #CartDrawer .cu-photo span {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: #141414;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    padding: 3px 6px;
+  }
+  #CartDrawer .cu-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  #CartDrawer .cu-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+  #CartDrawer .cu-link:hover .cu-name {
+    text-decoration: underline;
+  }
+  #CartDrawer .cu-plus {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 40px;
+    font: 22px Arial;
+  }
+  #CartDrawer .cu-price {
+    display: block;
+    font-weight: 600;
+  }
 </style>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
@@ -92,6 +259,87 @@
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
             {%- if cart != empty -%}
               <div class="drawer__cart-items-wrapper">
+                {%- liquid
+                  assign cosmic_goal = 15000
+                  assign cosmic_variant = 68008856617056
+                  assign cosmic_spend = 0
+                  assign cosmic_manual = false
+                  assign cosmic_extra = false
+                  assign cosmic_key = ''
+                  for line in cart.items
+                    if line.variant_id == cosmic_variant
+                      if line.properties._cosmic_reward == 'perfume-v1'
+                        if cosmic_key != blank
+                          assign cosmic_extra = true
+                        endif
+                        assign cosmic_key = line.key
+                        assign cosmic_qty = line.quantity
+                        assign cosmic_price = line.final_line_price
+                      else
+                        assign cosmic_manual = true
+                      endif
+                    elsif line.selling_plan_allocation == blank
+                      for group in line.product.collections
+                        if group.title == 'Men Collection' or group.title == 'Women Collection'
+                          assign cosmic_spend = cosmic_spend | plus: line.final_line_price
+                          break
+                        endif
+                      endfor
+                    endif
+                  endfor
+                -%}
+                <div
+                  hidden
+                  data-cosmic-goal="{{ cosmic_goal }}"
+                  data-spend="{{ cosmic_spend }}"
+                  data-variant="{{ cosmic_variant }}"
+                  data-currency="{{ cart.currency.iso_code }}"
+                  data-count="{{ cart.item_count }}"
+                  data-gift-key="{{ cosmic_key | escape }}"
+                  data-qty="{{ cosmic_qty | default: 0 }}"
+                  data-price="{{ cosmic_price | default: 0 }}"
+                  data-extra="{{ cosmic_extra }}"
+                  data-manual="{{ cosmic_manual }}"
+                ></div>
+                <div role="alert" data-gift-notice></div>
+                {% if cart.currency.iso_code == 'USD' %}
+                  {%- liquid
+                    assign cosmic_amount = cosmic_spend | at_most: cosmic_goal
+                    assign cosmic_left = cosmic_goal | minus: cosmic_amount
+                    assign cosmic_percent = cosmic_amount | times: 100.0 | divided_by: cosmic_goal
+                  -%}
+                  <div class="cosmic-gift">
+                    <div role="status">
+                      {% if cosmic_left > 0 %}
+                        Spend <strong>{{ cosmic_left | money_with_currency }}</strong> more to unlock your free gift!
+                      {% else %}
+                        <strong>You’ve reached the free gift goal!</strong>
+                      {% endif %}
+                    </div>
+                    <div
+                      class="cosmic-gift__track"
+                      role="progressbar"
+                      aria-label="Free gift progress"
+                      aria-valuemin="0"
+                      aria-valuemax="150"
+                      aria-valuenow="{{ cosmic_amount | divided_by: 100.0 }}"
+                    >
+                      <div
+                        style="
+                          display: block !important;
+                          width: {{ cosmic_percent }}%;
+                          height: 7px;
+                          background-color: #111111 !important;
+                          transition: width 0.4s ease;
+                        "
+                      ></div>
+                    </div>
+                    <div class="cosmic-gift__labels">
+                      <span>{{ cosmic_spend | money }}</span>
+                      <span>Goal {{ cosmic_goal | money_with_currency }}</span>
+                    </div>
+                  </div>
+                {% endif %}
                 <table class="cart-items" role="table">
                   <thead role="rowgroup">
                     <tr role="row">
@@ -158,7 +406,13 @@
                             <a href="{{ item.url }}" class="cart-item__name h4 break">
                               {{- item.product.title | escape -}}
                             </a>
-                            {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-drawer-' | append: item.key | replace: ':', '-' -%}
+                            {% if item.variant_id == cosmic_variant and item.final_line_price == 0 %}
+                              <strong>FREE GIFT</strong>
+                            {% endif %}
+                            {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-drawer-'
+                              | append: item.key
+                              | replace: ':', '-'
+                            -%}
                             {%- render 'cart-disclosure-indicator',
                               product: item.product,
                               modal_id: cart_disclosure_modal_id
@@ -477,6 +731,47 @@
                     {%- endfor -%}
                   </tbody>
                 </table>
+                {% comment %}Upsell links open the product page for variant selection.{% endcomment %}
+                {% if cart.currency.iso_code == 'USD' %}
+                  {% assign in_bag = cart.items | map: 'product_id' %}
+                  {% capture cosmic_cards %}
+                    {% for offer in collections['cart-upsells'].products limit: 20 %}
+                      {% if in_bag contains offer.id or offer.available == false or offer.requires_selling_plan or offer.tags contains 'free-gift' %}
+                        {% continue %}
+                      {% endif %}
+                      {% assign choice = offer.first_available_variant %}
+                      {% if choice == blank or choice.id == cosmic_variant or choice.price == 0 %}{% continue %}{% endif %}
+                      {% assign image = choice.featured_image | default: offer.featured_image %}
+                      <article class="cu-card">
+                        <a class="cu-link" href="{{ offer.url | escape }}" aria-label="Choose options for {{ offer.title | escape }}">
+                          <div class="cu-photo">
+                            {% if image %}
+                              {{ image | image_url: width: 420 | image_tag: loading: 'lazy', alt: offer.title }}
+                            {% else %}
+                              {{ 'product-1' | placeholder_svg_tag }}
+                            {% endif %}
+                          </div>
+                          <div class="cu-title">
+                            <span class="cu-name">{{ offer.title | escape }}</span>
+                            <span class="cu-plus" aria-hidden="true">+</span>
+                          </div>
+                          <span class="cu-price">{{ choice.price | money }}</span>
+                        </a>
+                      </article>
+                    {% endfor %}
+                  {% endcapture %}
+                  {% assign cosmic_cards = cosmic_cards | strip %}
+                  {% if cosmic_cards != blank %}
+                    <section class="cu" aria-label="Recommended products">
+                      <div class="cu-top">
+                        <h3>Want to see more?</h3>
+                        <button type="button" data-cu-step="-1" aria-label="Previous products">‹</button>
+                        <button type="button" data-cu-step="1" aria-label="Next products">›</button>
+                      </div>
+                      <div class="cu-list" tabindex="0">{{ cosmic_cards }}</div>
+                    </section>
+                  {% endif %}
+                {% endif %}
               </div>
             {%- endif -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
@@ -592,3 +887,178 @@
     </div>
   </div>
 </cart-drawer>
+
+<script>
+  (() => {
+    const drawer = document.querySelector('cart-drawer');
+    if (!drawer || drawer.dataset.cosmicReady) return;
+    drawer.dataset.cosmicReady = '1';
+    drawer.addEventListener('click', (event) => {
+      const step = event.target.closest('[data-cu-step]');
+      if (step) {
+        const list = step.closest('.cu').querySelector('.cu-list');
+        list.scrollBy({
+          left: Number(step.dataset.cuStep) * (list.firstElementChild.getBoundingClientRect().width + 12),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      }
+    });
+    const root = window.Shopify?.routes?.root || '/';
+    const state = () => drawer.querySelector('[data-cosmic-goal]')?.dataset;
+    let busy = false,
+      failed = '',
+      timer;
+    const read = async (url, body) => {
+      const res = await fetch(
+        root + url,
+        body
+          ? {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(body),
+            }
+          : { cache: 'no-store' }
+      );
+      if (!res.ok) throw Error('Cart request failed: ' + res.status);
+      return res.json();
+    };
+    function decide(data, blocked) {
+      if (!data) return null;
+      const eligible = data.currency === 'USD' && Number(data.spend) >= Number(data.cosmicGoal);
+      if (data.giftKey) {
+        if (!eligible || data.extra === 'true' || data.manual === 'true') return 'remove';
+        if (Number(data.qty) > 1) return 'reduce';
+        if (Number(data.price) !== 0) return 'rollback';
+        return null;
+      }
+      return eligible && !blocked && data.manual !== 'true' ? 'add' : null;
+    }
+    function display(html) {
+      const doc = new DOMParser().parseFromString(html || '', 'text/html');
+      const next = doc.querySelector('cart-drawer');
+      const inner = next?.querySelector('.drawer__inner');
+      if (!inner) throw Error('Missing cart section');
+      const empty = next.classList.contains('is-empty');
+      const focus = drawer.contains(document.activeElement);
+      drawer.classList.toggle('is-empty', empty);
+      drawer.querySelector('.drawer__inner').replaceWith(inner);
+      if (drawer.classList.contains('active') && typeof trapFocus === 'function') {
+        const box = empty ? inner.querySelector('.drawer__inner-empty') : drawer.querySelector('#CartDrawer');
+        if (box) trapFocus(box, inner.querySelector('.drawer__close') || inner);
+      } else if (focus && drawer.classList.contains('active')) {
+        (inner.querySelector('.drawer__close') || inner).focus();
+      }
+      const count = Number(state()?.count || 0);
+      const icon = document.getElementById('cart-icon-bubble');
+      if (icon) {
+        let badge = icon.querySelector('.cosmic-header__cart-count, .cart-count-bubble');
+        if (!count) badge?.remove();
+        else {
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'cosmic-header__cart-count';
+            icon.append(badge);
+          }
+          badge.textContent = String(count);
+        }
+      }
+    }
+    const refresh = async () => display((await read('cart?sections=cart-drawer'))['cart-drawer']);
+    const signature = (d) => [d.currency, d.spend, d.variant].join(':');
+    function notice(message) {
+      const box = drawer.querySelector('[data-gift-notice]');
+      if (box) box.textContent = message;
+    }
+    async function sync() {
+      if (busy) return;
+      if (!drawer.classList.contains('active') && document.querySelector('cart-items')) return;
+      const first = state();
+      if (!first) {
+        failed = '';
+        return;
+      }
+      if (failed && failed !== signature(first)) failed = '';
+      if (!decide(first, !!failed)) {
+        if (failed) notice('Free gift unavailable. Check your cart before checkout.');
+        return;
+      }
+      busy = true;
+      const controls = () => drawer.querySelectorAll('cart-drawer-items, .drawer__footer');
+      controls().forEach((el) => (el.inert = true));
+      try {
+        if (typeof CartItems !== 'undefined' && CartItems.pendingQuantitySaves?.size)
+          await Promise.all([...CartItems.pendingQuantitySaves]);
+        // Confirm the server cart before mutating a possibly stale drawer.
+        await refresh();
+        for (let n = 0; n < 5; n++) {
+          const d = state();
+          const action = decide(d, !!failed);
+          if (!action) break;
+          controls().forEach((el) => (el.inert = true));
+          if (action === 'rollback') failed = signature(d);
+          const add = action === 'add';
+          const body = add
+            ? { items: [{ id: Number(d.variant), quantity: 1, properties: { _cosmic_reward: 'perfume-v1' } }] }
+            : { id: d.giftKey, quantity: action === 'reduce' ? 1 : 0 };
+          const result = await read(add ? 'cart/add.js' : 'cart/change.js', {
+            ...body,
+            sections: ['cart-drawer'],
+            sections_url: root + 'cart',
+          });
+          if (result.sections?.['cart-drawer']) display(result.sections['cart-drawer']);
+          else await refresh();
+          if (add && !state()?.giftKey) throw Error('Gift not confirmed');
+        }
+        if (document.querySelector('cart-items') && !decide(state(), !!failed)) {
+          document.querySelector('cart-items').onCartUpdate?.();
+        }
+        if (failed) notice('Free gift discount unavailable. The gift was not added.');
+      } catch (error) {
+        failed = signature(first);
+        console.warn('Cosmic gift:', error);
+        try {
+          await refresh();
+        } catch (_) {
+          /* Keep existing cart visible. */
+        }
+        notice('Gift update failed. Refresh and check the perfume price before checkout.');
+      } finally {
+        controls().forEach((el) => (el.inert = false));
+        busy = false;
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(sync, 60);
+    }
+    // Native add and quantity changes replace the drawer items or their parent.
+    new MutationObserver((records) => {
+      if (busy) return;
+      const selector = 'cart-drawer-items, [data-cosmic-goal]';
+      if (
+        records.some((r) =>
+          [...r.addedNodes, ...r.removedNodes].some(
+            (node) => node.matches?.(selector) || node.querySelector?.(selector)
+          )
+        )
+      )
+        schedule();
+    }).observe(drawer, { childList: true, subtree: true });
+    new MutationObserver(() => {
+      if (drawer.classList.contains('active')) schedule();
+    }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener(
+      'submit',
+      (event) => {
+        if (event.target.id !== 'CartDrawer-Form') return;
+        const d = state();
+        if (busy || (d && decide(d, !!failed))) {
+          event.preventDefault();
+          if (!busy) schedule();
+        }
+      },
+      true
+    );
+    if (drawer.classList.contains('active')) schedule();
+  })();
+</script>

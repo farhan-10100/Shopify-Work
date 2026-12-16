@@ -17,26 +17,40 @@
         "padding_bottom": 28
       }
     },
-    "cosmic_custom_request_hyrpGf": {
-      "type": "cosmic-custom-request",
-      "name": "Cosmic Custom Request",
+    "rich_text_G3gcm4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_WyakDD": {
+          "type": "heading",
+          "settings": {
+            "heading": "Size Guide",
+            "heading_size": "h1"
+          }
+        },
+        "text_nawNNj": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Description</h2><p><strong>FIND YOUR PERFECT FIT</strong></p><p>At Cosmic Fashion, we want you to feel confident and comfortable in every piece you wear. Follow our size guide below to find the best fit for your body.</p><p><strong>MEN’S SIZE GUIDE</strong></p><p>Size Chest (CM) Waist (CM) Hips (CM) XS 84–89 70–75 85–90 S 90–95 76–81 91–96 M 96–101 82–87 97–102 L 102–107 88–93 103–108 XL 108–113 94–99 109–114</p><p><strong>WOMEN’S SIZE GUIDE</strong></p><p>Size Bust (CM) Waist (CM) Hips (CM) XS 78–83 60–65 84–89 S 84–89 66–71 90–95 M 90–95 72–77 96–101 L 96–101 78–83 102–107 XL 102–107 84–89 108–113</p><p><strong>HOW TO MEASURE</strong></p><p><strong>1. Chest / Bust</strong><br/>Measure around the fullest part of your chest or bust, keeping the measuring tape level and comfortable.</p><p><strong>2. Waist</strong><br/>Measure around your natural waistline, usually the narrowest part of your torso.</p><p><strong>3. Hips</strong><br/>Stand with your feet together and measure around the fullest part of your hips.</p><p><strong>4. Shoulder</strong><br/>Measure across your back from the edge of one shoulder to the other.</p><p><strong>5. Inseam</strong><br/>Measure from the top of your inner leg down to your ankle.</p><p><strong>TIPS FOR THE PERFECT FIT</strong></p><ul><li>Use a flexible measuring tape.</li><li>Take measurements while wearing lightweight clothing.</li><li>Keep the measuring tape snug without pulling it too tight.</li><li>If you are between two sizes, choose the larger size for a more relaxed fit.</li><li>Check the product description for specific fit recommendations.</li></ul><p><strong>PLEASE NOTE</strong></p><p>All measurements are provided in centimetres (CM). Sizing may vary depending on the designer, brand, fabric and style of the product. This size guide is intended as a general reference only.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_WyakDD",
+        "text_nawNNj"
+      ],
+      "name": "t:sections.rich-text.presets.name",
       "settings": {
-        "heading": "CUSTOM REQUEST",
-        "description": "Need to find a specific item not on the website? Send a request and our team of experts will source it for you.",
-        "brands": "Gucci\nBalenciaga\nOff-White\nLoewe\nSaint Laurent\nDolce & Gabbana\nPrada\nVersace\nBalmain",
-        "items": "Shoes\nBags\nClothing\nWatches\nAccessories",
-        "sizes": "XS\nS\nM\nL\nXL\nXXL\n36\n37\n38\n39\n40\n41\n42\n43\n44",
-        "colors": "Yellow\nBlack\nWhite\nBlue\nRed\nGreen\nBrown\nPink\nGrey",
-        "button_label": "SEND",
-        "success_message": "Thank you! Your request has been sent. Our team will contact you soon.",
-        "help_heading": "Need Help?",
-        "chat_label": "Chat with a rep",
-        "chat_url": ""
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
       }
     }
   },
   "order": [
     "main",
-    "cosmic_custom_request_hyrpGf"
+    "rich_text_G3gcm4"
   ]
 }
