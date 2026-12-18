@@ -244,7 +244,7 @@
                   {{ block.shopify_attributes }}
                 >
                   <button
-                    type="submit"
+                    type="button"
                     name="add"
                     class="cosmic-product__add-button"
                     data-cosmic-add
@@ -643,77 +643,89 @@
         '.cosmic-product__form'
       );
 
-      form?.addEventListener(
-        'submit',
-        async (event) => {
-          event.preventDefault();
-
-          if (
-            !variantInput?.value ||
-            !addButton ||
-            addButton.disabled
-          ) {
+      const collectionHandles = {{ product.collections | map: 'handle' | json }};
+      function hasDrawerOffer() {
+        if (location.hash !== '#cosmic-upsell' || !collectionHandles.includes('cart-upsells')) return false;
+        try {
+          const offer = JSON.parse(sessionStorage.getItem('cosmic:offer'));
+          return offer?.id === String(productId) && offer.expires > Date.now();
+        } catch { return false; }
+      }
+      let adding = false;
+      async function addToDrawer(event) {
+        event.preventDefault();
+        if (adding || !variantInput?.value || !addButton || addButton.disabled) return;
+        const variantId = variantInput.value;
+        const fromDrawer = hasDrawerOffer();
+        const label = addButton.textContent;
+        const cartRoot = window.Shopify?.routes?.root || '/';
+        const drawer = document.querySelector('cart-drawer');
+        if (!drawer || typeof drawer.open !== 'function' || !drawer.querySelector('#CartDrawer')) {
+          if (feedback) feedback.textContent = 'Cart drawer unavailable. Please refresh the page.';
+          return;
+        }
+        adding = true;
+        addButton.disabled = true;
+        addButton.textContent = 'Adding...';
+        if (feedback) feedback.textContent = '';
+        try {
+          const sections = drawer?.getSectionsToRender?.().map(section => section.id) ||
+            ['cart-drawer', 'cart-icon-bubble'];
+          const response = await fetch(cartRoot + 'cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ id: variantId, quantity: 1, sections, sections_url: location.pathname,
+              ...(fromDrawer ? { properties: { _cosmic_upsell: 'true' } } : {})
+             })
+          });
+          const result = await response.json();
+          if (!response.ok || result.status >= 400) {
+            if (feedback) feedback.textContent = result.description || 'Unable to add product.';
             return;
           }
-
-          addButton.disabled = true;
-          addButton.textContent = 'Adding...';
-
-          if (feedback) {
-            feedback.textContent = '';
+          if (fromDrawer) {
+            try {
+              sessionStorage.removeItem('cosmic:offer');
+              history.replaceState(history.state, '', location.pathname + location.search);
+            } catch {}
           }
-
+          // Refresh only the markup. The existing drawer owns focus and opening.
           try {
-            const cartRoot =
-              window.Shopify?.routes?.root || '/';
-
-            const response = await fetch(
-              cartRoot + 'cart/add.js',
-              {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                  id: Number(variantInput.value),
-                  quantity: 1
-                })
-              }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok) {
-              throw new Error(
-                result.description ||
-                'Unable to add product.'
-              );
+            const parse = (html, selector) => html &&
+              new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
+            let html = result.sections || {};
+            let content = parse(html['cart-drawer'], '#CartDrawer');
+            if (!content) {
+              const retry = await fetch(cartRoot + 'cart?sections=cart-drawer,cart-icon-bubble', {cache:'no-store'});
+              if (!retry.ok) throw new Error('Drawer refresh failed');
+              html = await retry.json();
+              content = parse(html['cart-drawer'], '#CartDrawer');
             }
-
-            if (feedback) {
-              feedback.textContent =
-                'Product added to your bag.';
-            }
-
-            window.location.href =
-              cartRoot + 'cart';
-
+            if (!content) throw new Error('Missing drawer content');
+            drawer.querySelector('#CartDrawer').innerHTML = content.innerHTML;
+            drawer.classList.remove('is-empty');
+            drawer.querySelector('.drawer__inner')?.classList.remove('is-empty');
+            drawer.querySelector('#CartDrawer-Overlay')?.addEventListener('click', () => drawer.close());
+            const bubble = document.getElementById('cart-icon-bubble');
+            const icon = parse(html['cart-icon-bubble'], '.shopify-section');
+            if (bubble && icon) bubble.innerHTML = icon.innerHTML;
+            drawer.open(addButton);
           } catch (error) {
-            if (feedback) {
-              feedback.textContent =
-                error.message ||
-                'Something went wrong.';
-            }
-
+            console.warn('Cosmic drawer refresh failed', error);
+            if (feedback) feedback.textContent = 'Added to your bag. Refresh to see your updated cart.';
+          }
+        } catch {
+          if (feedback) feedback.textContent = 'Check your bag before retrying. The update could not be confirmed.';
+        } finally {
+          adding = false;
+          if (variantInput.value === variantId) {
             addButton.disabled = false;
-
-            addButton.textContent =
-              addButton.dataset.addLabel ||
-              'Add to bag';
+            addButton.textContent = label;
           }
         }
-      );
+      }
+      addButton?.addEventListener('click', addToDrawer);
+      form?.addEventListener('submit', addToDrawer);
 
       /* =====================================
          PRODUCT DETAILS TABS

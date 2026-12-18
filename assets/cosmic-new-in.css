@@ -514,3 +514,42 @@ body:has(.cosmic-new-in) .collection-hero__text-wrapper {
     height: 24px;
   }
 }
+
+.cosmic-new-in .cosmic-title-add {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.cosmic-new-in .cosmic-title-add .card__heading {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cosmic-new-in .cosmic-title-add button {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: -9px -8px -9px 0;
+  color: inherit;
+  font:
+    400 23px/44px Arial,
+    sans-serif;
+  flex: 0 0 44px;
+  height: 44px;
+}
+.cosmic-new-in .cosmic-title-add button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cosmic-new-in .cosmic-title-add button:focus-visible {
+  outline: 2px solid currentColor;
+}
+.cosmic-new-in .cosmic-add-error:not(:empty) {
+  font-size: 13px;
+  color: #942323;
+  margin-top: 10px;
+}

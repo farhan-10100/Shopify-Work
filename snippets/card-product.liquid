@@ -149,6 +149,11 @@
         </div>
         <div class="card__content">
           <div class="card__information">
+            {% if product_view_context == 'collection' %}
+              {% assign quick_add = 'none' %}
+              {% assign cosmic_first = card_product.first_available_variant %}
+              <div class="cosmic-title-add">
+            {% endif %}
             <h3
               class="card__heading{% if card_product.featured_media or settings.card_style == 'standard' %} h5{% endif %}"
               {% if card_product.featured_media or settings.card_style == 'card' %}
@@ -164,6 +169,22 @@
                 {{ card_product.title | escape }}
               </a>
             </h3>
+            {% if product_view_context == 'collection' %}
+              <button
+                type="button"
+                data-cosmic-add="{{ cosmic_first.id }}"
+                {% if cosmic_first == blank or card_product.requires_selling_plan %}
+                  disabled aria-label="Quick add unavailable for {{ card_product.title | escape }}"
+                {% else %}
+                  aria-haspopup="dialog"
+                  aria-label="Add {{ card_product.title | escape }} — {{ cosmic_first.title | escape }} to bag"
+                {% endif %}
+              >
+                +
+              </button>
+              </div>
+              <div class="cosmic-add-error" role="alert"></div>
+            {% endif %}
             <div class="card-information">
               {%- if show_vendor -%}
                 <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
@@ -627,3 +648,57 @@
     </div>
   </div>
 {%- endif -%}
+
+{% javascript %}
+  (() => {
+    if (window.cosmicCardAddInstalled) return;
+    window.cosmicCardAddInstalled = true;
+    let busy = false;
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('.cosmic-new-in [data-cosmic-add]');
+      if (!button || button.disabled || busy) return;
+      event.preventDefault();
+      const drawer = document.querySelector('cart-drawer');
+      const error = button.parentElement.nextElementSibling;
+      error.textContent = '';
+      if (!drawer?.renderContents || !drawer.getSectionsToRender) {
+        error.textContent = 'Cart drawer unavailable. Open the product to add it.';
+        return;
+      }
+      busy = true;
+      button.disabled = true;
+      button.textContent = '…';
+      let added = false;
+      try {
+        const sections = drawer.getSectionsToRender().map((section) => section.id);
+        const response = await fetch((window.Shopify?.routes?.root || '/') + 'cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            id: button.dataset.cosmicAdd,
+            quantity: 1,
+            sections,
+            sections_url: location.pathname,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok || data.status >= 400) {
+          error.textContent = data.description || 'Unable to add this item.';
+          return;
+        }
+        added = true;
+        if (sections.some((id) => !data.sections?.[id])) throw new Error('Missing section');
+        drawer.setActiveElement?.(button);
+        drawer.classList.remove('is-empty');
+        drawer.renderContents(data);
+      } catch {
+        if (added) location.assign((window.Shopify?.routes?.root || '/') + 'cart');
+        else error.textContent = 'Could not confirm the update. Check your cart before retrying.';
+      } finally {
+        busy = false;
+        button.disabled = false;
+        button.textContent = '+';
+      }
+    });
+  })();
+{% endjavascript %}

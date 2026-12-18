@@ -114,7 +114,8 @@
     margin: 0 0 12px;
     font-size: 12px;
   }
-  #CartDrawer .cu button {
+  #CartDrawer .cu button[data-cu-step],
+  #CartDrawer .cu button.cu-plus {
     background: none;
     border: 0;
     color: inherit;
@@ -139,18 +140,36 @@
     font-size: 12px;
     line-height: 1.4;
   }
+  #CartDrawer .cu-card button.cu-link {
+    appearance: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
   #CartDrawer .cu-photo {
+    display: block;
     position: relative;
+    width: 100%;
     aspect-ratio: 4/5;
+    overflow: hidden;
     background: #f6f6f6;
   }
   #CartDrawer .cu-photo :is(img, svg) {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
   #CartDrawer .cu-photo span {
+    z-index: 1;
     position: absolute;
     top: 5px;
     left: 5px;
@@ -371,6 +390,10 @@
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
                       <tr
+                        {% if item.properties._cosmic_upsell == 'true' %}
+                          data-cu-line="{{ item.variant_id }}" data-cu-final="{{ item.final_line_price }}"
+                          data-cu-original="{{ item.original_line_price }}"
+                        {% endif %}
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                         class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
                         role="row"
@@ -743,20 +766,29 @@
                       {% if choice == blank or choice.id == cosmic_variant or choice.price == 0 %}{% continue %}{% endif %}
                       {% assign image = choice.featured_image | default: offer.featured_image %}
                       <article class="cu-card">
-                        <a class="cu-link" href="{{ offer.url | escape }}" aria-label="Choose options for {{ offer.title | escape }}">
-                          <div class="cu-photo">
+                        <button type="button" class="cu-link" data-cu-preview aria-haspopup="dialog" aria-controls="CosmicOptions" aria-label="Preview {{ offer.title | escape }}">
+                          <span class="cu-photo"><span>20% OFF</span>
                             {% if image %}
                               {{ image | image_url: width: 420 | image_tag: loading: 'lazy', alt: offer.title }}
                             {% else %}
                               {{ 'product-1' | placeholder_svg_tag }}
                             {% endif %}
-                          </div>
-                          <div class="cu-title">
-                            <span class="cu-name">{{ offer.title | escape }}</span>
-                            <span class="cu-plus" aria-hidden="true">+</span>
-                          </div>
-                          <span class="cu-price">{{ choice.price | money }}</span>
-                        </a>
+                          </span>
+                        </button>
+                        <div class="cu-title">
+                          <span class="cu-name">{{ offer.title | escape }}</span>
+                          <button type="button" class="cu-plus" data-cu-buy
+                            aria-label="{% if offer.variants_count > 1 %}Choose options for{% else %}Add{% endif %} {{ offer.title | escape }} at 20% off">+</button>
+                        </div>
+                        <span class="cu-price"><s style="font-weight:400;color:#666">{{ choice.price | money }}</s> <strong>{{ choice.price | times: 0.8 | round | money }}</strong></span>
+                        <template data-variants data-labels="{{ offer.options | json | escape }}" {% if image %}data-photo="{{ image | image_url: width: 900 | escape }}"{% endif %}>
+                          {% for v in offer.variants %}
+                            <button type="button" aria-pressed="false" data-id="{{ v.id }}" data-values="{{ v.options | json | escape }}"
+                              data-original="{{ v.price | money | escape }}" data-sale="{{ v.price | times: 0.8 | round | money | escape }}"
+                              {% if v.featured_image %}data-img="{{ v.featured_image | image_url: width: 900 | escape }}"{% endif %}
+                              {% unless v.available and v.price > 0 %}disabled{% endunless %}>{{ v.title | escape }}</button>
+                          {% endfor %}
+                        </template>
                       </article>
                     {% endfor %}
                   {% endcapture %}
@@ -783,6 +815,7 @@
         </form>
       </cart-drawer-items>
       <div class="drawer__footer">
+        <div data-cu-error role="alert"></div>
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
             <summary>
@@ -887,6 +920,216 @@
     </div>
   </div>
 </cart-drawer>
+<dialog id="CosmicOptions" aria-labelledby="cosmic-options-name">
+  <header>
+    <span data-heading>Select options</span
+    ><button type="button" data-dismiss aria-label="Close options" autofocus>×</button>
+  </header>
+  <div class="co-body">
+    <div data-photo></div>
+    <div class="co-info">
+      <small>COSMIC FASHION</small>
+      <h2 id="cosmic-options-name"></h2>
+      <div class="co-offer">
+        <div data-price aria-live="polite"></div>
+        <span>20% OFF</span>
+      </div>
+    </div>
+    <div data-options></div>
+  </div>
+  <footer>
+    <div role="alert" data-error></div>
+    <button type="button" data-confirm disabled>Add to bag</button>
+  </footer>
+</dialog>
+<style>
+  #CartDrawer .cu-plus {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+  }
+  #CartDrawer .cu-plus:disabled {
+    opacity: 0.5;
+  }
+  #CosmicOptions {
+    --gap: clamp(16px, 4vw, 30px);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(490px, calc(100vw - 28px));
+    max-width: none;
+    height: fit-content;
+    max-height: 94vh;
+    max-height: 92dvh;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #fff;
+    color: #171717;
+    box-sizing: border-box;
+    box-shadow: 0 18px 65px #0003;
+    text-align: left;
+    font-family: var(--font-body-family, Arial, sans-serif);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #CosmicOptions[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  #CosmicOptions:not([open]) {
+    display: none;
+  }
+  #CosmicOptions::backdrop {
+    background: rgba(0, 0, 0, 0.46);
+  }
+  #CosmicOptions header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px var(--gap);
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+  #CosmicOptions button {
+    cursor: pointer;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #bbb;
+    padding: 8px 12px;
+    font: inherit;
+    border-radius: 0;
+    min-height: 42px;
+    min-width: 46px;
+  }
+  #CosmicOptions button:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: 2px;
+  }
+  #CosmicOptions [data-dismiss] {
+    border: 0;
+    font: 300 28px/1 Arial;
+    margin-right: -12px;
+  }
+  #CosmicOptions .co-body {
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+    padding: 0 var(--gap) 4px;
+  }
+  #CosmicOptions [data-photo]:not(:empty) {
+    background: #f6f6f6;
+    height: clamp(150px, 37vh, 410px);
+  }
+  #CosmicOptions img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  #CosmicOptions .co-info {
+    padding: 18px 0 14px;
+  }
+  #CosmicOptions small {
+    font-size: 10px;
+    letter-spacing: 0.21em;
+    color: #666;
+  }
+  #CosmicOptions h2 {
+    margin: 4px 0 8px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  #CosmicOptions .co-offer,
+  #CosmicOptions [data-price] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #CosmicOptions .co-offer span {
+    background: #191919;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 4px 7px;
+  }
+  #CosmicOptions s {
+    color: #737373;
+  }
+  #CosmicOptions strong {
+    order: -1;
+    font-size: 17px;
+  }
+  #CosmicOptions .co-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #eee;
+    padding: 12px 0;
+  }
+  #CosmicOptions .co-row > span {
+    overflow-wrap: anywhere;
+    max-width: 33%;
+  }
+  #CosmicOptions .co-values {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #CosmicOptions [aria-pressed='true'],
+  #CosmicOptions [data-confirm] {
+    background: #171717;
+    color: white;
+    border-color: #171717;
+  }
+  #CosmicOptions button:disabled {
+    opacity: 0.42;
+    cursor: default;
+  }
+  #CosmicOptions .co-values button:disabled {
+    text-decoration: line-through;
+  }
+  #CosmicOptions footer {
+    flex: none;
+    padding: 12px var(--gap) 20px;
+    background: white;
+  }
+  #CosmicOptions [data-confirm] {
+    width: 100%;
+    min-height: 48px;
+    letter-spacing: 0.06em;
+  }
+  #CosmicOptions [data-error]:not(:empty),
+  #CartDrawer [data-cu-error]:not(:empty) {
+    color: #982222;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  @media (max-width: 480px) {
+    #CosmicOptions .co-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    #CosmicOptions .co-values {
+      justify-content: flex-start;
+    }
+    #CosmicOptions [data-photo]:not(:empty) {
+      height: 30dvh;
+    }
+  }
+</style>
 
 <script>
   (() => {
@@ -922,6 +1165,186 @@
       if (!res.ok) throw Error('Cart request failed: ' + res.status);
       return res.json();
     };
+    // Quick add inside the existing drawer. Keep this listener across section refreshes.
+    const panel = document.getElementById('CosmicOptions');
+    const field = (name) => panel.querySelector('[data-' + name + ']');
+    const confirmOffer = field('confirm');
+    let chosen,
+      trigger,
+      saving = false;
+    panel.addEventListener('cancel', (e) => {
+      if (saving) e.preventDefault();
+    });
+    panel.addEventListener('click', (e) => {
+      if (saving) return;
+      const r = panel.getBoundingClientRect();
+      if (
+        e.target === field('dismiss') ||
+        (e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom))
+      )
+        panel.close();
+    });
+    panel.addEventListener('close', () => {
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    });
+    confirmOffer.addEventListener('click', () => {
+      if (chosen) buyOffer(chosen);
+    });
+    drawer.addEventListener('click', (e) => {
+      const plus = e.target.closest('[data-cu-buy], [data-cu-preview]');
+      if (!plus || busy || saving) return;
+      trigger = plus;
+      const card = plus.closest('.cu-card');
+      const tpl = card.querySelector('template[data-variants]');
+      const options = field('options');
+      options.replaceChildren(tpl.content.cloneNode(true));
+      const buttons = [...options.querySelectorAll('button[data-id]')];
+      chosen = null;
+      confirmOffer.disabled = true;
+      field('error').textContent = '';
+      if (!plus.hasAttribute('data-cu-preview') && buttons.length === 1 && !buttons[0].disabled) {
+        buyOffer(buttons[0].dataset.id);
+        return;
+      }
+      panel.querySelector('h2').textContent = card.querySelector('.cu-name').textContent;
+
+      const image = card.querySelector('.cu-photo img');
+      const show = (b) => {
+        const price = document.createElement('s');
+        price.textContent = b.dataset.original;
+        const sale = document.createElement('strong');
+        sale.textContent = b.dataset.sale;
+        field('price').replaceChildren(price, sale);
+        const src = b.dataset.img || tpl.dataset.photo || image?.currentSrc || image?.src;
+        const img = new Image();
+        img.alt = '';
+        if (src) img.src = src;
+        field('photo').replaceChildren(...(src ? [img] : []));
+      };
+      const first = buttons.find((b) => !b.disabled);
+      if (!first) return;
+      const single = buttons.length === 1;
+      field('heading').textContent = single ? 'Product details' : 'Select options';
+      options.hidden = single;
+      const labels = single ? [] : JSON.parse(tpl.dataset.labels);
+      const variants = buttons.map((b) => ({ b, values: JSON.parse(b.dataset.values) }));
+      const selected = labels.map(() => null);
+      const rows = [];
+      options.replaceChildren();
+      const matches = (v, limit) =>
+        !v.b.disabled && selected.every((value, i) => i >= limit || value === null || v.values[i] === value);
+      function update() {
+        rows.forEach((row, i) => {
+          for (const btn of row) {
+            btn.disabled = !variants.some((v) => matches(v, i) && v.values[i] === btn.value);
+            btn.setAttribute('aria-pressed', String(selected[i] === btn.value));
+          }
+        });
+        const match = variants.find((v) => matches(v, labels.length));
+        chosen = match && !selected.includes(null) ? match.b.dataset.id : null;
+        confirmOffer.disabled = !chosen;
+        if (match) show(match.b);
+        confirmOffer.textContent = chosen ? 'Add to bag  ·  ' + match.b.dataset.sale : 'Add to bag';
+      }
+      labels.forEach((name, i) => {
+        const group = document.createElement('div');
+        group.className = 'co-row';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', name);
+        const caption = document.createElement('span');
+        caption.textContent = name;
+        const values = document.createElement('div');
+        values.className = 'co-values';
+        const unique = [...new Set(variants.map((v) => v.values[i]))];
+        if (unique.length === 1) selected[i] = unique[0];
+        const row = unique.map((value) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.value = value;
+          btn.textContent = value;
+          btn.onclick = () => {
+            if (saving || btn.disabled) return;
+            selected[i] = value;
+            for (let k = i + 1; k < labels.length; k++) {
+              if (!variants.some((v) => matches(v, k + 1))) selected[k] = null;
+            }
+            field('error').textContent = '';
+            update();
+          };
+          values.append(btn);
+          return btn;
+        });
+        rows.push(row);
+        group.append(caption, values);
+        options.append(group);
+      });
+      update();
+      panel.showModal();
+      panel.querySelector('.co-body').scrollTop = 0;
+    });
+    async function buyOffer(id) {
+      if (saving || busy || !trigger?.isConnected) return;
+      saving = true;
+      const popup = panel.open;
+      const button = popup ? confirmOffer : trigger;
+      const text = button.textContent;
+      const error = popup ? field('error') : drawer.querySelector('[data-cu-error]');
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = popup ? 'Adding…' : '…';
+      const lock = [...drawer.querySelectorAll('cart-drawer-items,.drawer__footer')];
+      lock.forEach((el) => (el.inert = true));
+      let added = false;
+      try {
+        if (typeof CartItems !== 'undefined' && CartItems.pendingQuantitySaves?.size)
+          await Promise.all([...CartItems.pendingQuantitySaves]);
+        const res = await fetch(root + 'cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            items: [{ id, quantity: 1, properties: { _cosmic_upsell: 'true' } }],
+            sections: ['cart-drawer', 'cart-icon-bubble'],
+            sections_url: root + 'cart',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || data.status >= 400) {
+          error.textContent = data.description || 'Unable to add this item.';
+          return;
+        }
+        added = true;
+        if (popup) panel.close();
+        try {
+          display(data.sections?.['cart-drawer']);
+        } catch {
+          await refresh();
+        }
+        const bubble = document.getElementById('cart-icon-bubble');
+        const html = data.sections?.['cart-icon-bubble'];
+        if (bubble && html && !bubble.querySelector('.cosmic-header__cart-count')) {
+          const updated = new DOMParser().parseFromString(html, 'text/html').querySelector('.shopify-section');
+          if (updated) bubble.innerHTML = updated.innerHTML;
+        }
+        const row = drawer.querySelector('[data-cu-line="' + id + '"]');
+        row?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        const status = drawer.querySelector('[data-cu-error]');
+        if (status && row && Number(row.dataset.cuFinal) >= Number(row.dataset.cuOriginal))
+          status.textContent = 'Added at regular price. The 20% offer did not apply. Review your bag before checkout.';
+        document.querySelector('cart-items')?.onCartUpdate?.();
+      } catch {
+        const noticeBox = added ? drawer.querySelector('[data-cu-error]') : error;
+        if (noticeBox)
+          noticeBox.textContent = added
+            ? 'Added. Refresh your bag to see the updated total.'
+            : 'Check your bag before retrying.';
+      } finally {
+        lock.forEach((el) => (el.inert = false));
+        button.disabled = false;
+        button.textContent = text;
+        saving = false;
+        schedule();
+      }
+    }
     function decide(data, blocked) {
       if (!data) return null;
       const eligible = data.currency === 'USD' && Number(data.spend) >= Number(data.cosmicGoal);
@@ -970,7 +1393,7 @@
       if (box) box.textContent = message;
     }
     async function sync() {
-      if (busy) return;
+      if (busy || saving) return;
       if (!drawer.classList.contains('active') && document.querySelector('cart-items')) return;
       const first = state();
       if (!first) {
@@ -1052,7 +1475,7 @@
       (event) => {
         if (event.target.id !== 'CartDrawer-Form') return;
         const d = state();
-        if (busy || (d && decide(d, !!failed))) {
+        if (saving || busy || (d && decide(d, !!failed))) {
           event.preventDefault();
           if (!busy) schedule();
         }
