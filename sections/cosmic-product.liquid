@@ -138,6 +138,20 @@
                   class="cosmic-product__block"
                   {{ block.shopify_attributes }}
                 >
+                  {% comment %}
+                    Shopify Admin se Best Seller ki value lena
+                  {% endcomment %}
+
+                  {% assign best_seller = product.metafields.custom.best_seller.value %}
+
+                  {% comment %}
+                    Agar value true hai to badge show karna
+                  {% endcomment %}
+
+                  {% if best_seller %}
+                    <span class="cosmic-best-seller"> BEST SELLER </span>
+                  {% endif %}
+
                   <h1 class="cosmic-product__title">
                     {{ product.title | escape }}
                   </h1>
@@ -171,6 +185,23 @@
                       </s>
                     {% endif %}
                   </div>
+
+                  {% comment %}
+                    Shopify se Material Metafield ki value fetch karna
+                  {% endcomment %}
+
+                  {% assign material = product.metafields.custom.material.value %}
+
+                  {% comment %}
+                    Agar material available hai to display karna
+                  {% endcomment %}
+
+                  {% if material != blank %}
+                    <p class="cosmic-product__material">
+                      <strong>Material:</strong>
+                      {{ material | escape }}
+                    </p>
+                  {% endif %}
                 </div>
 
               {% when 'variant_picker' %}
@@ -317,6 +348,42 @@
             {% endcase %}
           {% endfor %}
         {% endform %}
+        {% comment %} Rich text ko formatting ke saath dikhana {% endcomment %}
+        {% assign care = product.metafields.custom.care_instructions %}
+        {% if care != blank %}
+          <details class="cosmic-product__care">
+            <summary>
+              Care Instructions
+              <span aria-hidden="true"></span>
+            </summary>
+            <div class="cosmic-care-content rte">
+              {{ care | metafield_tag }}
+            </div>
+          </details>
+        {% endif %}
+
+        {% assign designer = product.metafields.custom.designer_profile.value %}
+        {% if designer.name.value != blank %}
+          <details class="cosmic-product__care cosmic-product__designer">
+            <summary>
+              About the Designer
+              <span aria-hidden="true"></span>
+            </summary>
+            <div class="cosmic-care-content rte">
+              <strong>{{ designer.name.value | escape }}</strong>
+              {% if designer.country.value != blank or designer.year.value != blank %}
+                <div class="cosmic-designer-meta">
+                  {{ designer.country.value | escape }}
+                  {% if designer.country.value != blank and designer.year.value != blank %} · {% endif %}
+                  {% if designer.year.value != blank %}Established {{ designer.year.value | escape }}{% endif %}
+                </div>
+              {% endif %}
+              {% if designer.description.value != blank %}
+                {{ designer.description | metafield_tag }}
+              {% endif %}
+            </div>
+          </details>
+        {% endif %}
       </div>
     </div>
 
@@ -923,480 +990,597 @@
 </script>
 
 <style>
-  /* =====================================
-     COSMIC PRODUCT — BASE
-  ===================================== */
+    /* =====================================
+       COSMIC PRODUCT — BASE
+    ===================================== */
+
+    #CosmicProduct-{{ section.id }} {
+      width: 100%;
+      background: #fff;
+      color: #242424;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #CosmicProduct-{{ section.id }} * {
+      box-sizing: border-box;
+    }
 
-  #CosmicProduct-{{ section.id }} {
-    width: 100%;
-    background: #fff;
-    color: #242424;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  #CosmicProduct-{{ section.id }} * {
-    box-sizing: border-box;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__container {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 42px 60px 90px;
-  }
-
-  /* BREADCRUMB */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 48px;
-    font-size: 12px;
-    color: #777;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* MAIN LAYOUT */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__layout {
-    display: grid;
-    grid-template-columns:
-      minmax(0, 1.45fr)
-      minmax(0, 1fr);
-    gap: 85px;
-    align-items: start;
-  }
-
-  /* =====================================
-     PRODUCT GALLERY
-  ===================================== */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
-    display: grid;
-    grid-template-columns: 82px minmax(0, 1fr);
-    gap: 32px;
-    min-width: 0;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__thumbnails {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    padding: 0;
-    border: 1px solid transparent;
-    background: #f5f5f5;
-    cursor: pointer;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail.is-active {
-    border-color: #222;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__main-image {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 0.74;
-    overflow: hidden;
-    background: #f6f6f6;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__slide {
-    display: none;
-    width: 100%;
-    height: 100%;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__slide.is-active {
-    display: block;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__slide img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    border: 0;
-    border-radius: 50%;
-    background: #fff;
-    color: #222;
-    font-size: 30px;
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__arrow--prev {
-    left: 16px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__arrow--next {
-    right: 16px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__placeholder svg {
-    width: 100%;
-    height: auto;
-  }
-
-  /* =====================================
-     PRODUCT INFORMATION
-  ===================================== */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__information {
-    min-width: 0;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__form {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__block {
-    width: 100%;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__vendor {
-    margin: 0 0 8px;
-    font-size: 21px;
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__title {
-    margin: 0 0 22px;
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__description {
-    margin-bottom: 24px;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #666;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__price {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin: 0 0 35px;
-    font-size: 17px;
-    font-weight: 600;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__price s {
-    color: #888;
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  /* =====================================
-     VARIANT PICKER
-  ===================================== */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__option {
-    display: block;
-    padding: 0;
-    margin: 0 0 22px;
-    border: 0;
-    min-width: 0;
-  }
-
-  /* Size and View size guide on same row */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__option-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__option-label {
-    margin: 0;
-    padding: 0;
-    font-size: 13px;
-    line-height: 1.5;
-    color: #777;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__option-label span {
-    margin-left: 6px;
-    color: #222;
-  }
-
-  /* Inline Size Guide */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
-    display: inline-block;
-    flex-shrink: 0;
-    margin: 0;
-    padding: 0;
-    color: #555;
-    font-size: 12px;
-    line-height: 1.5;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* Variant buttons */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choice {
-    position: relative;
-    cursor: pointer;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choice input {
-    position: absolute;
-    opacity: 0;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choice span {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 66px;
-    min-height: 39px;
-    padding: 8px 12px;
-    border: 1px solid #aaa;
-    font-size: 13px;
-    background: #fff;
-    color: #222;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choice input:checked + span {
-    border-color: #222;
-    background: #222;
-    color: #fff;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__choice input:focus-visible + span {
-    outline: 2px solid #222;
-    outline-offset: 3px;
-  }
-
-  /* =====================================
-     ADD TO BAG + WISHLIST
-  ===================================== */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__add-button,
-  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist {
-    width: 100%;
-    min-height: 48px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__add-button {
-    border: 1px solid #222;
-    background: #222;
-    color: #fff;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__add-button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    margin-top: 12px;
-    border: 1px solid #888;
-    background: #fff;
-    color: #222;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist-icon {
-    font-size: 24px;
-    line-height: 1;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__wishlist.is-active {
-    border-color: #222;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__feedback {
-    margin: 10px 0 0;
-    font-size: 13px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__chat {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 16px;
-    background: #222;
-    color: #fff;
-    font-size: 12px;
-    text-decoration: none;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__custom-text {
-    margin-top: 16px;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  /* =====================================
-     PRODUCT DETAILS TABS
-  ===================================== */
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__details {
-    margin-top: 95px;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__tabs {
-    display: flex;
-    gap: 32px;
-    border-bottom: 1px solid #ddd;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__tabs button {
-    padding: 0 0 12px;
-    border: 0;
-    border-bottom: 1px solid transparent;
-    background: transparent;
-    color: #999;
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__tabs button.is-active {
-    color: #222;
-    border-bottom-color: #222;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__tab-content {
-    padding-top: 38px;
-    max-width: 900px;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  #CosmicProduct-{{ section.id }} .cosmic-product__tab-content[hidden] {
-    display: none !important;
-  }
-
-  /* =====================================
-     TABLET
-  ===================================== */
-
-  @media screen and (max-width: 1199px) {
     #CosmicProduct-{{ section.id }} .cosmic-product__container {
-      padding: 35px 40px 70px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 42px 60px 90px;
     }
 
-    #CosmicProduct-{{ section.id }} .cosmic-product__layout {
-      gap: 40px;
-    }
-
-    #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
-      grid-template-columns: 65px minmax(0, 1fr);
-      gap: 18px;
-    }
-  }
-
-  /* =====================================
-     MOBILE
-  ===================================== */
-
-  @media screen and (max-width: 749px) {
-    #CosmicProduct-{{ section.id }} .cosmic-product__container {
-      padding: 24px 18px 55px;
-    }
+    /* BREADCRUMB */
 
     #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb {
-      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+      font-size: 12px;
+      color: #777;
     }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* MAIN LAYOUT */
 
     #CosmicProduct-{{ section.id }} .cosmic-product__layout {
-      grid-template-columns: 1fr;
-      gap: 35px;
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(0, 1fr);
+      gap: 85px;
+      align-items: start;
     }
 
+    /* =====================================
+       PRODUCT GALLERY
+    ===================================== */
+
     #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 32px;
+      min-width: 0;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__thumbnails {
-      flex-direction: row;
-      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail {
-      flex: 0 0 65px;
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 1px solid transparent;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail.is-active {
+      border-color: #222;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__main-image {
-      aspect-ratio: 0.85;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.74;
+      overflow: hidden;
+      background: #f6f6f6;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__slide.is-active {
+      display: block;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #222;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__arrow--prev {
+      left: 16px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__arrow--next {
+      right: 16px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__placeholder svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* =====================================
+       PRODUCT INFORMATION
+    ===================================== */
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__information {
+      min-width: 0;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__block {
+      width: 100%;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__vendor {
-      font-size: 19px;
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 600;
+      text-transform: uppercase;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__title {
-      font-size: 19px;
+      margin: 0 0 22px;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
+    #CosmicProduct-{{ section.id }} .cosmic-product__description {
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__price {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 0 0 35px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__price s {
+      color: #888;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    /* =====================================
+       VARIANT PICKER
+    ===================================== */
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__option {
+      display: block;
+      padding: 0;
+      margin: 0 0 22px;
+      border: 0;
+      min-width: 0;
+    }
+
+    /* Size and View size guide on same row */
+
     #CosmicProduct-{{ section.id }} .cosmic-product__option-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__option-label {
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #777;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__option-label span {
+      margin-left: 6px;
+      color: #222;
+    }
+
+    /* Inline Size Guide */
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
+      display: inline-block;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      color: #555;
+      font-size: 12px;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Variant buttons */
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__choices {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
-      font-size: 11px;
+    #CosmicProduct-{{ section.id }} .cosmic-product__choice {
+      position: relative;
+      cursor: pointer;
     }
 
+    #CosmicProduct-{{ section.id }} .cosmic-product__choice input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__choice span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 66px;
+      min-height: 39px;
+      padding: 8px 12px;
+      border: 1px solid #aaa;
+      font-size: 13px;
+      background: #fff;
+      color: #222;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__choice input:checked + span {
+      border-color: #222;
+      background: #222;
+      color: #fff;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__choice input:focus-visible + span {
+      outline: 2px solid #222;
+      outline-offset: 3px;
+    }
+
+    /* =====================================
+       ADD TO BAG + WISHLIST
+    ===================================== */
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__add-button,
+    #CosmicProduct-{{ section.id }} .cosmic-product__wishlist {
+      width: 100%;
+      min-height: 48px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__add-button {
+      border: 1px solid #222;
+      background: #222;
+      color: #fff;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__add-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__wishlist {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      border: 1px solid #888;
+      background: #fff;
+      color: #222;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__wishlist-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__wishlist.is-active {
+      border-color: #222;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__feedback {
+      margin: 10px 0 0;
+      font-size: 13px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__chat {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: #222;
+      color: #fff;
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__custom-text {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* =====================================
+       PRODUCT DETAILS TABS
+    ===================================== */
+
     #CosmicProduct-{{ section.id }} .cosmic-product__details {
-      margin-top: 65px;
+      margin-top: 95px;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__tabs {
-      gap: 18px;
-      overflow-x: auto;
+      display: flex;
+      gap: 32px;
+      border-bottom: 1px solid #ddd;
     }
 
     #CosmicProduct-{{ section.id }} .cosmic-product__tabs button {
-      flex-shrink: 0;
-      font-size: 11px;
+      padding: 0 0 12px;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: #999;
+      font-size: 13px;
+      cursor: pointer;
     }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__tabs button.is-active {
+      color: #222;
+      border-bottom-color: #222;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__tab-content {
+      padding-top: 38px;
+      max-width: 900px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__tab-content[hidden] {
+      display: none !important;
+    }
+
+    /* =====================================
+       TABLET
+    ===================================== */
+
+    @media screen and (max-width: 1199px) {
+      #CosmicProduct-{{ section.id }} .cosmic-product__container {
+        padding: 35px 40px 70px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__layout {
+        gap: 40px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 18px;
+      }
+    }
+
+    /* =====================================
+       MOBILE
+    ===================================== */
+
+    @media screen and (max-width: 749px) {
+      #CosmicProduct-{{ section.id }} .cosmic-product__container {
+        padding: 24px 18px 55px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__breadcrumb {
+        margin-bottom: 24px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__gallery {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 12px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__thumbnails {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__thumbnail {
+        flex: 0 0 65px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__main-image {
+        aspect-ratio: 0.85;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__vendor {
+        font-size: 19px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__title {
+        font-size: 19px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__option-header {
+        gap: 10px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__size-guide--inline {
+        font-size: 11px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__details {
+        margin-top: 65px;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__tabs {
+        gap: 18px;
+        overflow-x: auto;
+      }
+
+      #CosmicProduct-{{ section.id }} .cosmic-product__tabs button {
+        flex-shrink: 0;
+        font-size: 11px;
+      }
+    }
+    /* =====================================
+     PRODUCT MATERIAL METAFIELD
+  ===================================== */
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__material {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    color: #555555;
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__material strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #222222;
+  }
+
+  /* Reduce price spacing when material exists */
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__price:has(+ .cosmic-product__material) {
+    margin-bottom: 16px;
+  }
+
+  /* Mobile Responsive */
+
+  @media screen and (max-width: 749px) {
+    #CosmicProduct-{{ section.id }} .cosmic-product__material {
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    #CosmicProduct-{{ section.id }} .cosmic-product__material strong {
+      font-size: 13px;
+    }
+  }
+
+  /* Best Seller badge */
+  #CosmicProduct-{{ section.id }} .cosmic-best-seller {
+    display: inline-block;
+    background-color: #111;
+    color: #fff;
+    padding: 6px 12px;
+    margin: 0 0 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    border-radius: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    #CosmicProduct-{{ section.id }} .cosmic-best-seller {
+      font-size: 10px;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+    }
+  }
+
+  /* Product care accordion */
+  #CosmicProduct-{{ section.id }} .cosmic-product__care {
+    margin-top: 20px;
+    border-block: 1px solid #ddd;
+    color: #222;
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__care > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 2px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .cosmic-product__care > summary::-webkit-details-marker { display: none; }
+  .cosmic-product__care > summary:focus-visible { outline: 2px solid currentColor; }
+  .cosmic-product__care > summary > span::before { content: "+"; font: 20px/1 Arial, sans-serif; }
+  .cosmic-product__care[open] > summary > span::before { content: "−"; }
+
+  .cosmic-product__care .cosmic-care-content {
+    padding: 0 2px 16px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .cosmic-care-content :is(ul, ol) { padding-inline-start: 20px; }
+  .cosmic-care-content ul { list-style: disc; }
+  .cosmic-care-content .metafield-rich_text_field > :first-child { margin-top: 0; }
+  .cosmic-care-content .metafield-rich_text_field > :last-child { margin-bottom: 0; }
+
+  @media screen and (max-width: 749px) {
+    #CosmicProduct-{{ section.id }} .cosmic-product__care > summary { font-size: 14px; }
+    .cosmic-product__care .cosmic-care-content { font-size: 13px; }
+  }
+
+  #CosmicProduct-{{ section.id }} .cosmic-product__care + .cosmic-product__designer {
+    margin-top: 0;
+    border-block-start: 0;
+  }
+
+  .cosmic-product__designer .cosmic-designer-meta {
+    margin: 4px 0 12px;
+    color: #555;
   }
 </style>
 

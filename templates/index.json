@@ -99,7 +99,7 @@
           "settings": {
             "image": "shopify://shop_images/home-kids.png",
             "button_text": "SHOP KIDS",
-            "link": "shopify://collections"
+            "link": "shopify://collections/kids-collection"
           }
         }
       },

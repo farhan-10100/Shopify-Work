@@ -780,7 +780,15 @@
                           <button type="button" class="cu-plus" data-cu-buy
                             aria-label="{% if offer.variants_count > 1 %}Choose options for{% else %}Add{% endif %} {{ offer.title | escape }} at 20% off">+</button>
                         </div>
-                        <span class="cu-price"><s style="font-weight:400;color:#666">{{ choice.price | money }}</s> <strong>{{ choice.price | times: 0.8 | round | money }}</strong></span>
+                       <span class="cu-price">
+  <strong>
+    {{ choice.price | times: 0.8 | round | money }}
+  </strong>
+
+  <s style="font-weight:400;color:#666">
+    {{ choice.price | money }}
+  </s>
+</span>
                         <template data-variants data-labels="{{ offer.options | json | escape }}" {% if image %}data-photo="{{ image | image_url: width: 900 | escape }}"{% endif %}>
                           {% for v in offer.variants %}
                             <button type="button" aria-pressed="false" data-id="{{ v.id }}" data-values="{{ v.options | json | escape }}"
